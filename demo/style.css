@@ -40,3 +40,5 @@
  .map-legend{font-size:6px;margin-top:3px}.map-legend i{width:5px;height:5px}
  .modal{padding:12px}.modal-card{width:min(380px,94vw);padding:18px 14px;border-radius:8px}.modal-card h2{font-size:17px;margin:5px 0}.upgrade-list{gap:5px;margin-top:10px}.upgrade-list button{padding:9px}
 }
+
+.update-banner{position:fixed;z-index:20;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:10px 12px;background:#211a12f5;border:1px solid #b9914c;box-shadow:0 6px 24px #000b;color:#f0dfb9;font-size:11px;white-space:nowrap}.update-banner[hidden]{display:none}.update-banner button{padding:7px 10px;border:1px solid #d3ae63;background:#4b3820;color:#ffe5a1;font-size:10px;cursor:pointer;border-radius:3px}.update-banner button:active{filter:brightness(1.2)}@media(max-width:600px){.update-banner{top:max(42px,env(safe-area-inset-top));max-width:calc(100vw - 24px);font-size:9px;gap:8px}.update-banner button{font-size:9px;padding:6px 8px}}
