@@ -7,32 +7,36 @@
 
 .skill-icon{font-size:0!important;text-shadow:none!important;background-image:url('assets/ui/skill_icons.png');background-repeat:no-repeat;background-size:160px 40px;inset:2px 5px 8px}.skill-icon.bolt{background-position:0 0}.skill-icon.nova{background-position:-40px 0}.skill-icon.heal{background-position:-80px 0}.skill-icon.smite{background-position:-120px 0}
 
-/* Landscape-first mobile game shell */
+/* Game world stays full screen; HUD and controls float over the map. */
+.game-frame>.map-panel{position:absolute;z-index:4;top:42px;right:12px;width:176px;opacity:.9}
 @media(max-width:760px),(max-height:560px) and (pointer:coarse){
-  html,body{height:100%;min-height:0;overflow:hidden;overscroll-behavior:none;touch-action:pan-x pan-y}
-  body{background:#100f0e}
-  .app-shell{width:100%;height:100dvh;min-height:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);}
-  .topbar{height:48px;min-height:48px;padding:0 12px;grid-template-columns:1fr auto;border-bottom-color:#42372a;background:#171411;}
-  .brand{gap:8px}.brand-title{font-size:10px;letter-spacing:2px}.brand-sub{font-size:7px}.sigil{width:27px;height:29px;font-size:16px}
-  .top-actions{gap:6px}.online{display:none}.icon-btn,.install-btn{padding:6px 9px}.icon-btn#soundBtn{display:block}
-  .layout{display:block;flex:1;min-height:0;overflow:hidden;padding:0}
-  .left-rail,.right-rail{display:none}
-  .game-column{height:100%;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:0}
-  .game-frame{min-height:0;border:0;border-bottom:1px solid #584630;box-shadow:none;background:#121015}
-  .frame-top{height:30px;padding:0 12px;font-size:9px;background:linear-gradient(#14120ff2,#14120fa6 75%,transparent)}
-  .floor-label{font-size:8px}.wave-label{font-size:8px}
-  #game{width:100%;height:100%;touch-action:none}
-  .toast{top:40px;font-size:10px}.boss-warning{top:24%;font-size:15px;letter-spacing:1px}
-  .game-controls,.hint-row{display:none}
-  .combat-bar{min-height:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));gap:8px;background:linear-gradient(180deg,#211b16,#141211);border:0;border-top:1px solid #493a2b;display:grid;grid-template-columns:1fr 1fr;grid-template-areas:'hp mana' 'skills skills';align-items:center;}
-  .resource{display:flex;min-width:0;gap:6px}.resource.hp{grid-area:hp}.resource.mana{grid-area:mana;flex-direction:row;text-align:left}
-  .orb{width:25px;height:25px;font-size:11px;border-width:1px;box-shadow:none}.resource-head{font-size:8px}.resource-track{height:5px;margin-top:3px}.resource-body small{display:none}
-  .skill-row{grid-area:skills;display:flex;justify-content:center;gap:clamp(8px,3vw,16px);padding-top:2px}
-  .skill{width:clamp(54px,15vw,68px);height:58px;border-radius:7px;box-shadow:inset 0 1px #d5ad6330,0 3px 0 #100d0a;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-  .skill:active{transform:translateY(1px);filter:brightness(1.2)}.skill-icon{inset:3px 4px 12px!important;background-size:160px 40px}.skill>b{font-size:9px;bottom:3px;left:6px}.skill small{font-size:7px;bottom:3px;right:5px}
-  .mobile-stick{width:100px;height:100px;left:max(14px,env(safe-area-inset-left));bottom:16px;background:#191715a8;border-color:#d5bd8a77;backdrop-filter:blur(2px)}.stick-knob{width:42px;height:42px;left:28px;top:28px;background:#c5aa706b}
-  .mobile-attack{width:68px;height:68px;right:max(17px,env(safe-area-inset-right));bottom:20px;font-size:27px;box-shadow:0 0 20px #dfa43d60;touch-action:manipulation}
-  .mobile-jump{width:50px;height:50px;right:max(27px,env(safe-area-inset-right));bottom:99px;font-size:24px;touch-action:manipulation}
-  .modal{padding:18px}.modal-card{width:min(420px,100%);padding:24px 18px;border-radius:8px}.upgrade-list button{padding:14px}
+ html,body{width:100%;height:100%;min-height:0;overflow:hidden;overscroll-behavior:none;touch-action:pan-x pan-y;background:#100f0e}
+ .app-shell{position:relative;width:100%;height:100dvh;min-height:0;padding:0}
+ .topbar{position:absolute;z-index:8;top:env(safe-area-inset-top);left:env(safe-area-inset-left);right:env(safe-area-inset-right);height:36px;min-height:36px;padding:0 10px;grid-template-columns:1fr auto;border:0;background:#171411c9;pointer-events:none}
+ .brand,.top-actions{pointer-events:auto}.brand{gap:6px}.brand-title{font-size:9px;letter-spacing:1.5px}.brand-sub{display:none}.sigil{width:24px;height:26px;font-size:14px}
+ .top-actions{gap:5px}.online,.location{display:none}.icon-btn,.install-btn{padding:4px 7px}.icon-btn#soundBtn{display:block}
+ .layout{position:absolute;inset:0;display:block;min-height:0;overflow:hidden;padding:0}
+ .left-rail,.right-rail{display:none}.game-column{position:absolute;inset:0;height:auto;min-height:0;display:block}
+ .game-frame{position:absolute;inset:0;min-height:0;border:0;box-shadow:none;background:#121015}
+ .frame-top{top:38px;left:8px;right:140px;height:22px;padding:0 6px;font-size:8px;background:#1714118c}
+ .floor-label{font-size:7px}.wave-label{font-size:7px}#game{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+ .toast{top:70px;font-size:9px}.boss-warning{top:28%;font-size:14px;letter-spacing:1px}
+ .game-controls,.hint-row,.footer{display:none}
+ .combat-bar{position:absolute;z-index:5;inset:0;min-height:0;padding:0;display:block;background:none;border:0;pointer-events:none}
+ .resource{position:absolute;left:10px;width:clamp(110px,20vw,160px);display:flex;min-width:0;gap:5px;pointer-events:none}
+ .resource.hp{top:64px}.resource.mana{top:88px;flex-direction:row;text-align:left}
+ .orb{width:21px;height:21px;font-size:10px;border-width:1px;box-shadow:none}.resource-head{font-size:7px}.resource-track{height:4px;margin-top:2px}.resource-body small{display:none}
+ .skill-row{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:clamp(5px,1.3vw,12px);padding:0;pointer-events:auto}
+ .skill{width:clamp(43px,6vw,58px);height:48px;border-radius:6px;box-shadow:inset 0 1px #d5ad6330,0 3px 0 #100d0a;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+ .skill:active{transform:translateY(1px);filter:brightness(1.2)}.skill-icon{inset:2px 3px 10px!important;background-size:160px 40px}.skill>b{font-size:8px;bottom:2px;left:4px}.skill small{font-size:6px;bottom:2px;right:3px}
+ .skill-mode-toggle{position:absolute;z-index:7;left:50%;bottom:64px;transform:translateX(-50%);min-width:82px;height:24px;padding:2px 10px;border:1px solid #b28c4b;border-radius:14px;background:#211a12e8;color:#f0d48f;font-size:8px;letter-spacing:.5px;pointer-events:auto;touch-action:manipulation}
+ .skill-mode-toggle.manual{border-color:#726b61;background:#191817e8;color:#b8b0a2}
+ .mobile-stick{display:block;position:absolute;z-index:6;left:max(12px,env(safe-area-inset-left));bottom:11px;width:74px;height:74px;border:1px solid #e3cc9777;border-radius:50%;background:#201d17a8;touch-action:none;pointer-events:auto}
+ .stick-knob{position:absolute;left:18px;top:18px;width:36px;height:36px;border:1px solid #eddbad;border-radius:50%;background:#c5aa7077;box-shadow:0 0 10px #c7a76060}
+ .mobile-attack{display:grid;place-items:center;position:absolute;z-index:6;right:max(14px,env(safe-area-inset-right));bottom:12px;width:58px;height:58px;border:2px solid #b9914c;border-radius:50%;background:radial-gradient(#76532f,#2a1c12);font-size:24px;color:#f5dc98;box-shadow:0 0 16px #dfa43d50;touch-action:manipulation}
+ .mobile-jump{display:grid;place-items:center;position:absolute;z-index:6;right:max(22px,env(safe-area-inset-right));bottom:78px;width:42px;height:42px;border:1px solid #d6b268;border-radius:50%;background:#33271de8;color:#f1db9a;font-size:21px;touch-action:manipulation}
+ .game-frame>.map-panel{display:block!important;position:absolute;z-index:7;top:40px;right:max(8px,env(safe-area-inset-right));width:122px;padding:5px;background:#171512c9;border:1px solid #544431;box-shadow:0 3px 12px #0009;pointer-events:none}
+ .map-panel .panel-heading{font-size:7px;padding-bottom:3px;margin-bottom:3px}#minimap{width:100%;height:auto;display:block;border:1px solid #494035}
+ .map-legend{font-size:6px;margin-top:3px}.map-legend i{width:5px;height:5px}
+ .modal{padding:12px}.modal-card{width:min(380px,94vw);padding:18px 14px;border-radius:8px}.modal-card h2{font-size:17px;margin:5px 0}.upgrade-list{gap:5px;margin-top:10px}.upgrade-list button{padding:9px}
 }
-@media(max-width:760px) and (orientation:landscape),(max-height:560px) and (pointer:coarse){.app-shell{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}.topbar{height:40px;min-height:40px}.combat-bar{grid-template-columns:auto 1fr auto;grid-template-areas:'hp skills mana';padding:5px 10px}.skill{height:48px;width:52px}.mobile-stick{width:74px;height:74px}.stick-knob{left:18px;top:18px;width:36px;height:36px}.mobile-attack{width:54px;height:54px;bottom:10px}.mobile-jump{bottom:70px;width:42px;height:42px}}
