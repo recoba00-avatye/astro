@@ -177,3 +177,52 @@ body.class-knight .resource.mana .orb{filter:hue-rotate(160deg) saturate(1.3)}
  .game-frame>.map-panel{pointer-events:auto!important}
  .story-text{font-size:13px!important}
 }
+/* v44: 모바일 가로 야영지 - 왼쪽 탭 세로 배치, 내용 영역 최대화 */
+@media (max-height:560px){
+ .camp-card{display:grid!important;grid-template-columns:150px minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto;grid-template-areas:"title status" "tabs body" "tabs body" "sound body" "leave body";column-gap:12px;row-gap:6px;width:min(980px,98vw)!important;height:94dvh!important;padding:10px 12px!important}
+ .camp-card>.eyebrow{display:none!important}
+ .camp-card>h2{grid-area:title;margin:0!important;font-size:16px!important;text-align:left!important;align-self:center}
+ .camp-card>.camp-status{grid-area:status;margin:0!important;text-align:right!important;align-self:center;font-size:12px!important}
+ .camp-card>.camp-tabs{grid-area:tabs;grid-template-columns:1fr!important;align-content:start;margin:0;gap:5px}
+ .camp-card>.camp-tabs button{padding:9px 6px;font-size:13px;text-align:left}
+ .camp-card>.camp-body{grid-area:body;min-height:0}
+ .camp-card>.camp-sound{grid-area:sound;margin:0;padding:7px;font-size:11px}
+ .camp-card>.camp-leave{grid-area:leave;margin:0;padding:9px;font-size:12px}
+ .camp-row{padding:7px 9px}
+}
+.bag-open.full{border-color:#c4433a!important;color:#ffb0a0!important;box-shadow:0 0 10px #c4433a66}
+.bag-open.full b{color:#ffb0a0!important}
+/* v44: 모바일 가로 - 제목 압축, 버튼 왼쪽/내용 오른쪽 */
+@media (max-height:560px){
+ .inventory-card{display:grid!important;grid-template-columns:132px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"head head" "tabs pane";column-gap:10px;row-gap:6px;padding:8px 10px!important;height:96dvh!important;width:min(1000px,99vw)!important}
+ .inventory-card>header{grid-area:head;display:flex;align-items:center;gap:10px;margin:0}
+ .inventory-card>header>div{display:flex;align-items:baseline;gap:10px;min-width:0;flex-wrap:nowrap;overflow:hidden}
+ .inventory-card>header .eyebrow{display:none}
+ .inventory-card>header h2{font-size:15px!important;margin:0;white-space:nowrap}
+ #inventoryStats{font-size:11px!important;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #inventoryClose{width:34px;height:30px;margin-left:auto;flex:none}
+ .inventory-card>.inv-tabs{grid-area:tabs;grid-template-columns:1fr!important;align-content:start;margin:0}
+ .inventory-card>.inv-tabs button{text-align:left;padding:10px 8px;font-size:13px}
+ .inventory-card>.inv-pane{grid-area:pane;min-height:0}
+ .camp-card{height:96dvh!important;padding:8px 10px!important}
+ .camp-card>h2{font-size:15px!important}
+}
+/* v45: 안전 영역(노치·홈 인디케이터) 안에만 콘텐츠 배치 */
+:root{--sa-t:env(safe-area-inset-top,0px);--sa-r:env(safe-area-inset-right,0px);--sa-b:env(safe-area-inset-bottom,0px);--sa-l:env(safe-area-inset-left,0px)}
+.modal{box-sizing:border-box;padding:calc(var(--sa-t) + 8px) calc(var(--sa-r) + 10px) calc(var(--sa-b) + 8px) calc(var(--sa-l) + 10px)!important}
+.modal>.modal-card,.modal>.inventory-card{box-sizing:border-box;max-width:100%}
+.modal>.modal-card{max-height:calc(100dvh - var(--sa-t) - var(--sa-b) - 16px);overflow:auto}
+.modal>.camp-card{overflow:hidden}
+@media (max-height:560px){
+ .inventory-card,.camp-card{width:min(1000px,calc(100vw - var(--sa-l) - var(--sa-r) - 20px))!important;height:calc(100dvh - var(--sa-t) - var(--sa-b) - 16px)!important}
+ .story-card,.class-card{width:min(600px,calc(100vw - var(--sa-l) - var(--sa-r) - 20px))!important}
+}
+@media(max-width:760px),(max-height:560px) and (pointer:coarse){
+ .frame-top{top:calc(40px + var(--sa-t))}
+ .game-frame>.map-panel{top:calc(40px + var(--sa-t))!important}
+ .resource.hp{top:calc(72px + var(--sa-t))}.resource.mana{top:calc(118px + var(--sa-t))}
+ .bag-open{top:calc(166px + var(--sa-t))!important}.camp-open{top:calc(204px + var(--sa-t))!important}
+ .potion-quick{bottom:calc(26px + var(--sa-b))!important}
+ .toast{max-width:calc(100vw - var(--sa-l) - var(--sa-r) - 280px);white-space:normal;text-align:center}
+ #chapterBanner{max-width:calc(100vw - var(--sa-l) - var(--sa-r) - 40px);white-space:normal}
+}

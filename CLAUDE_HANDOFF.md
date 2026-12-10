@@ -19,7 +19,8 @@
 - 일반 몬스터 초기 9마리, 최대 18마리, 스폰 주기 단축
 - 화면 프레임과 모바일 조작을 기기 좌우 가장자리에서 띄우고 가로형 안전 여백 적용
 - 디아블로 고대 보장 보상, 승리 화면, 파밍 계속/재도전 선택 추가
-- PWA 캐시 버전은 `demo/sw.js`에 기록되어 있음(현재 `ashen-relic-v43`). 앱 파일 수정 시 버전을 올립니다.
+- PWA 캐시 버전은 `demo/sw.js`에 기록되어 있음(현재 `ashen-relic-v45`). 앱 파일 수정 시 버전을 올립니다.
+- 마을 `goTown`/`leaveTown`/`toggleTown`(던전 상태는 `dungeonSnap`에 보관), `townLayout`, `NPC_DEFS`/`talkNpc`/`drawTown`. 안전 영역 CSS 변수 `--sa-t/r/b/l`
 - 맵 테마 `THEMES`(`themeOf`, `makeFloorAtlas`, `decorateFloor`), 조명 `drawLighting`(`world.lights`, `lightXf`), 횃불 `world.fires`, 상자 `world.chests`. 몬스터 역할 `FOE`/`ROLE_UI`
 - 원거리 몹(구 `RANGED`, 현재 `FOE`의 caster), 보스 패턴 `bossKind`(0 소환 `summonAdds`, 1 독 웅덩이 `hazards`/`drawHazards`, 2 화염 고리 `pierce` 투사체)
 - 물약 `usePotion`/`potionCd`, 큰 지도 `drawBigMap`/`bigMap`, 창고 `stash`(저장), 유니크 `spawnUnique`/`UNIQUES`, 스토리 `STORY`/`showStory`(`storySeen` 저장). QA용 `?debug` 쿼리로 `window.__game` 노출
