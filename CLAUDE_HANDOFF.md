@@ -19,7 +19,7 @@
 - 일반 몬스터 초기 9마리, 최대 18마리, 스폰 주기 단축
 - 화면 프레임과 모바일 조작을 기기 좌우 가장자리에서 띄우고 가로형 안전 여백 적용
 - 디아블로 고대 보장 보상, 승리 화면, 파밍 계속/재도전 선택 추가
-- PWA 캐시 버전은 `demo/sw.js`에 기록되어 있음(현재 `ashen-relic-v60`, 음악은 별도 캐시 `ashen-relic-music-v1`). 앱 파일 수정 시 버전을 올립니다.
+- PWA 캐시 버전은 `demo/sw.js`에 기록되어 있음(현재 `ashen-relic-v61`, 음악은 별도 캐시 `ashen-relic-music-v1`). 앱 파일 수정 시 버전을 올립니다.
 - 캠페인 5장 `CHAPTERS`(`abil`로 보스 패턴, `final` 최종장, `mobHue`), 테마 15개 `THEMES`, 난이도 `DIFF`(노멀/나이트메어/헬/고행), 난이도별 웨이포인트 `maxDepths`, 다음 난이도 이동 `setDifficulty(i,silent)`
 - 마을 `goTown`/`leaveTown`/`toggleTown`(던전 상태는 `dungeonSnap`에 보관), `townLayout`, `NPC_DEFS`/`talkNpc`/`drawTown`. 안전 영역 CSS 변수 `--sa-t/r/b/l`
 - 맵 테마 `THEMES`(`themeOf`, `makeFloorAtlas`, `decorateFloor`), 조명 `drawLighting`(`world.lights`, `lightXf`), 횃불 `world.fires`, 상자 `world.chests`. 몬스터 역할 `FOE`/`ROLE_UI`
@@ -54,6 +54,8 @@
 - 특수 던전 `special`(kind elite/rune/uber, retFloor/retSnap 보관)·`SPECIALS`·`enterSpecial`/`populateSpecial`/`specialTick`/`specialDone`/`exitSpecial`/`drawExitPortal`(world.exitPortal), 일일 횟수 `specialDaily`(저장), 열쇠 `KEYS`/`dropKey`(아이템 type `key`). 부적 `makeCharm`/`makeTorch`/`CHARM_POOL`(type `charm`, recalcEquipment가 가방의 부적 합산), 옵션 mf/gf/allsk(`state.mf/gf/allsk`). 전문화 `SPEC`/`specInfo`/`specTitle`/`specMul`(skMul에 곱함). 특수 던전 중 저장되는 층은 retFloor
 
 - 특수 던전 정의 `SPECIALS`(obj: boss/guard/timed/rift/rush/uber, mul: rune/gem/charm/gold 배율, luck: 희귀도 보너스, per: 하루 횟수), `spMul`/`spLuck`, `spawnWorldBoss`/`spawnRushBoss`/`specialBossDown`, 타이머 `special.t`/`updateSpTimer`(#spTimer), 수호자 `e.guardian`, 황금 몹 `e.goldy`
+
+- 장비 칸 `GEAR_SLOTS`(equipment 키 10개: ring1/ring2 포함), 아이템 부위 `ITEM_SLOTS`(ring 하나), `SLOT_STAT`/`SLOT_W`/`rollSlot`/`slotIcon`(아이콘 -1·-2는 `drawSlotGlyph`), 반지 칸 선택 `slotKeyFor`, 비교 대상 `eqFor`, 평타 속도 `state.aspd`
 
 ## 현재 제약/미완료
 
