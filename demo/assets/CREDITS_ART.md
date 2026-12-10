@@ -238,11 +238,15 @@ Flare(https://github.com/flareteam/flare-game) `mods/fantasycore/images/icons/ic
 - 라이선스: CC-BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)
 - 작가: Flare 아트 팀 — Clint Bellanger, Justin Nichol, Blarumyrran, Brandon Morris, Holly Daniel, Justin Jacobs, Jessica "Zeldyn" Cox, remaxim, rubberduck, Sarah Benalene, Scrittl, Stefan Beller 외 (Flare CREDITS.txt 참고)
 
-## 던전 벽 (`assets/walls.png`)
-이 프로젝트에서 직접 그린 타일입니다.
+## 던전 바닥·벽·소품 (`assets/tiles/floors.png`, `walls.png`, `props.png`)
+Dungeon Crawl Stone Soup(https://github.com/crawl/crawl) `crawl-ref/source/rltiles/dngn`의 타일을 골라 채도·밝기를 맞추고 벽 윗면 테두리·그림자를 덧그렸습니다.
+- 라이선스: CC0 1.0 (퍼블릭 도메인, 출처 표기 의무 없음 — 감사의 뜻으로 표기)
+- 작가: Dungeon Crawl Stone Soup 팀과 기여자, RLTiles
+
+## 직접 그린 그림
+- `assets/tiles/chest.png`(상자), `assets/tiles/fire.png`(촛대·횃불·화로), `assets/walls.png`(예비 벽)
 
 ## 그 외
-- 소품·상자·횃불: CraftPix 무료 던전 팩 (`assets/craftpix/ATTRIBUTION.md`)
 - 음악: `assets/music/CREDITS.md`
 - 타이틀 아트: 프로젝트 소유자 제공
 
