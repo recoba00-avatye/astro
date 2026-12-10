@@ -449,3 +449,127 @@ body.class-knight .resource.mana .orb{filter:hue-rotate(160deg) saturate(1.3)}
 .equipment-slot.filled:not(.expanded) .item-actions{display:none}
 .equipment-slot.filled:not(.expanded)::after{content:'탭: 강화·재련·해제';font-size:9.5px;color:#7d6c50;align-self:flex-end}
 .equipment-slot.filled{min-height:0!important}
+/* ---- v62 compact UI: 촘촘한 버튼·작은 글자·고정 헤더 + 스크롤 본문 ---- */
+.modal button{line-height:1.2}
+/* 가방: 헤더 한 줄에 제목·능력치·탭·닫기, 아래는 전부 스크롤 영역 */
+.inventory-card{display:grid!important;width:min(1000px,96vw)!important;height:min(94dvh,780px)!important;box-sizing:border-box;grid-template-columns:minmax(0,1fr) auto auto!important;grid-template-rows:auto minmax(0,1fr)!important;grid-template-areas:"head tabs x" "pane pane pane"!important;column-gap:8px!important;row-gap:6px!important;padding:7px 9px!important}
+.inventory-card>header{display:contents!important}
+.inventory-card>header>div{grid-area:head;align-self:center;gap:8px!important}
+.inventory-card>header h2{font-size:14px!important}
+.inventory-card>header p,#inventoryStats{font-size:10.5px!important;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inventory-card>header>button,#inventoryClose{grid-area:x;width:28px!important;height:26px!important;font-size:17px!important;padding:0!important;align-self:center}
+.inventory-card>.inv-tabs{grid-area:tabs!important;display:flex!important;gap:3px!important;margin:0!important;align-self:center}
+.inventory-card>.inv-tabs button{padding:4px 10px!important;font-size:11px!important;white-space:nowrap}
+.inv-gear{grid-template-columns:minmax(180px,30%) 1fr!important;gap:8px!important}
+.inv-col{padding-right:2px!important}
+.inv-col>.inventory-heading{margin:0 0 5px!important;padding:3px 0!important;font-size:11.5px!important;min-height:24px;box-sizing:border-box}
+.inv-bag>.inventory-heading{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:4px!important;white-space:nowrap}
+.inv-bag>.inventory-heading::-webkit-scrollbar{display:none}
+.inv-bag>.inventory-heading>span{margin-right:auto;font-size:11.5px}
+.inventory-heading button,#sellJunkBtn,#filterBtn,#sortBagBtn,#usePotionBtn{margin-left:0!important;padding:3px 7px!important;font-size:10px!important;white-space:nowrap;flex:none}
+.inv-bag .inventory-grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))!important;gap:5px!important}
+.inventory-item{padding:5px 6px!important;gap:3px!important}
+.inventory-item b,.inventory-item>b,.inventory-item .ic-name{font-size:11px!important}
+.inventory-item small{font-size:9.5px!important;line-height:1.3!important}
+.inventory-item .ic-main,.inventory-item .ic-main em{font-size:10px!important}
+.inventory-item .ic-rar{font-size:9px!important}
+.inventory-item .ic-score{font-size:10.5px!important}
+.slot-badge{font-size:9px!important;padding:0 4px!important}
+.chips{gap:3px!important}
+.chip{font-size:9px!important;padding:0 4px!important}
+.inventory-item .sockets small{font-size:9px!important}
+.inventory-item .item-actions{flex-wrap:nowrap!important;gap:3px!important}
+.inventory-item .item-actions button,.equipment-slot .item-actions button{padding:3px 6px!important;font-size:10px!important;white-space:nowrap}
+.inventory-item .item-actions .lock-btn{padding:3px 4px!important}
+.inventory-item.filled::after{font-size:7.5px!important;bottom:3px!important;right:4px!important}
+.inventory-item.empty{min-height:24px!important;padding:2px!important}
+.equipment-row{gap:4px!important}
+.equipment-slot{min-height:0!important;padding:4px 8px!important;gap:3px!important}
+.equipment-slot b{font-size:11px!important}
+.equipment-slot small{font-size:9.5px!important}
+.inventory-tip{display:none!important}
+/* 스킬·룬 탭 */
+.inv-skills .skillbook-panel>.inventory-heading{font-size:11px!important;margin:0 0 5px!important}
+.learned-skills{gap:4px!important}
+.learned-skill{grid-template-columns:22px minmax(0,1fr) 72px 44px!important;gap:5px!important;padding:5px 6px!important}
+.learned-skill-icon{font-size:14px!important}
+.learned-skill-info b{font-size:11px!important}
+.learned-skill-info small{font-size:9.5px!important}
+.learned-skill select,.learned-skill button{font-size:10px!important;padding:3px 4px!important}
+.rune-row{gap:3px!important}
+.rune-row .rune{padding:3px 6px!important;gap:1px!important}
+.rune-row .rune b{font-size:10px!important}
+.rune-row .rune small{font-size:9px!important}
+/* 야영지: 헤더 한 줄(제목·상태·소리·닫기), 좌측 탭 목록, 우측 본문만 스크롤 */
+.camp-card{display:grid!important;width:min(1000px,96vw)!important;height:min(94dvh,780px)!important;box-sizing:border-box;grid-template-columns:96px minmax(0,1fr) auto auto!important;grid-template-rows:auto minmax(0,1fr)!important;grid-template-areas:"title status sound leave" "tabs body body body"!important;column-gap:8px!important;row-gap:6px!important;padding:7px 9px!important}
+.camp-card>h2{font-size:14px!important}
+.camp-card>.camp-status{font-size:10.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.camp-card>.camp-sound,.camp-card>.camp-leave{width:auto!important;margin:0!important;padding:3px 9px!important;font-size:10.5px!important;align-self:center;white-space:nowrap}
+.camp-card>.camp-tabs{gap:3px!important}
+.camp-card>.camp-tabs button{padding:5px 7px!important;font-size:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.camp-body{padding-right:2px!important}
+.camp-npc{font-size:10px!important;margin:0 0 5px!important;line-height:1.4!important}
+.camp-npc small{font-size:9px!important}
+.camp-row{padding:5px 8px!important;margin-bottom:4px!important;gap:6px!important}
+.camp-row b{font-size:11.5px!important}
+.camp-row small{font-size:9.5px!important;line-height:1.35!important}
+.camp-row button,.camp-body button{min-width:48px;padding:4px 9px!important;font-size:10.5px!important;white-space:nowrap}
+.gamble-grid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))!important;gap:4px!important}
+.gamble-grid button{min-width:0!important;padding:4px 6px!important}
+.gamble-grid button b{font-size:11px!important}
+.gamble-grid button small{font-size:9px!important}
+.gamble-result{padding:6px 8px!important;margin-top:6px!important}
+.gamble-result b{font-size:11.5px!important}
+.gamble-result small{font-size:9.5px!important}
+.stash-row{padding:3px 6px!important;gap:5px!important}
+.stash-row b{font-size:10.5px!important}
+.stash-row small{font-size:9px!important}
+.stash-head{font-size:11px!important}
+.ach-bar{min-width:60px}
+/* 특성 트리 */
+.tree-card{padding:6px 8px!important}
+.tree-head b{font-size:14px!important}
+.tree-head .spec-title{font-size:10px!important}
+.tree-head .tp{font-size:11.5px!important}.tree-head .tp em{font-size:14px!important}
+.tree-head .tlv{font-size:10.5px!important}
+.tree-reset{padding:3px 8px!important;font-size:10.5px!important}
+.tree-x{width:28px!important;height:26px!important;font-size:17px!important}
+.tree-tabs{gap:3px!important}
+.tree-tabs button{padding:3px 2px!important}
+.tree-tabs button span{font-size:13px!important}
+.tree-tabs button b{font-size:11px!important}
+.tree-tabs button small,.tree-tabs button em{font-size:9px!important}
+.tree-detail{padding:6px!important}
+.td-head b{font-size:12.5px!important}.td-head small{font-size:9.5px!important}
+.td-head .ti{width:28px!important;height:28px!important;font-size:16px!important}
+.td-desc{font-size:10.5px!important;margin:4px 0!important}
+.td-rank{font-size:11px!important}.td-rank b{font-size:13px!important}
+.td-eff{padding:4px 6px!important;font-size:10.5px!important;margin-bottom:4px!important}
+.td-eff span{font-size:9.5px!important}
+.td-invest{padding:5px!important;font-size:11.5px!important}
+.td-note{font-size:9.5px!important}
+.td-slots button{padding:3px 0!important;font-size:11px!important}
+.td-slots button small{font-size:8.5px!important}
+/* 레벨·승리·패배 등 일반 모달 버튼도 한 단계 작게 */
+.modal-card .gameover-actions button,.upgrade-list button,.skip-upgrade{padding:7px 10px!important;font-size:11.5px!important}
+/* 전투 HUD 버튼 */
+@media(max-width:760px),(max-height:560px) and (pointer:coarse){
+ .bag-open,.camp-open,.tree-open{font-size:11px!important;padding:5px 8px!important}
+ .bag-open b,.camp-open b,.tree-open b{font-size:10.5px!important}
+ .skill-mode-toggle{font-size:10px!important;height:24px!important}
+}
+.inventory-item.filled::after{display:none!important}
+.inventory-card>header .eyebrow,.camp-card>.eyebrow{display:none!important}
+.inventory-card>header>div{display:flex!important;align-items:baseline!important;min-width:0}
+.inventory-card>.inv-pane{grid-area:pane!important;min-height:0}
+.camp-card>h2{grid-area:title!important;margin:0!important;text-align:left!important;align-self:center}
+.camp-card>.camp-status{grid-area:status!important;margin:0!important;text-align:right!important;align-self:center}
+.camp-card>.camp-tabs{grid-area:tabs!important;display:grid!important;grid-template-columns:1fr!important;align-content:start;margin:0!important;min-height:0;overflow-y:auto}
+.camp-card>.camp-body{grid-area:body!important;min-height:0}
+.camp-card>.camp-sound{grid-area:sound!important}.camp-card>.camp-leave{grid-area:leave!important}
+.camp-card>.camp-tabs button{text-align:left}
+.inventory-item .item-actions{flex-wrap:wrap!important}
+.camp-row button,.stash-row button{flex:none}
+.inventory-item .item-actions button{padding:3px 5px!important}
+.inventory-item .item-actions .lock-btn{padding:2px 3px!important;font-size:9px!important;margin-left:auto}
+.equipment-slot:not(.filled){padding:3px 8px!important}
