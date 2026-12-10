@@ -19,7 +19,7 @@
 - 일반 몬스터 초기 9마리, 최대 18마리, 스폰 주기 단축
 - 화면 프레임과 모바일 조작을 기기 좌우 가장자리에서 띄우고 가로형 안전 여백 적용
 - 디아블로 고대 보장 보상, 승리 화면, 파밍 계속/재도전 선택 추가
-- PWA 캐시 버전은 `demo/sw.js`에 기록되어 있음(현재 `ashen-relic-v49`). 앱 파일 수정 시 버전을 올립니다.
+- PWA 캐시 버전은 `demo/sw.js`에 기록되어 있음(현재 `ashen-relic-v51`). 앱 파일 수정 시 버전을 올립니다.
 - 캠페인 5장 `CHAPTERS`(`abil`로 보스 패턴, `final` 최종장, `mobHue`), 테마 15개 `THEMES`, 난이도 `DIFF`(노멀/나이트메어/헬/고행), 난이도별 웨이포인트 `maxDepths`, 다음 난이도 이동 `setDifficulty(i,silent)`
 - 마을 `goTown`/`leaveTown`/`toggleTown`(던전 상태는 `dungeonSnap`에 보관), `townLayout`, `NPC_DEFS`/`talkNpc`/`drawTown`. 안전 영역 CSS 변수 `--sa-t/r/b/l`
 - 맵 테마 `THEMES`(`themeOf`, `makeFloorAtlas`, `decorateFloor`), 조명 `drawLighting`(`world.lights`, `lightXf`), 횃불 `world.fires`, 상자 `world.chests`. 몬스터 역할 `FOE`/`ROLE_UI`
@@ -28,12 +28,17 @@
 - 챕터 `CHAPTERS`(3층 단위, `chapterInfo`/`floorInChapter`/`isFinalFloor`/`cycleOf`), 층 생성 `generateLayout`(64×46)·`populateFloor`·`world.stairs`, 웨이포인트(`maxDepth` 저장). 손으로 만든 1층 맵 `handLayout`은 더 이상 쓰지 않음
 - 사운드는 `SFX.play(name)`(Web Audio 절차 생성, 파일 없음)·`SFX.startAmbient()`, 화면 연출은 `hurtFlash`/`screenFlash`/`hitStop`
 - 난이도 `DIFF`(`difficulty`/`diffMax` 저장)와 세트 장비 `SETS`(`setOn(key,n)`으로 효과 판정)
-- 야영지(`openCamp`/`renderCamp`: 상인 `SHOP`, 도박 `gamble`, 정복자 `PARAGON`)와 레벨 상한 `LEVEL_CAP=30`. 정복자 진행은 저장되고 새 영웅에게도 유지
+- 야영지(`openCamp`/`renderCamp`: 상인 `SHOP`, 도박 `gamble`, 정복자 `PARAGON`)와 레벨 상한 `LEVEL_CAP=50`(시작 레벨 1, `xpNeed`). 정복자 진행은 저장되고 새 영웅에게도 유지
 - 스킬 룬(`RUNES`, `rune()`, `skillCd`/`skillCost`)과 장착 장비 강화·재련(`upgradeGear`/`enchantGear`). 룬 선택과 강화 단계는 저장됨
 - 직업 선택(힐러/기사)과 기사 근접 전투·분노 자원·직업별 전설. 직업 정의는 `app.js`의 `CLASSES`, 기사 스프라이트는 `demo/assets/knight/`, 근접 이펙트 7종은 `PixelFX_v4`에서 `demo/pixel_fx`로 복사
 - 균열식 층 진행(정화 진행도 → 균열 수호자 → 다음 층), 2층부터 무작위 맵, 층별 스케일링, 탐색형 미니맵, 히트스톱·넉백·생명 구슬. 보스는 더 이상 타이머로 나오지 않음
 - 디아블로식 전리품(등급·옵션·전설 능력·바닥 이름표·빛기둥·판매)과 챔피언 몬스터 추가. 규칙은 `TODO.md`의 “아이템 규칙”
 - 가방 장비 칸에 장착 장비 대비 공격/방어/종합 증감 표시, 인벤토리 모달의 가방 개수(`#bagItemsCount`) 갱신과 “상향” 배지 위치 수정
+
+- 특성 트리 `TREE`(직업별 3탭, 노드 `{id,r,c,lv,req,max,per}`), 랭크 `talents`/`talentPts`/`talentFree`(무료 1랭크 스킬)/`talentBonus`(기술서 포인트) 저장. 배율 `skMul(name)`(cast 안의 모든 `state.power`에 적용), `basicMul`, `rageMul`, `tr(id)`, 룬 해금 `runeReq`. UI `openTree`/`renderTree`/`invest`/`resetTree`, HUD `#treeOpen`
+- 타이틀 `showTitle(hadSave)`, 프롤로그 `showPrologue`, 챕터 인트로 `showStory`→`cine(opts)`(`#cine`, `[data-story-go]`), 전투 개시 `battleStart(sub)`, 세계관 텍스트 `LORE`/`PROLOGUE`. 타이틀을 거치기 전(`booted=false`)에는 저장하지 않음. 새 게임은 저장 삭제 후 `sessionStorage['ar-boot']='new'`로 새로고침
+- 평타 버튼 `buttonAttack`/`whiff`(`attackHeld` 누르고 있는 동안 반복), 돌진 대상 `chargePick`/`clearLine`, 방향 맞춘 먼지 `dustFx`
+- 밸런스: 적 생명력 `3×(1+0.4×(층-1))×난이도`, 적 피해 층당 +18%, 장비 공격 `(20+ilvl×6)×배율`/방어 `(10+ilvl×3)×배율`. 야영지 '플레이 기록' 탭(층별 시간·처치·사망·물약·DPS·받은 DPS, JSON 복사)으로 실플레이 데이터 수집
 
 ## 현재 제약/미완료
 
