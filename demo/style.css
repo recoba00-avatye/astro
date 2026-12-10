@@ -703,3 +703,25 @@ body:not(.class-knight) .mobile-attack::after{background:url('assets/ui/icons.pn
 }
 @media(max-width:760px),(max-height:560px) and (pointer:coarse){.bag-open::before{background-position:-80px -0px!important}}
 .inventory-card{position:relative}
+/* ---- v66 창고 아이콘 칸, 자동 획득 설정 ---- */
+.stash-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:4px}
+.stash-cell{aspect-ratio:1;cursor:pointer;min-height:0!important;padding:0!important;border:0!important;background:none!important;display:block!important}
+.stash-cell.empty{border:1px dashed #3a3128!important;background:#0f0d0b!important;border-radius:4px;cursor:default}
+.stash-cell:active .tile{transform:scale(.94)}
+.stash-head small{font-size:9px;color:#8a7d66;margin-left:4px}
+.camp-card{position:relative}
+.camp-card>.item-pop{grid-area:auto;position:absolute;inset:0;z-index:20}
+.pick-card{width:min(380px,94%)!important}
+.pick-help{font-size:10px;color:#9b8c76;line-height:1.4}
+.pick-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid #2c251d}
+.pick-row>span{font-size:11.5px;font-weight:700}
+.seg{display:flex;gap:2px;flex:none}
+.seg button{padding:4px 9px;font-size:10.5px;background:#1a1511;border:1px solid #4d4130;color:#9b8c76;border-radius:3px}
+.seg button.on{background:#3a2c16;border-color:#d8b45e;color:#ffe2a0}
+.seg button[data-pick$=":sell"].on{background:#3a2c14;border-color:#e0a040;color:#ffd27a}
+.seg button[data-pick$=":skip"].on{background:#2a1a1a;border-color:#a05048;color:#ffb0a0}
+.seg button:disabled{opacity:.3}
+#filterBtn.on{border-color:#d8b45e!important;color:#ffe2a0!important}
+.pick-row{padding:2px 0!important}
+.seg button{padding:3px 8px!important}
+.pick-card .pop-body{gap:3px}

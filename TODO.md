@@ -192,3 +192,5 @@ python -m http.server 8765 --directory demo
 
 - [x] v65 던전 바닥·벽 15테마+야영지를 Dungeon Crawl Stone Soup(CC0) 타일로 교체(테마별 바닥 32칸·벽 정면/윗면), 소품(무너진 기둥·묘비·해골창·책더미·석관·독서대·천사상 등) 교체, 상자·촛대·횃불·화로 직접 그림. CraftPix 그림은 이제 안 씀
 - [ ] 안 쓰는 옛 에셋 폴더 정리(craftpix, pixel_monsters, items/item_icons, ui/skill_icons, dungeon_floor_atlas) — 파일 삭제 권한 필요
+
+- [x] v66 창고도 아이콘 칸+팝업(보관/꺼내기), 자동 획득 설정(일반·마법·희귀·세트·전설/보석/룬/부적·열쇠/스킬북별 줍기·판매·무시), 아이템 아이콘 검은 배경 투명 처리

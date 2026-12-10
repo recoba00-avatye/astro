@@ -19,7 +19,7 @@
 - 일반 몬스터 초기 9마리, 최대 18마리, 스폰 주기 단축
 - 화면 프레임과 모바일 조작을 기기 좌우 가장자리에서 띄우고 가로형 안전 여백 적용
 - 디아블로 고대 보장 보상, 승리 화면, 파밍 계속/재도전 선택 추가
-- PWA 캐시 버전은 `demo/sw.js`에 기록되어 있음(현재 `ashen-relic-v65`, 음악은 별도 캐시 `ashen-relic-music-v1`). 앱 파일 수정 시 버전을 올립니다.
+- PWA 캐시 버전은 `demo/sw.js`에 기록되어 있음(현재 `ashen-relic-v66`, 음악은 별도 캐시 `ashen-relic-music-v1`). 앱 파일 수정 시 버전을 올립니다.
 - 캠페인 5장 `CHAPTERS`(`abil`로 보스 패턴, `final` 최종장, `mobHue`), 테마 15개 `THEMES`, 난이도 `DIFF`(노멀/나이트메어/헬/고행), 난이도별 웨이포인트 `maxDepths`, 다음 난이도 이동 `setDifficulty(i,silent)`
 - 마을 `goTown`/`leaveTown`/`toggleTown`(던전 상태는 `dungeonSnap`에 보관), `townLayout`, `NPC_DEFS`/`talkNpc`/`drawTown`. 안전 영역 CSS 변수 `--sa-t/r/b/l`
 - 맵 테마 `THEMES`(`themeOf`, `makeFloorAtlas`, `decorateFloor`), 조명 `drawLighting`(`world.lights`, `lightXf`), 횃불 `world.fires`, 상자 `world.chests`. 몬스터 역할 `FOE`/`ROLE_UI`
@@ -85,7 +85,7 @@ git pull --ff-only origin main
 
 ## v62 UI 컴팩트 패스
 - style.css 끝 `v62 compact UI` 블록이 최종 오버라이드(대부분 !important). 가방: header display:contents → 그리드 영역 head/tabs/x, pane 전체 폭. 야영지: 열 96px 탭 + 헤더(제목·상태·소리·닫기). 아이템 카드 ::after 힌트 숨김.
-- SW 캐시 ashen-relic-v65
+- SW 캐시 ashen-relic-v66
 
 ## v63 아트 교체
 - 캐릭터: assets/{knight,healer,merc_spear,merc_nun}/ 8열x4행(위·대각·아래·옆) 192px 셀, pivot [96,126], scale 1.12. portrait.png는 초상화.
@@ -93,14 +93,19 @@ git pull --ff-only origin main
 - 아이콘: assets/ui/icons.png(64px, 16열) + JS ICO 맵, gi(key,cls)/itemIco(item)/drawIco(). 출처 assets/CREDITS_ART.md.
 - 타격감: PixelChar.silhouette(img,color) 캐시로 흰 번쩍임/외곽선. SW는 allSettled로 설치(없는 파일 때문에 설치 실패하던 문제 수정).
 - 생성 스크립트는 클라우드 작업공간(/home/claude/w/lpc, /home/claude/w/icons)에만 있음.
-- SW 캐시 ashen-relic-v65
+- SW 캐시 ashen-relic-v66
 
 ## v64 가방 칸·팝업, HUD
 - renderInventory가 카드 HTML을 cell._full에 보관하고 칸에는 itemTile()만 그림. 칸 클릭 → openItemPop(cell) → #itemPop(.inventory-card 안)에 _full과 장착 비교를 그림. 기존 data-equip 등 버튼 처리 그대로, 렌더 후 refreshItemPop()이 팝업 갱신/닫기.
 - HUD: .hud-btns 컨테이너(가방·야영지·특성), #hudPortrait, 모바일에서 .frame-top을 상단줄로. CSS는 style.css 끝 v64 블록.
-- SW 캐시 ashen-relic-v65
+- SW 캐시 ashen-relic-v66
 
 ## v65 던전 타일
 - assets/tiles/floors.png: 테마별 256x128(8x4칸) 세로로 16줄(THEMES 15 + 야영지). walls.png: 테마별 128x64(정면 4 + 윗면 4). TI=THEMES.indexOf(T)(야영지 15)로 줄 선택, 없으면 예전 절차 생성으로 대체.
 - props.png 32px 12칸(PROP_SETS wood 0~5, pots 6~11), chest.png(닫힘 0, 열림 24), fire.png 예전 fire_animation과 같은 배치.
-- SW 캐시 ashen-relic-v65
+- SW 캐시 ashen-relic-v66
+
+## v66
+- pickRules(localStorage ashen-relic-pick), pickCat/pickRuleFor, openPickPop(가방 #filterBtn). 무시는 l.skip으로 끌어당김/줍기 제외, 바닥에 반투명.
+- 창고: stashRow가 타일, #campPop(openStashPop/closeStashPop).
+- SW 캐시 ashen-relic-v66
