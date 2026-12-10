@@ -19,7 +19,8 @@
 - 일반 몬스터 초기 9마리, 최대 18마리, 스폰 주기 단축
 - 화면 프레임과 모바일 조작을 기기 좌우 가장자리에서 띄우고 가로형 안전 여백 적용
 - 디아블로 고대 보장 보상, 승리 화면, 파밍 계속/재도전 선택 추가
-- PWA 캐시 버전은 `demo/sw.js`에 기록되어 있음(현재 `ashen-relic-v37`). 앱 파일 수정 시 버전을 올립니다.
+- PWA 캐시 버전은 `demo/sw.js`에 기록되어 있음(현재 `ashen-relic-v38`). 앱 파일 수정 시 버전을 올립니다.
+- 난이도 `DIFF`(`difficulty`/`diffMax` 저장)와 세트 장비 `SETS`(`setOn(key,n)`으로 효과 판정)
 - 야영지(`openCamp`/`renderCamp`: 상인 `SHOP`, 도박 `gamble`, 정복자 `PARAGON`)와 레벨 상한 `LEVEL_CAP=30`. 정복자 진행은 저장되고 새 영웅에게도 유지
 - 스킬 룬(`RUNES`, `rune()`, `skillCd`/`skillCost`)과 장착 장비 강화·재련(`upgradeGear`/`enchantGear`). 룬 선택과 강화 단계는 저장됨
 - 직업 선택(힐러/기사)과 기사 근접 전투·분노 자원·직업별 전설. 직업 정의는 `app.js`의 `CLASSES`, 기사 스프라이트는 `demo/assets/knight/`, 근접 이펙트 7종은 `PixelFX_v4`에서 `demo/pixel_fx`로 복사
