@@ -130,22 +130,9 @@
       ctx.globalAlpha = this.alpha;
       ctx.translate(Math.round(this.x + this.offsetX + sx), Math.round(this.y));
       ctx.scale(flip ? -this.scale : this.scale, this.scale);
+      if (this.flash > 0) ctx.filter = 'sepia(1) saturate(7) hue-rotate(330deg) brightness(1.18)';
       ctx.drawImage(img, cx * fw, cy * fh, fw, fh, -piv[0], -piv[1] - 1, fw, fh);
-      if (this.flash > 0) {
-        ctx.globalCompositeOperation = 'source-atop';
-      }
       ctx.restore();
-      if (this.flash > 0) {
-        // white flash: redraw silhouette brightened
-        ctx.save();
-        ctx.globalAlpha = 0.85;
-        ctx.filter = 'brightness(4) saturate(0)';
-        ctx.translate(Math.round(this.x + this.offsetX + sx), Math.round(this.y));
-        ctx.scale(flip ? -this.scale : this.scale, this.scale);
-        ctx.imageSmoothingEnabled = false;
-        ctx.drawImage(img, cx * fw, cy * fh, fw, fh, -piv[0], -piv[1] - 1, fw, fh);
-        ctx.restore();
-      }
     }
   }
 
