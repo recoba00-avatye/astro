@@ -19,7 +19,7 @@
 - 일반 몬스터 초기 9마리, 최대 18마리, 스폰 주기 단축
 - 화면 프레임과 모바일 조작을 기기 좌우 가장자리에서 띄우고 가로형 안전 여백 적용
 - 디아블로 고대 보장 보상, 승리 화면, 파밍 계속/재도전 선택 추가
-- PWA 캐시 버전은 `demo/sw.js`에 기록되어 있음(현재 `ashen-relic-v57`, 음악은 별도 캐시 `ashen-relic-music-v1`). 앱 파일 수정 시 버전을 올립니다.
+- PWA 캐시 버전은 `demo/sw.js`에 기록되어 있음(현재 `ashen-relic-v58`, 음악은 별도 캐시 `ashen-relic-music-v1`). 앱 파일 수정 시 버전을 올립니다.
 - 캠페인 5장 `CHAPTERS`(`abil`로 보스 패턴, `final` 최종장, `mobHue`), 테마 15개 `THEMES`, 난이도 `DIFF`(노멀/나이트메어/헬/고행), 난이도별 웨이포인트 `maxDepths`, 다음 난이도 이동 `setDifficulty(i,silent)`
 - 마을 `goTown`/`leaveTown`/`toggleTown`(던전 상태는 `dungeonSnap`에 보관), `townLayout`, `NPC_DEFS`/`talkNpc`/`drawTown`. 안전 영역 CSS 변수 `--sa-t/r/b/l`
 - 맵 테마 `THEMES`(`themeOf`, `makeFloorAtlas`, `decorateFloor`), 조명 `drawLighting`(`world.lights`, `lightXf`), 횃불 `world.fires`, 상자 `world.chests`. 몬스터 역할 `FOE`/`ROLE_UI`
@@ -48,6 +48,8 @@
 - 용병 `merc`/`MERC_TYPES`/`hireMerc`/`reviveMerc`/`mercUpdate`/`drawMerc`/`updateMercHud`/`mercCampHtml`(저장 `merc:{type,dead,hp}`), 야영지 NPC `merc`. 몬스터 어픽스 `MODS`/`e.mods`/`modHurt`/`modHit`/`modDeath`/`modTick`/`modTeleport`, 디버프 `debuffs`(chill/burn), 저주 `curseNear`
 
 - 능력치 `attr`/`attrPts`/`ATTR`/`spendAttr`/`renderAttr`(특성 창 treeTab 3), 평타 속도 `atkMul()`. 룬 `RUNE_ITEMS`/`RUNE_BY`/`makeRune`/`runeTier`/`runeBonus`, 룬워드 `RUNEWORDS`/`checkRuneword`(희귀도 `룬워드`, 새 옵션 키 powPct/hpPct/defPct/dr은 `AFFIX`에 slots:[]로 등록되어 무작위 옵션에는 안 나옴), 도감 `rwCampHtml`
+
+- 보스 고유 기술 `bossTick`/`bossSpecial`(e.bossKind 0~4), 예고 `bossFx`/`bossTell`/`drawBossFx`, 번개 줄기 `beams`, `segDist`. 성유물 퀘스트 `RELIC_Q`/`relicKey`(questDone에 F=발견·D=완료 키 저장)/`findRelic`/`turnInRelics`(goTown 후 자동)/`relicAttrBonus`. 디버그 `__game.dbg`
 
 ## 현재 제약/미완료
 
