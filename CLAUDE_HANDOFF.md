@@ -19,7 +19,7 @@
 - 일반 몬스터 초기 9마리, 최대 18마리, 스폰 주기 단축
 - 화면 프레임과 모바일 조작을 기기 좌우 가장자리에서 띄우고 가로형 안전 여백 적용
 - 디아블로 고대 보장 보상, 승리 화면, 파밍 계속/재도전 선택 추가
-- PWA 캐시 버전은 `demo/sw.js`에 기록되어 있음(현재 `ashen-relic-v62`, 음악은 별도 캐시 `ashen-relic-music-v1`). 앱 파일 수정 시 버전을 올립니다.
+- PWA 캐시 버전은 `demo/sw.js`에 기록되어 있음(현재 `ashen-relic-v63`, 음악은 별도 캐시 `ashen-relic-music-v1`). 앱 파일 수정 시 버전을 올립니다.
 - 캠페인 5장 `CHAPTERS`(`abil`로 보스 패턴, `final` 최종장, `mobHue`), 테마 15개 `THEMES`, 난이도 `DIFF`(노멀/나이트메어/헬/고행), 난이도별 웨이포인트 `maxDepths`, 다음 난이도 이동 `setDifficulty(i,silent)`
 - 마을 `goTown`/`leaveTown`/`toggleTown`(던전 상태는 `dungeonSnap`에 보관), `townLayout`, `NPC_DEFS`/`talkNpc`/`drawTown`. 안전 영역 CSS 변수 `--sa-t/r/b/l`
 - 맵 테마 `THEMES`(`themeOf`, `makeFloorAtlas`, `decorateFloor`), 조명 `drawLighting`(`world.lights`, `lightXf`), 횃불 `world.fires`, 상자 `world.chests`. 몬스터 역할 `FOE`/`ROLE_UI`
@@ -85,4 +85,12 @@ git pull --ff-only origin main
 
 ## v62 UI 컴팩트 패스
 - style.css 끝 `v62 compact UI` 블록이 최종 오버라이드(대부분 !important). 가방: header display:contents → 그리드 영역 head/tabs/x, pane 전체 폭. 야영지: 열 96px 탭 + 헤더(제목·상태·소리·닫기). 아이템 카드 ::after 힌트 숨김.
-- SW 캐시 ashen-relic-v62
+- SW 캐시 ashen-relic-v63
+
+## v63 아트 교체
+- 캐릭터: assets/{knight,healer,merc_spear,merc_nun}/ 8열x4행(위·대각·아래·옆) 192px 셀, pivot [96,126], scale 1.12. portrait.png는 초상화.
+- 몬스터: assets/monsters/<종>/{Idle,Walk,Attack,Hurt,Dead}.png, 4행(위·왼·아래·오른) 192px 셀. species.lpc=true면 enemyRow(e)로 방향 행 선택.
+- 아이콘: assets/ui/icons.png(64px, 16열) + JS ICO 맵, gi(key,cls)/itemIco(item)/drawIco(). 출처 assets/CREDITS_ART.md.
+- 타격감: PixelChar.silhouette(img,color) 캐시로 흰 번쩍임/외곽선. SW는 allSettled로 설치(없는 파일 때문에 설치 실패하던 문제 수정).
+- 생성 스크립트는 클라우드 작업공간(/home/claude/w/lpc, /home/claude/w/icons)에만 있음.
+- SW 캐시 ashen-relic-v63

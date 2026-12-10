@@ -24,7 +24,19 @@
     });
   }
 
+  const SIL = new Map();
+  /** 실루엣(단색) 캐시: 같은 이미지·색이면 한 번만 만든다 */
+  function silhouette(img, color) {
+    if (!img || !img.naturalWidth) return null;
+    let m = SIL.get(img); if (!m) { m = {}; SIL.set(img, m); }
+    if (m[color]) return m[color];
+    const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+    const x = c.getContext('2d'); x.drawImage(img, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = color; x.fillRect(0, 0, c.width, c.height);
+    return (m[color] = c);
+  }
+
   class PixelChar {
+    static silhouette(img, color) { return silhouette(img, color); }
     static async create(def, resolve) {
       const c = new PixelChar(def);
       const url = (s) => (resolve ? resolve(s) : s);
@@ -75,7 +87,7 @@
       return true;
     }
 
-    hurt() { this.flash = 0.1; this.shake = 0.2; if (!this.dead) this.play('hit', { onEnd: () => this.play('idle') }); }
+    hurt() { this.flash = 0.16; this.shake = 0.2; if (!this.dead) this.play('hit', { onEnd: () => this.play('idle') }); }
 
     die() { this.dead = true; this.play('death'); }
 
@@ -130,8 +142,19 @@
       ctx.globalAlpha = this.alpha;
       ctx.translate(Math.round(this.x + this.offsetX + sx), Math.round(this.y));
       ctx.scale(flip ? -this.scale : this.scale, this.scale);
-      if (this.flash > 0) ctx.filter = 'sepia(1) saturate(7) hue-rotate(330deg) brightness(1.18)';
-      ctx.drawImage(img, cx * fw, cy * fh, fw, fh, -piv[0], -piv[1] - 1, fw, fh);
+      const sxp = cx * fw, syp = cy * fh, dx = -piv[0], dy = -piv[1] - 1;
+      if (this.outline) {
+        const o = silhouette(img, this.outline);
+        if (o) { ctx.save(); ctx.globalAlpha *= this.outlineAlpha ?? 1; const k = 1.2 / this.scale;
+          for (const [ox, oy] of [[-1,0],[1,0],[0,-1],[0,1],[-.7,-.7],[.7,-.7],[-.7,.7],[.7,.7]]) ctx.drawImage(o, sxp, syp, fw, fh, dx + ox * k, dy + oy * k, fw, fh);
+          ctx.restore(); }
+      }
+      if (this.flash > 0 && this.flash > 0.1) { ctx.translate(0, 0); }
+      ctx.drawImage(img, sxp, syp, fw, fh, dx, dy, fw, fh);
+      if (this.flash > 0) {
+        const w = silhouette(img, '#ffffff');
+        if (w) { ctx.globalAlpha = this.alpha * Math.min(1, this.flash / 0.12) * 0.92; ctx.drawImage(w, sxp, syp, fw, fh, dx, dy, fw, fh); }
+      }
       ctx.restore();
     }
   }

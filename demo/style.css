@@ -452,7 +452,7 @@ body.class-knight .resource.mana .orb{filter:hue-rotate(160deg) saturate(1.3)}
 /* ---- v62 compact UI: 촘촘한 버튼·작은 글자·고정 헤더 + 스크롤 본문 ---- */
 .modal button{line-height:1.2}
 /* 가방: 헤더 한 줄에 제목·능력치·탭·닫기, 아래는 전부 스크롤 영역 */
-.inventory-card{display:grid!important;width:min(1000px,96vw)!important;height:min(94dvh,780px)!important;box-sizing:border-box;grid-template-columns:minmax(0,1fr) auto auto!important;grid-template-rows:auto minmax(0,1fr)!important;grid-template-areas:"head tabs x" "pane pane pane"!important;column-gap:8px!important;row-gap:6px!important;padding:7px 9px!important}
+.inventory-card{display:grid!important;width:min(1000px,calc(100vw - var(--sa-l,0px) - var(--sa-r,0px) - 22px))!important;height:min(780px,calc(100dvh - var(--sa-t,0px) - var(--sa-b,0px) - 18px))!important;box-sizing:border-box;grid-template-columns:minmax(0,1fr) auto auto!important;grid-template-rows:auto minmax(0,1fr)!important;grid-template-areas:"head tabs x" "pane pane pane"!important;column-gap:8px!important;row-gap:6px!important;padding:7px 9px!important}
 .inventory-card>header{display:contents!important}
 .inventory-card>header>div{grid-area:head;align-self:center;gap:8px!important}
 .inventory-card>header h2{font-size:14px!important}
@@ -501,7 +501,7 @@ body.class-knight .resource.mana .orb{filter:hue-rotate(160deg) saturate(1.3)}
 .rune-row .rune b{font-size:10px!important}
 .rune-row .rune small{font-size:9px!important}
 /* 야영지: 헤더 한 줄(제목·상태·소리·닫기), 좌측 탭 목록, 우측 본문만 스크롤 */
-.camp-card{display:grid!important;width:min(1000px,96vw)!important;height:min(94dvh,780px)!important;box-sizing:border-box;grid-template-columns:96px minmax(0,1fr) auto auto!important;grid-template-rows:auto minmax(0,1fr)!important;grid-template-areas:"title status sound leave" "tabs body body body"!important;column-gap:8px!important;row-gap:6px!important;padding:7px 9px!important}
+.camp-card{display:grid!important;width:min(1000px,calc(100vw - var(--sa-l,0px) - var(--sa-r,0px) - 22px))!important;height:min(780px,calc(100dvh - var(--sa-t,0px) - var(--sa-b,0px) - 18px))!important;box-sizing:border-box;grid-template-columns:96px minmax(0,1fr) auto auto!important;grid-template-rows:auto minmax(0,1fr)!important;grid-template-areas:"title status sound leave" "tabs body body body"!important;column-gap:8px!important;row-gap:6px!important;padding:7px 9px!important}
 .camp-card>h2{font-size:14px!important}
 .camp-card>.camp-status{font-size:10.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .camp-card>.camp-sound,.camp-card>.camp-leave{width:auto!important;margin:0!important;padding:3px 9px!important;font-size:10.5px!important;align-self:center;white-space:nowrap}
@@ -573,3 +573,52 @@ body.class-knight .resource.mana .orb{filter:hue-rotate(160deg) saturate(1.3)}
 .inventory-item .item-actions button{padding:3px 5px!important}
 .inventory-item .item-actions .lock-btn{padding:2px 3px!important;font-size:9px!important;margin-left:auto}
 .equipment-slot:not(.filled){padding:3px 8px!important}
+
+/* ---- v63 아이콘(Flare CC-BY-SA) ---- */
+.gi{--gs:24px;display:inline-block;width:var(--gs);height:var(--gs);flex:none;vertical-align:middle;background:url('assets/ui/icons.png') no-repeat;background-size:calc(var(--gs) * 16) calc(var(--gs) * 9);background-position:calc(var(--gx) * var(--gs) * -1) calc(var(--gy) * var(--gs) * -1);border-radius:3px}
+.gi.ii{--gs:30px;margin-right:2px;border:1px solid #3a3027;background-color:#0d0b09;box-shadow:inset 0 0 6px #000}
+.ic-head{align-items:center!important}
+.stash-row>.gi.ii{--gs:28px}
+.gi.gb{--gs:28px;display:block;margin:0 auto 2px}
+.gi.hb{--gs:18px;margin-right:4px;border-radius:2px}
+.skill-icon{background-image:none!important;font-size:0!important;display:grid!important;place-items:center}
+.skill-icon .gi{--gs:34px;border-radius:4px;box-shadow:0 0 0 1px #0008}
+.learned-skill-icon .gi{--gs:26px}
+.tnode .ti .gi{--gs:30px;border-radius:50%}
+.tnode.locked .ti .gi{filter:grayscale(1) brightness(.6)}
+.td-head .ti .gi{--gs:30px}
+.tree-tabs button>span .gi{--gs:20px}
+.bag-open::before{content:'';width:18px;height:18px;flex:none;background:url('assets/ui/icons.png') no-repeat;background-size:288px 162px;background-position:-90px -0px;border-radius:2px}
+.equipment-slot:not(.filled){position:relative;padding-left:34px!important}
+.equipment-slot:not(.filled)::before{content:'';position:absolute;left:7px;top:50%;width:22px;height:22px;margin-top:-11px;background:url('assets/ui/icons.png') no-repeat;background-size:352px 198px;opacity:.38;filter:grayscale(.6);border-radius:2px}
+.equipment-slot:not(.filled)[data-equipped=weapon]::before{background-position:-132px -66px}
+.equipment-slot:not(.filled)[data-equipped=offhand]::before{background-position:-154px -88px}
+.equipment-slot:not(.filled)[data-equipped=helm]::before{background-position:-264px -88px}
+.equipment-slot:not(.filled)[data-equipped=armor]::before{background-position:-44px -110px}
+.equipment-slot:not(.filled)[data-equipped=gloves]::before{background-position:-198px -110px}
+.equipment-slot:not(.filled)[data-equipped=belt]::before{background-position:-0px -132px}
+.equipment-slot:not(.filled)[data-equipped=boots]::before{background-position:-22px -132px}
+.equipment-slot:not(.filled)[data-equipped=ring1]::before{background-position:-198px -132px}
+.equipment-slot:not(.filled)[data-equipped=ring2]::before{background-position:-198px -132px}
+.equipment-slot:not(.filled)[data-equipped=relic]::before{background-position:-66px -154px}
+body:not(.class-knight) .equipment-slot:not(.filled)[data-equipped=weapon]::before{background-position:-66px -88px}
+body:not(.class-knight) .equipment-slot:not(.filled)[data-equipped=offhand]::before{background-position:-242px -88px}
+body:not(.class-knight) .equipment-slot:not(.filled)[data-equipped=helm]::before{background-position:-308px -88px}
+body:not(.class-knight) .equipment-slot:not(.filled)[data-equipped=armor]::before{background-position:-110px -110px}
+body:not(.class-knight) .equipment-slot:not(.filled)[data-equipped=gloves]::before{background-position:-264px -110px}
+body:not(.class-knight) .equipment-slot:not(.filled)[data-equipped=boots]::before{background-position:-110px -132px}
+.hero-portrait{width:100%!important;height:100%!important;left:0!important;top:0!important;object-fit:contain;image-rendering:pixelated}
+.inv-bag>.inventory-heading{flex-wrap:wrap!important;overflow-x:visible!important;row-gap:3px!important}
+.tnode small{margin-top:6px!important}
+.gem-item .item-actions,.inventory-item .item-actions{flex-wrap:wrap!important}
+.gem-item .item-actions button{flex:1 1 auto!important;min-width:0}
+
+.mobile-attack{font-size:0!important}
+.mobile-attack::after{content:'';position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;background:url('assets/ui/icons.png') no-repeat;background-size:608px 342px;background-position:-152px -38px;border-radius:50%;opacity:.92;pointer-events:none}
+body:not(.class-knight) .mobile-attack::after{background:url('assets/ui/icons.png') no-repeat;background-size:608px 342px;background-position:-418px -0px}
+.mobile-jump{font-size:0!important}
+.mobile-jump::after{content:'';position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;background:url('assets/ui/icons.png') no-repeat;background-size:448px 252px;background-position:-168px -28px;border-radius:50%;opacity:.85;pointer-events:none}
+.potion-quick>span{font-size:0!important;width:30px;height:30px;display:block;background:url('assets/ui/icons.png') no-repeat;background-size:480px 270px;background-position:-60px -0px}
+.class-art{background-size:contain!important;background-position:center bottom!important;background-repeat:no-repeat!important}
+@media(max-width:760px),(max-height:560px) and (pointer:coarse){.merc-hud{left:calc(var(--gl) + 124px)!important}}
+.merc-hud>i{font-size:0!important}
