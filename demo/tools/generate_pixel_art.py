@@ -23,6 +23,24 @@ def draw(k,s,f):
   E(d,(7,7+y,24,23+y),'#62855a');R(d,(9,10+y,22,14+y),'#829b67');R(d,(10,14+y,13,16+y),ink);R(d,(19,14+y,22,16+y),ink);R(d,(11,14+y,12,14+y),'#c45a60');R(d,(20,14+y,21,14+y),'#c45a60');P(d,[(12,18+y),(14,18+y),(13,22+y)],white);P(d,[(18,18+y),(20,18+y),(19,22+y)],white);R(d,(7,22+y,24,28+y),'#5b4548');R(d,(9,23+y,22,25+y),'#806056');R(d,(10,25+y,21,26+y),gold);R(d,(5,22+y,9,25+y),'#80758a',ink);R(d,(22,22+y,26,25+y),'#80758a',ink);wx=26+(3 if s=='Attack_1' and f>1 else 0);R(d,(wx,14+y,wx+2,25+y),'#70513e');R(d,(wx-2,12+y,wx+5,16+y),'#94816b',ink)
  else:
   P(d,[(11,18+y),(3,8+y),(5,25+y),(12,29+y)],'#702b3c');P(d,[(21,18+y),(29,8+y),(27,25+y),(20,29+y)],'#702b3c');P(d,[(8,14+y),(4,2+y),(13,10+y)],'#9c4a4e');P(d,[(20,14+y),(28,2+y),(19,10+y)],'#9c4a4e');E(d,(9,7+y,23,23+y),'#7b3342',ink,2);R(d,(12,11+y,14,13+y),'#ffe087');R(d,(19,11+y,21,13+y),'#ffe087');P(d,[(9,21+y),(6,27+y),(10,31+y),(23,31+y),(26,27+y),(23,21+y)],'#552939');P(d,[(11,22+y),(16,20+y),(21,22+y),(19,28+y),(14,28+y)],'#f1a653');R(d,(14,23+y,18,26+y),'#ffe48a');P(d,[(22,29+y),(28,31),(30,28),(29,26)],'#8b3c4a')
+ # More readable silhouettes and distinct material accents at native pixel scale.
+ if k=='slime':
+  E(d,(8,16+y,23,27+y),'#4d8179',None);R(d,(9,16+y,11,18+y),'#c1f0d0');R(d,(12,18+y,13,19+y),'#e1f8df');R(d,(20,22+y,23,23+y),'#6db8a1');R(d,(14,25+y,19,26+y),'#35595f')
+ elif k=='goblin':
+  R(d,(8,8+y,12,10+y),'#b1c87b');R(d,(20,8+y,23,10+y),'#789450');R(d,(9,17+y,12,19+y),'#6e9356');R(d,(20,17+y,23,19+y),'#6e9356');R(d,(14,22+y,19,23+y),'#a98059');R(d,(15,24+y,18,25+y),'#382e3b');R(d,(28,12+y,29,18+y),'#eff0dd');R(d,(27,12+y,29,13+y),'#fff1bf')
+ elif k=='bat':
+  for px in (4,25):
+   d.line((px,y+6,px+4,y+10),fill='#9382a7',width=1);d.line((px+1,y+10,px+5,y+13),fill='#75678c',width=1)
+  R(d,(14,y+9,15,y+10),'#ffdb9b');R(d,(18,y+9,19,y+10),'#ffdb9b');P(d,[(14,y+13),(16,y+17),(18,y+13)],'#eee1ce')
+ elif k=='wolf':
+  P(d,[(21,12+y),(24,7+y),(27,12+y)],'#b1bac3');R(d,(21,15+y,22,17+y),'#f5d896');R(d,(24,15+y,25,17+y),'#f5d896');P(d,[(24,18+y),(29,18+y),(26,21+y)],'#ded1bc');R(d,(25,18+y,28,19+y),'#342f3b');R(d,(8,28+y,10,30),'#c3ac8b');R(d,(20,28+y,22,30),'#c3ac8b')
+ elif k=='orc':
+  R(d,(8,11+y,23,12+y),'#9caf76');R(d,(8,18+y,23,19+y),'#3e5a46');P(d,[(11,18+y),(14,18+y),(13,22+y)],'#ead9b9');P(d,[(18,18+y),(21,18+y),(19,22+y)],'#ead9b9');R(d,(12,23+y,19,24+y),'#a68b54');R(d,(15,23+y,17,25+y),'#f0c96e');R(d,(5,22+y,8,24+y),'#b39a73');R(d,(23,22+y,26,24+y),'#b39a73');R(d,(wx+1,13+y,wx+2,14+y),'#c8bca6')
+ else:
+  d.line((6,11+y,9,16+y,8,22+y),fill='#b35b5b',width=1);d.line((26,11+y,23,16+y,24,22+y),fill='#b35b5b',width=1)
+  R(d,(11,9+y,13,10+y),'#ffdb90');R(d,(20,9+y,22,10+y),'#ffdb90');R(d,(13,14+y,14,15+y),'#e56559');R(d,(19,14+y,20,15+y),'#e56559')
+  P(d,[(13,20+y),(15,21+y),(14,24+y)],'#f6dcae');P(d,[(18,21+y),(20,20+y),(19,24+y)],'#f6dcae')
+  R(d,(13,22+y,19,23+y),'#f6c36c');R(d,(14,25+y,18,26+y),'#ea8b49')
  if s=='Hurt':
   ov=Image.new('RGBA',(32,32),(255,220,215,0));ov.putalpha(im.getchannel('A').point(lambda a:int(a*.45)));im=Image.alpha_composite(im,ov)
  if s=='Dead':
@@ -33,7 +51,9 @@ for k in ['slime','goblin','bat','wolf','orc','demon']:
  folder=out/('Demon_Lord' if k=='demon' else k.capitalize());folder.mkdir(parents=True,exist_ok=True)
  for s in ['Idle','Walk','Attack_1','Hurt','Dead']:
   sheet=Image.new('RGBA',(512,128),(0,0,0,0))
-  for f in range(4):sheet.alpha_composite(draw(k,s,f),(128*f,0))
+  for f in range(4):
+   frame=draw(k,s,f).resize((128,128),Image.Resampling.NEAREST)
+   sheet.alpha_composite(frame,(128*f,0))
   sheet.save(folder/f'{s}.png')
 items=Image.new('RGBA',(256,256),(0,0,0,0));entries=[]
 for i in range(64):

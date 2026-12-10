@@ -24,6 +24,8 @@
       this.images = {};      // url or atlas name -> Image
       this.list = [];
       this.casings = [];
+      this.updating = false;
+      this.sortDirty = false;
     }
 
     async load(manifestUrl) {
@@ -85,6 +87,8 @@
       };
       if (info.hit === 0) this._hit(inst);
       this.list.push(inst);
+      if (!this.updating) this.list.sort((a, b) => a.z - b.z);
+      else this.sortDirty = true;
       return inst;
     }
 
@@ -120,7 +124,10 @@
     }
 
     update(dt) {
-      for (const p of this.list.slice()) {
+      this.updating = true;
+      const activeCount = this.list.length;
+      for (let i = 0; i < activeCount; i++) {
+        const p = this.list[i];
         if (p.done) continue;
         const info = p.info;
         p.t += dt * p.speed; p.age += dt;
@@ -153,7 +160,11 @@
           }
         }
       }
-      this.list = this.list.filter(p => !p.done);
+      let keep = 0;
+      for (let i = 0; i < this.list.length; i++) if (!this.list[i].done) this.list[keep++] = this.list[i];
+      this.list.length = keep;
+      this.updating = false;
+      if (this.sortDirty) { this.list.sort((a, b) => a.z - b.z); this.sortDirty = false; }
       for (const c of this.casings) {
         c.t += dt;
         if (c.rest > 0) { c.rest += dt; if (c.rest > 1.4) c.alpha = Math.max(0, 1 - (c.rest - 1.4) / 0.5); continue; }
@@ -192,8 +203,7 @@
         ctx.drawImage(img, c.src.ox + f * w, c.src.oy, w, h, -w / 2, -h / 2 - 2, w, h);   // bottom edge sits on the ground
         ctx.restore();
       }
-      const order = this.list.slice().sort((a, b) => a.z - b.z);
-      for (const p of order) {
+      for (const p of this.list) {
         const img = p.src.img;
         if (!img.complete || !img.naturalWidth) continue;
         const { w, h, pivot } = p.info;

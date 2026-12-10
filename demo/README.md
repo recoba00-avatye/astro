@@ -23,3 +23,8 @@ CraftPix 무료 에셋 출처와 라이선스 메모는 `assets/craftpix/ATTRIBU
 ## 생성 픽셀 에셋
 
 `assets/pixel_monsters/`에는 6종의 오리지널 적 시트(대기·이동·공격·피격·사망, 각 4프레임)가 있으며 전투 스폰과 보스 웨이브에서 사용합니다. `assets/items/item_icons.png`는 64칸 장비·소모품·화폐 아틀라스로 전리품 드롭에 연결되어 있습니다. `assets/ui/`에는 스킬 및 인터페이스 아이콘 시트가 있습니다. 에셋은 [generate_pixel_art.py](tools/generate_pixel_art.py)로 Pillow를 이용해 재생성할 수 있습니다.
+
+
+## 모바일 화면과 타일 아트
+
+PWA 화면은 세로 방향으로 고정되어 있으며 전투 뷰포트는 모바일에 맞게 확대됩니다. 조이스틱과 회피·공격 버튼, 생명력/마나·스킬 패널을 엄지 조작 영역에 배치했습니다. 바닥은 32px 돌 타일 32종 아틀라스를 절차적으로 생성해 방 형태에 맞춰 조합합니다. 재생성은 저장소 루트에서 `python demo/tools/generate_dungeon_tiles.py`를 실행하세요. 몬스터 시트는 4프레임씩 이어지는 128px 셀로 구성하고, 작은 원본 픽셀 드로잉을 정수 배율로 확대합니다.

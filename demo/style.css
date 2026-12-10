@@ -6,3 +6,33 @@
 .skip-upgrade{margin-top:14px;padding:9px 12px;width:100%;background:#171411;border:1px solid #554631;color:#b9ad9a;cursor:pointer;font-size:10px}.skip-upgrade:hover{border-color:#b18a4e;color:#f0dfbd}
 
 .skill-icon{font-size:0!important;text-shadow:none!important;background-image:url('assets/ui/skill_icons.png');background-repeat:no-repeat;background-size:160px 40px;inset:2px 5px 8px}.skill-icon.bolt{background-position:0 0}.skill-icon.nova{background-position:-40px 0}.skill-icon.heal{background-position:-80px 0}.skill-icon.smite{background-position:-120px 0}
+
+/* Portrait-first mobile game shell */
+@media(max-width:760px){
+  html,body{height:100%;min-height:0;overflow:hidden;overscroll-behavior:none;touch-action:pan-x pan-y}
+  body{background:#100f0e}
+  .app-shell{width:100%;height:100dvh;min-height:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);}
+  .topbar{height:48px;min-height:48px;padding:0 12px;grid-template-columns:1fr auto;border-bottom-color:#42372a;background:#171411;}
+  .brand{gap:8px}.brand-title{font-size:10px;letter-spacing:2px}.brand-sub{font-size:7px}.sigil{width:27px;height:29px;font-size:16px}
+  .top-actions{gap:6px}.online{display:none}.icon-btn,.install-btn{padding:6px 9px}.icon-btn#soundBtn{display:block}
+  .layout{display:block;flex:1;min-height:0;overflow:hidden;padding:0}
+  .left-rail,.right-rail{display:none}
+  .game-column{height:100%;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:0}
+  .game-frame{min-height:0;border:0;border-bottom:1px solid #584630;box-shadow:none;background:#121015}
+  .frame-top{height:30px;padding:0 12px;font-size:9px;background:linear-gradient(#14120ff2,#14120fa6 75%,transparent)}
+  .floor-label{font-size:8px}.wave-label{font-size:8px}
+  #game{width:100%;height:100%;touch-action:none}
+  .toast{top:40px;font-size:10px}.boss-warning{top:24%;font-size:15px;letter-spacing:1px}
+  .game-controls,.hint-row{display:none}
+  .combat-bar{min-height:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));gap:8px;background:linear-gradient(180deg,#211b16,#141211);border:0;border-top:1px solid #493a2b;display:grid;grid-template-columns:1fr 1fr;grid-template-areas:'hp mana' 'skills skills';align-items:center;}
+  .resource{display:flex;min-width:0;gap:6px}.resource.hp{grid-area:hp}.resource.mana{grid-area:mana;flex-direction:row;text-align:left}
+  .orb{width:25px;height:25px;font-size:11px;border-width:1px;box-shadow:none}.resource-head{font-size:8px}.resource-track{height:5px;margin-top:3px}.resource-body small{display:none}
+  .skill-row{grid-area:skills;display:flex;justify-content:center;gap:clamp(8px,3vw,16px);padding-top:2px}
+  .skill{width:clamp(54px,15vw,68px);height:58px;border-radius:7px;box-shadow:inset 0 1px #d5ad6330,0 3px 0 #100d0a;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .skill:active{transform:translateY(1px);filter:brightness(1.2)}.skill-icon{inset:3px 4px 12px!important;background-size:160px 40px}.skill>b{font-size:9px;bottom:3px;left:6px}.skill small{font-size:7px;bottom:3px;right:5px}
+  .mobile-stick{width:100px;height:100px;left:max(14px,env(safe-area-inset-left));bottom:16px;background:#191715a8;border-color:#d5bd8a77;backdrop-filter:blur(2px)}.stick-knob{width:42px;height:42px;left:28px;top:28px;background:#c5aa706b}
+  .mobile-attack{width:68px;height:68px;right:max(17px,env(safe-area-inset-right));bottom:20px;font-size:27px;box-shadow:0 0 20px #dfa43d60;touch-action:manipulation}
+  .mobile-jump{width:50px;height:50px;right:max(27px,env(safe-area-inset-right));bottom:99px;font-size:24px;touch-action:manipulation}
+  .modal{padding:18px}.modal-card{width:min(420px,100%);padding:24px 18px;border-radius:8px}.upgrade-list button{padding:14px}
+}
+@media(max-width:760px) and (orientation:landscape){.topbar{height:40px;min-height:40px}.combat-bar{grid-template-columns:auto 1fr auto;grid-template-areas:'hp skills mana';padding:5px 10px}.skill{height:48px;width:52px}.mobile-stick{width:74px;height:74px}.stick-knob{left:18px;top:18px;width:36px;height:36px}.mobile-attack{width:54px;height:54px;bottom:10px}.mobile-jump{bottom:70px;width:42px;height:42px}}
