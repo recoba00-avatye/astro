@@ -19,7 +19,7 @@
 - 일반 몬스터 초기 9마리, 최대 18마리, 스폰 주기 단축
 - 화면 프레임과 모바일 조작을 기기 좌우 가장자리에서 띄우고 가로형 안전 여백 적용
 - 디아블로 고대 보장 보상, 승리 화면, 파밍 계속/재도전 선택 추가
-- PWA 캐시 버전은 `demo/sw.js`에 기록되어 있음(현재 `ashen-relic-v51`). 앱 파일 수정 시 버전을 올립니다.
+- PWA 캐시 버전은 `demo/sw.js`에 기록되어 있음(현재 `ashen-relic-v52`). 앱 파일 수정 시 버전을 올립니다.
 - 캠페인 5장 `CHAPTERS`(`abil`로 보스 패턴, `final` 최종장, `mobHue`), 테마 15개 `THEMES`, 난이도 `DIFF`(노멀/나이트메어/헬/고행), 난이도별 웨이포인트 `maxDepths`, 다음 난이도 이동 `setDifficulty(i,silent)`
 - 마을 `goTown`/`leaveTown`/`toggleTown`(던전 상태는 `dungeonSnap`에 보관), `townLayout`, `NPC_DEFS`/`talkNpc`/`drawTown`. 안전 영역 CSS 변수 `--sa-t/r/b/l`
 - 맵 테마 `THEMES`(`themeOf`, `makeFloorAtlas`, `decorateFloor`), 조명 `drawLighting`(`world.lights`, `lightXf`), 횃불 `world.fires`, 상자 `world.chests`. 몬스터 역할 `FOE`/`ROLE_UI`
@@ -39,6 +39,8 @@
 - 타이틀 `showTitle(hadSave)`, 프롤로그 `showPrologue`, 챕터 인트로 `showStory`→`cine(opts)`(`#cine`, `[data-story-go]`), 전투 개시 `battleStart(sub)`, 세계관 텍스트 `LORE`/`PROLOGUE`. 타이틀을 거치기 전(`booted=false`)에는 저장하지 않음. 새 게임은 저장 삭제 후 `sessionStorage['ar-boot']='new'`로 새로고침
 - 평타 버튼 `buttonAttack`/`whiff`(`attackHeld` 누르고 있는 동안 반복), 돌진 대상 `chargePick`/`clearLine`, 방향 맞춘 먼지 `dustFx`
 - 밸런스: 적 생명력 `3×(1+0.4×(층-1))×난이도`, 적 피해 층당 +18%, 장비 공격 `(20+ilvl×6)×배율`/방어 `(10+ilvl×3)×배율`. 야영지 '플레이 기록' 탭(층별 시간·처치·사망·물약·DPS·받은 DPS, JSON 복사)으로 실플레이 데이터 수집
+
+- 음악 `MUSIC`(`TRACKS`/`MODES`, `start/stop/pick/update/tick`, 음악 버스 `SFX.mlp`(덕킹 로우패스)→`SFX.mgain`), 몬스터 음성 `CRY`/`cry(e,kind)`(`SFX.voice`), 탭음 `tap`
 
 ## 현재 제약/미완료
 
