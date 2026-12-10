@@ -1,0 +1,29 @@
+; Engine configuration file.
+
+config_version=5
+
+[application]
+
+config/name="PixelFX"
+run/main_scene="res://lab/lab.tscn"
+config/features=PackedStringArray("4.5", "GL Compatibility")
+
+[autoload]
+
+PixelFx="*res://addons/pixel_fx/pixel_fx.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=860
+window/stretch/mode="disabled"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/pixel_fx/plugin.cfg")
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

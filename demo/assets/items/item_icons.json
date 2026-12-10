@@ -1,0 +1,386 @@
+[
+  {
+    "id": 0,
+    "name": "Copper Coin",
+    "x": 0,
+    "y": 0
+  },
+  {
+    "id": 1,
+    "name": "Silver Coin",
+    "x": 1,
+    "y": 0
+  },
+  {
+    "id": 2,
+    "name": "Relic Shard",
+    "x": 2,
+    "y": 0
+  },
+  {
+    "id": 3,
+    "name": "Health Potion",
+    "x": 3,
+    "y": 0
+  },
+  {
+    "id": 4,
+    "name": "Mana Potion",
+    "x": 4,
+    "y": 0
+  },
+  {
+    "id": 5,
+    "name": "Treasure Chest",
+    "x": 5,
+    "y": 0
+  },
+  {
+    "id": 6,
+    "name": "Ancient Scroll",
+    "x": 6,
+    "y": 0
+  },
+  {
+    "id": 7,
+    "name": "Mystic Rune",
+    "x": 7,
+    "y": 0
+  },
+  {
+    "id": 8,
+    "name": "Weapon 01",
+    "x": 0,
+    "y": 1
+  },
+  {
+    "id": 9,
+    "name": "Weapon 02",
+    "x": 1,
+    "y": 1
+  },
+  {
+    "id": 10,
+    "name": "Weapon 03",
+    "x": 2,
+    "y": 1
+  },
+  {
+    "id": 11,
+    "name": "Weapon 04",
+    "x": 3,
+    "y": 1
+  },
+  {
+    "id": 12,
+    "name": "Weapon 05",
+    "x": 4,
+    "y": 1
+  },
+  {
+    "id": 13,
+    "name": "Weapon 06",
+    "x": 5,
+    "y": 1
+  },
+  {
+    "id": 14,
+    "name": "Weapon 07",
+    "x": 6,
+    "y": 1
+  },
+  {
+    "id": 15,
+    "name": "Weapon 08",
+    "x": 7,
+    "y": 1
+  },
+  {
+    "id": 16,
+    "name": "Weapon 09",
+    "x": 0,
+    "y": 2
+  },
+  {
+    "id": 17,
+    "name": "Weapon 10",
+    "x": 1,
+    "y": 2
+  },
+  {
+    "id": 18,
+    "name": "Weapon 11",
+    "x": 2,
+    "y": 2
+  },
+  {
+    "id": 19,
+    "name": "Weapon 12",
+    "x": 3,
+    "y": 2
+  },
+  {
+    "id": 20,
+    "name": "Weapon 13",
+    "x": 4,
+    "y": 2
+  },
+  {
+    "id": 21,
+    "name": "Weapon 14",
+    "x": 5,
+    "y": 2
+  },
+  {
+    "id": 22,
+    "name": "Weapon 15",
+    "x": 6,
+    "y": 2
+  },
+  {
+    "id": 23,
+    "name": "Weapon 16",
+    "x": 7,
+    "y": 2
+  },
+  {
+    "id": 24,
+    "name": "Helmet 1",
+    "x": 0,
+    "y": 3
+  },
+  {
+    "id": 25,
+    "name": "Helmet 2",
+    "x": 1,
+    "y": 3
+  },
+  {
+    "id": 26,
+    "name": "Helmet 3",
+    "x": 2,
+    "y": 3
+  },
+  {
+    "id": 27,
+    "name": "Helmet 4",
+    "x": 3,
+    "y": 3
+  },
+  {
+    "id": 28,
+    "name": "Helmet 5",
+    "x": 4,
+    "y": 3
+  },
+  {
+    "id": 29,
+    "name": "Helmet 6",
+    "x": 5,
+    "y": 3
+  },
+  {
+    "id": 30,
+    "name": "Helmet 7",
+    "x": 6,
+    "y": 3
+  },
+  {
+    "id": 31,
+    "name": "Helmet 8",
+    "x": 7,
+    "y": 3
+  },
+  {
+    "id": 32,
+    "name": "Armor 1",
+    "x": 0,
+    "y": 4
+  },
+  {
+    "id": 33,
+    "name": "Armor 2",
+    "x": 1,
+    "y": 4
+  },
+  {
+    "id": 34,
+    "name": "Armor 3",
+    "x": 2,
+    "y": 4
+  },
+  {
+    "id": 35,
+    "name": "Armor 4",
+    "x": 3,
+    "y": 4
+  },
+  {
+    "id": 36,
+    "name": "Armor 5",
+    "x": 4,
+    "y": 4
+  },
+  {
+    "id": 37,
+    "name": "Armor 6",
+    "x": 5,
+    "y": 4
+  },
+  {
+    "id": 38,
+    "name": "Armor 7",
+    "x": 6,
+    "y": 4
+  },
+  {
+    "id": 39,
+    "name": "Armor 8",
+    "x": 7,
+    "y": 4
+  },
+  {
+    "id": 40,
+    "name": "Gloves and Boots 1",
+    "x": 0,
+    "y": 5
+  },
+  {
+    "id": 41,
+    "name": "Gloves and Boots 2",
+    "x": 1,
+    "y": 5
+  },
+  {
+    "id": 42,
+    "name": "Gloves and Boots 3",
+    "x": 2,
+    "y": 5
+  },
+  {
+    "id": 43,
+    "name": "Gloves and Boots 4",
+    "x": 3,
+    "y": 5
+  },
+  {
+    "id": 44,
+    "name": "Ring or Amulet 5",
+    "x": 4,
+    "y": 5
+  },
+  {
+    "id": 45,
+    "name": "Ring or Amulet 6",
+    "x": 5,
+    "y": 5
+  },
+  {
+    "id": 46,
+    "name": "Ring or Amulet 7",
+    "x": 6,
+    "y": 5
+  },
+  {
+    "id": 47,
+    "name": "Ring or Amulet 8",
+    "x": 7,
+    "y": 5
+  },
+  {
+    "id": 48,
+    "name": "Monster Material 1",
+    "x": 0,
+    "y": 6
+  },
+  {
+    "id": 49,
+    "name": "Monster Material 2",
+    "x": 1,
+    "y": 6
+  },
+  {
+    "id": 50,
+    "name": "Monster Material 3",
+    "x": 2,
+    "y": 6
+  },
+  {
+    "id": 51,
+    "name": "Monster Material 4",
+    "x": 3,
+    "y": 6
+  },
+  {
+    "id": 52,
+    "name": "Key or Bag 5",
+    "x": 4,
+    "y": 6
+  },
+  {
+    "id": 53,
+    "name": "Key or Bag 6",
+    "x": 5,
+    "y": 6
+  },
+  {
+    "id": 54,
+    "name": "Key or Bag 7",
+    "x": 6,
+    "y": 6
+  },
+  {
+    "id": 55,
+    "name": "Key or Bag 8",
+    "x": 7,
+    "y": 6
+  },
+  {
+    "id": 56,
+    "name": "Shield or Gem 1",
+    "x": 0,
+    "y": 7
+  },
+  {
+    "id": 57,
+    "name": "Shield or Gem 2",
+    "x": 1,
+    "y": 7
+  },
+  {
+    "id": 58,
+    "name": "Shield or Gem 3",
+    "x": 2,
+    "y": 7
+  },
+  {
+    "id": 59,
+    "name": "Shield or Gem 4",
+    "x": 3,
+    "y": 7
+  },
+  {
+    "id": 60,
+    "name": "Charm or Relic 5",
+    "x": 4,
+    "y": 7
+  },
+  {
+    "id": 61,
+    "name": "Charm or Relic 6",
+    "x": 5,
+    "y": 7
+  },
+  {
+    "id": 62,
+    "name": "Charm or Relic 7",
+    "x": 6,
+    "y": 7
+  },
+  {
+    "id": 63,
+    "name": "Charm or Relic 8",
+    "x": 7,
+    "y": 7
+  }
+]

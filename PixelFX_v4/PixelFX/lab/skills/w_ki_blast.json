@@ -1,0 +1,61 @@
+{
+ "name": "기공탄",
+ "desc": "손바닥에서 기의 구슬 발사.",
+ "group": "격투",
+ "kind": "단일",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "cast"
+  },
+  {
+   "id": "n3",
+   "type": "projectile",
+   "x": 450,
+   "y": 30,
+   "fx": "ki_blast",
+   "variant": "holy",
+   "speed": 240,
+   "accel": 900,
+   "impact": "staff_impact",
+   "shadow": "yes",
+   "mx": 8
+  },
+  {
+   "id": "n4",
+   "type": "damage",
+   "x": 660,
+   "y": 30,
+   "who": "target",
+   "amount": 14,
+   "kind": "normal"
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "hit",
+   "to": "n3"
+  },
+  {
+   "from": "n3",
+   "out": "arrive",
+   "to": "n4"
+  }
+ ]
+}

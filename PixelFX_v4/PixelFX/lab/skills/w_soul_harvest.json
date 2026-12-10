@@ -1,0 +1,100 @@
+{
+ "name": "영혼 수확",
+ "desc": "넓게 베고 → 영혼을 거둬 체력 회복.",
+ "group": "낫·채찍",
+ "kind": "광역",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "dash",
+   "x": 240,
+   "y": 30,
+   "distance": 50,
+   "time": 0.13,
+   "hold": 0.55
+  },
+  {
+   "id": "n3",
+   "type": "anim",
+   "x": 450,
+   "y": 30,
+   "who": "caster",
+   "anim": "attack"
+  },
+  {
+   "id": "n4",
+   "type": "effect",
+   "x": 660,
+   "y": 30,
+   "fx": "scythe_harvest",
+   "at": "caster",
+   "anchor": "center",
+   "ox": 10
+  },
+  {
+   "id": "n5",
+   "type": "damage",
+   "x": 870,
+   "y": 30,
+   "who": "all_targets",
+   "amount": 12,
+   "kind": "normal"
+  },
+  {
+   "id": "n6",
+   "type": "effect",
+   "x": 870,
+   "y": 150,
+   "fx": "soul_reap",
+   "at": "caster",
+   "anchor": "center"
+  },
+  {
+   "id": "n7",
+   "type": "damage",
+   "x": 1080,
+   "y": 150,
+   "who": "caster",
+   "amount": 10,
+   "kind": "heal"
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "arrive",
+   "to": "n3"
+  },
+  {
+   "from": "n3",
+   "out": "hit",
+   "to": "n4"
+  },
+  {
+   "from": "n4",
+   "out": "hit",
+   "to": "n5"
+  },
+  {
+   "from": "n5",
+   "out": "next",
+   "to": "n6"
+  },
+  {
+   "from": "n6",
+   "out": "end",
+   "to": "n7"
+  }
+ ]
+}

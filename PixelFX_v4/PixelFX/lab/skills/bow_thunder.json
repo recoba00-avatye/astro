@@ -1,0 +1,96 @@
+{
+ "name": "뇌전 화살",
+ "desc": "번개를 두른 화살 → 감전 2틱.",
+ "group": "활",
+ "kind": "단일",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "attack"
+  },
+  {
+   "id": "n3",
+   "type": "projectile",
+   "x": 450,
+   "y": 30,
+   "fx": "arrow_elem",
+   "variant": "electric",
+   "muzzle": "bow_release",
+   "mx": 8,
+   "my": -2,
+   "speed": 480,
+   "accel": 2200,
+   "arc": 6,
+   "shadow": "yes"
+  },
+  {
+   "id": "n4",
+   "type": "effect",
+   "x": 660,
+   "y": 30,
+   "fx": "zap",
+   "variant": "electric",
+   "at": "target",
+   "anchor": "center"
+  },
+  {
+   "id": "n5",
+   "type": "damage",
+   "x": 870,
+   "y": 30,
+   "who": "target",
+   "amount": 13,
+   "kind": "normal"
+  },
+  {
+   "id": "n6",
+   "type": "dot",
+   "x": 1080,
+   "y": 30,
+   "who": "target",
+   "status_fx": "shock_status",
+   "tick_fx": "shock_tick",
+   "variant": "electric",
+   "ticks": 2,
+   "interval": 0.5,
+   "amount": 4
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n3",
+   "out": "arrive",
+   "to": "n4"
+  },
+  {
+   "from": "n4",
+   "out": "start",
+   "to": "n5"
+  },
+  {
+   "from": "n2",
+   "out": "hit",
+   "to": "n3"
+  },
+  {
+   "from": "n5",
+   "out": "next",
+   "to": "n6"
+  }
+ ]
+}

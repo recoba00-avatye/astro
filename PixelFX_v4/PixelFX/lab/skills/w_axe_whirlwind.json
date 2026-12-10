@@ -1,0 +1,85 @@
+{
+ "name": "회오리 도끼",
+ "desc": "빙글빙글 돌며 주변 전체 4타.",
+ "group": "도끼·둔기",
+ "kind": "광역",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "dash",
+   "x": 240,
+   "y": 30,
+   "distance": 40,
+   "time": 0.13,
+   "hold": 1.3
+  },
+  {
+   "id": "n3",
+   "type": "anim",
+   "x": 450,
+   "y": 30,
+   "who": "caster",
+   "anim": "attack"
+  },
+  {
+   "id": "n4",
+   "type": "effect",
+   "x": 660,
+   "y": 30,
+   "fx": "axe_whirlwind",
+   "at": "caster",
+   "anchor": "feet",
+   "duration": 1.2
+  },
+  {
+   "id": "n5",
+   "type": "repeat",
+   "x": 660,
+   "y": 150,
+   "count": 4,
+   "interval": 0.28
+  },
+  {
+   "id": "n6",
+   "type": "damage",
+   "x": 870,
+   "y": 150,
+   "who": "all_targets",
+   "amount": 4,
+   "kind": "normal"
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "arrive",
+   "to": "n3"
+  },
+  {
+   "from": "n3",
+   "out": "start",
+   "to": "n4"
+  },
+  {
+   "from": "n3",
+   "out": "start",
+   "to": "n5"
+  },
+  {
+   "from": "n5",
+   "out": "each",
+   "to": "n6"
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "name": "허수아비",
+ "image": "dummy.png",
+ "cols": 5,
+ "rows": 6,
+ "scale": 3,
+ "pivot": [
+  16,
+  31
+ ],
+ "body": [
+  14,
+  25
+ ],
+ "face": 1,
+ "anims": {
+  "idle": {
+   "row": 0,
+   "start": 0,
+   "count": 4,
+   "fps": 5,
+   "loop": true
+  },
+  "attack": {
+   "row": 1,
+   "start": 0,
+   "count": 4,
+   "fps": 12,
+   "loop": false,
+   "hit": 2
+  },
+  "cast": {
+   "row": 2,
+   "start": 0,
+   "count": 4,
+   "fps": 8,
+   "loop": false,
+   "hit": 2
+  },
+  "hit": {
+   "row": 3,
+   "start": 0,
+   "count": 3,
+   "fps": 12,
+   "loop": false
+  },
+  "death": {
+   "row": 4,
+   "start": 0,
+   "count": 5,
+   "fps": 10,
+   "loop": false
+  },
+  "walk": {
+   "row": 5,
+   "start": 0,
+   "count": 4,
+   "fps": 8,
+   "loop": true
+  }
+ }
+}

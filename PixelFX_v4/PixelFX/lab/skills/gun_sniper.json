@@ -1,0 +1,154 @@
+{
+ "name": "저격",
+ "desc": "조준 → 대구경탄이 공기를 찢으며 → 크리티컬.",
+ "group": "총",
+ "kind": "단일",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "effect",
+   "x": 240,
+   "y": 30,
+   "fx": "target_mark",
+   "variant": "blood",
+   "at": "target",
+   "duration": 1.2
+  },
+  {
+   "id": "n3",
+   "type": "wait",
+   "x": 450,
+   "y": 30,
+   "time": 0.9
+  },
+  {
+   "id": "n4",
+   "type": "anim",
+   "x": 660,
+   "y": 30,
+   "who": "caster",
+   "anim": "attack"
+  },
+  {
+   "id": "n5",
+   "type": "projectile",
+   "x": 870,
+   "y": 30,
+   "fx": "bullet_heavy",
+   "variant": "steel",
+   "mx": 12,
+   "my": -2,
+   "speed": 1400,
+   "accel": 3000,
+   "arc": 0,
+   "shadow": "yes",
+   "muzzle": "muzzle_big",
+   "casing": "casing_rifle",
+   "recoil": 6
+  },
+  {
+   "id": "n6",
+   "type": "effect",
+   "x": 870,
+   "y": 150,
+   "fx": "pierce_line",
+   "variant": "steel",
+   "at": "caster",
+   "anchor": "center",
+   "ox": 12,
+   "oy": -2
+  },
+  {
+   "id": "n7",
+   "type": "effect",
+   "x": 1080,
+   "y": 30,
+   "fx": "sniper_impact",
+   "variant": "steel",
+   "at": "target",
+   "anchor": "center"
+  },
+  {
+   "id": "n8",
+   "type": "damage",
+   "x": 1290,
+   "y": 30,
+   "who": "target",
+   "amount": 45,
+   "kind": "crit"
+  },
+  {
+   "id": "n9",
+   "type": "shake",
+   "x": 1500,
+   "y": 30,
+   "power": 5,
+   "time": 0.3
+  },
+  {
+   "id": "n10",
+   "type": "effect",
+   "x": 1080,
+   "y": 150,
+   "fx": "muzzle_smoke",
+   "variant": "smoke",
+   "at": "caster",
+   "anchor": "center",
+   "ox": 12,
+   "oy": -2
+  }
+ ],
+ "links": [
+  {
+   "from": "n5",
+   "out": "arrive",
+   "to": "n7"
+  },
+  {
+   "from": "n7",
+   "out": "start",
+   "to": "n8"
+  },
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "start",
+   "to": "n3"
+  },
+  {
+   "from": "n3",
+   "out": "next",
+   "to": "n4"
+  },
+  {
+   "from": "n4",
+   "out": "hit",
+   "to": "n5"
+  },
+  {
+   "from": "n5",
+   "out": "fire",
+   "to": "n6"
+  },
+  {
+   "from": "n8",
+   "out": "next",
+   "to": "n9"
+  },
+  {
+   "from": "n5",
+   "out": "fire",
+   "to": "n10"
+  }
+ ]
+}

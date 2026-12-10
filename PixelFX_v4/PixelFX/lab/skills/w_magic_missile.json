@@ -1,0 +1,63 @@
+{
+ "name": "매직 미사일",
+ "desc": "휘어 날아가는 마력 화살 세 발.",
+ "group": "지팡이",
+ "kind": "단일",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "cast"
+  },
+  {
+   "id": "n3",
+   "type": "projectile",
+   "x": 450,
+   "y": 30,
+   "fx": "magic_missile",
+   "count": 3,
+   "interval": 0.12,
+   "speed": 220,
+   "accel": 900,
+   "arc": 24,
+   "arc_rand": 30,
+   "impact": "staff_impact",
+   "mx": 8
+  },
+  {
+   "id": "n4",
+   "type": "damage",
+   "x": 660,
+   "y": 30,
+   "who": "target",
+   "amount": 5,
+   "kind": "normal"
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "hit",
+   "to": "n3"
+  },
+  {
+   "from": "n3",
+   "out": "arrive",
+   "to": "n4"
+  }
+ ]
+}

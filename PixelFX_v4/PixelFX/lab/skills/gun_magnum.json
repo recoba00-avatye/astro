@@ -1,0 +1,110 @@
+{
+ "name": "매그넘",
+ "desc": "묵직한 한 발 + 큰 반동 + 강한 착탄.",
+ "group": "총",
+ "kind": "단일",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "attack"
+  },
+  {
+   "id": "n3",
+   "type": "projectile",
+   "x": 450,
+   "y": 30,
+   "fx": "bullet_heavy",
+   "variant": "fire",
+   "mx": 12,
+   "my": -2,
+   "speed": 1000,
+   "accel": 2400,
+   "arc": 0,
+   "shadow": "yes",
+   "muzzle": "muzzle_big",
+   "casing": "casing_pistol",
+   "recoil": 8
+  },
+  {
+   "id": "n4",
+   "type": "effect",
+   "x": 660,
+   "y": 30,
+   "fx": "sniper_impact",
+   "variant": "fire",
+   "at": "target",
+   "anchor": "center"
+  },
+  {
+   "id": "n5",
+   "type": "damage",
+   "x": 870,
+   "y": 30,
+   "who": "target",
+   "amount": 30,
+   "kind": "normal"
+  },
+  {
+   "id": "n6",
+   "type": "shake",
+   "x": 1080,
+   "y": 30,
+   "power": 3,
+   "time": 0.2
+  },
+  {
+   "id": "n7",
+   "type": "effect",
+   "x": 660,
+   "y": 150,
+   "fx": "muzzle_smoke",
+   "variant": "smoke",
+   "at": "caster",
+   "anchor": "center",
+   "ox": 12,
+   "oy": -2
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n3",
+   "out": "arrive",
+   "to": "n4"
+  },
+  {
+   "from": "n4",
+   "out": "start",
+   "to": "n5"
+  },
+  {
+   "from": "n2",
+   "out": "hit",
+   "to": "n3"
+  },
+  {
+   "from": "n5",
+   "out": "next",
+   "to": "n6"
+  },
+  {
+   "from": "n3",
+   "out": "fire",
+   "to": "n7"
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "name": "기사",
+ "image": "knight.png",
+ "cols": 12,
+ "rows": 6,
+ "scale": 1,
+ "fx_scale": 3,
+ "pivot": [
+  59,
+  107
+ ],
+ "body": [
+  52,
+  88
+ ],
+ "face": 1,
+ "source": "knight_source.png (1408x704, 12x6, 117.3px 칸) 을 118px 정수 칸으로 다시 배치",
+ "anims": {
+  "idle": {
+   "row": 0,
+   "start": 0,
+   "count": 12,
+   "fps": 10,
+   "loop": true
+  },
+  "attack": {
+   "row": 1,
+   "start": 0,
+   "count": 11,
+   "fps": 16,
+   "loop": false,
+   "hit": 5
+  },
+  "guard": {
+   "row": 2,
+   "start": 0,
+   "count": 11,
+   "fps": 14,
+   "loop": false,
+   "hit": 6
+  },
+  "hit": {
+   "row": 3,
+   "start": 0,
+   "count": 10,
+   "fps": 16,
+   "loop": false
+  },
+  "death": {
+   "row": 4,
+   "start": 0,
+   "count": 12,
+   "fps": 12,
+   "loop": false
+  },
+  "cast": {
+   "row": 5,
+   "start": 0,
+   "count": 11,
+   "fps": 12,
+   "loop": false,
+   "hit": 8
+  }
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "name": "소이탄",
+ "desc": "맞으면 불이 붙는 탄 → 화상 3틱.",
+ "group": "총",
+ "kind": "단일",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "attack"
+  },
+  {
+   "id": "n3",
+   "type": "projectile",
+   "x": 450,
+   "y": 30,
+   "fx": "bullet_tracer",
+   "variant": "fire",
+   "mx": 12,
+   "my": -2,
+   "speed": 900,
+   "accel": 1800,
+   "arc": 0,
+   "shadow": "yes",
+   "muzzle": "muzzle_small",
+   "casing": "casing_rifle",
+   "recoil": 2
+  },
+  {
+   "id": "n4",
+   "type": "effect",
+   "x": 660,
+   "y": 30,
+   "fx": "ignite",
+   "variant": "fire",
+   "at": "target",
+   "anchor": "center"
+  },
+  {
+   "id": "n5",
+   "type": "damage",
+   "x": 870,
+   "y": 30,
+   "who": "target",
+   "amount": 10,
+   "kind": "normal"
+  },
+  {
+   "id": "n6",
+   "type": "dot",
+   "x": 1080,
+   "y": 30,
+   "who": "target",
+   "status_fx": "burn_status",
+   "tick_fx": "burn_tick",
+   "variant": "fire",
+   "ticks": 3,
+   "interval": 0.6,
+   "amount": 4
+  },
+  {
+   "id": "n7",
+   "type": "effect",
+   "x": 660,
+   "y": 150,
+   "fx": "muzzle_smoke",
+   "variant": "smoke",
+   "at": "caster",
+   "anchor": "center",
+   "ox": 12,
+   "oy": -2
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n3",
+   "out": "arrive",
+   "to": "n4"
+  },
+  {
+   "from": "n4",
+   "out": "start",
+   "to": "n5"
+  },
+  {
+   "from": "n2",
+   "out": "hit",
+   "to": "n3"
+  },
+  {
+   "from": "n5",
+   "out": "next",
+   "to": "n6"
+  },
+  {
+   "from": "n3",
+   "out": "fire",
+   "to": "n7"
+  }
+ ]
+}

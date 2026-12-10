@@ -1,0 +1,104 @@
+{
+ "name": "블랙홀",
+ "desc": "블랙홀이 빨아들이다 대폭발 → 전체 크리티컬",
+ "group": "기본",
+ "kind": "",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "cast"
+  },
+  {
+   "id": "n3",
+   "type": "effect",
+   "x": 450,
+   "y": 30,
+   "fx": "black_hole",
+   "variant": "dark",
+   "at": "area",
+   "anchor": "center",
+   "oy": -6,
+   "duration": 1.6
+  },
+  {
+   "id": "n4",
+   "type": "dot",
+   "x": 660,
+   "y": 150,
+   "who": "all_targets",
+   "status_fx": "",
+   "tick_fx": "",
+   "ticks": 3,
+   "interval": 0.45,
+   "amount": 3
+  },
+  {
+   "id": "n5",
+   "type": "effect",
+   "x": 660,
+   "y": 30,
+   "fx": "big_explosion",
+   "variant": "dark",
+   "at": "area"
+  },
+  {
+   "id": "n6",
+   "type": "damage",
+   "x": 870,
+   "y": 30,
+   "who": "all_targets",
+   "amount": 45,
+   "kind": "crit"
+  },
+  {
+   "id": "n7",
+   "type": "shake",
+   "x": 1080,
+   "y": 30,
+   "power": 7,
+   "time": 0.5
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "hit",
+   "to": "n3"
+  },
+  {
+   "from": "n3",
+   "out": "start",
+   "to": "n4"
+  },
+  {
+   "from": "n3",
+   "out": "end",
+   "to": "n5"
+  },
+  {
+   "from": "n5",
+   "out": "hit",
+   "to": "n6"
+  },
+  {
+   "from": "n6",
+   "out": "next",
+   "to": "n7"
+  }
+ ]
+}

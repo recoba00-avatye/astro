@@ -1,0 +1,93 @@
+{
+ "name": "석궁 볼트",
+ "desc": "짧고 굵은 볼트가 거의 일직선으로 꽂힘.",
+ "group": "활",
+ "kind": "단일",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "attack"
+  },
+  {
+   "id": "n3",
+   "type": "projectile",
+   "x": 450,
+   "y": 30,
+   "fx": "arrow_bolt",
+   "variant": "steel",
+   "muzzle": "bow_release",
+   "mx": 8,
+   "my": -2,
+   "speed": 650,
+   "accel": 1500,
+   "arc": 4,
+   "shadow": "yes"
+  },
+  {
+   "id": "n4",
+   "type": "effect",
+   "x": 660,
+   "y": 30,
+   "fx": "arrow_impact",
+   "variant": "steel",
+   "at": "target",
+   "anchor": "center"
+  },
+  {
+   "id": "n5",
+   "type": "damage",
+   "x": 870,
+   "y": 30,
+   "who": "target",
+   "amount": 18,
+   "kind": "normal"
+  },
+  {
+   "id": "n6",
+   "type": "effect",
+   "x": 660,
+   "y": 150,
+   "fx": "bullet_spark",
+   "variant": "steel",
+   "at": "target",
+   "anchor": "center"
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n3",
+   "out": "arrive",
+   "to": "n4"
+  },
+  {
+   "from": "n4",
+   "out": "start",
+   "to": "n5"
+  },
+  {
+   "from": "n2",
+   "out": "hit",
+   "to": "n3"
+  },
+  {
+   "from": "n3",
+   "out": "arrive",
+   "to": "n6"
+  }
+ ]
+}

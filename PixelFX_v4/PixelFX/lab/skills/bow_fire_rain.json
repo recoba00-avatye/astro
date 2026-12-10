@@ -1,0 +1,139 @@
+{
+ "name": "불화살비",
+ "desc": "불화살이 쏟아지고 바닥이 불탐 → 전체 화상.",
+ "group": "활",
+ "kind": "광역",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "cast"
+  },
+  {
+   "id": "n3",
+   "type": "effect",
+   "x": 450,
+   "y": 150,
+   "fx": "warning_circle",
+   "variant": "blood",
+   "at": "area",
+   "duration": 1.4
+  },
+  {
+   "id": "n4",
+   "type": "projectile",
+   "x": 450,
+   "y": 30,
+   "fx": "arrow_plain",
+   "variant": "steel",
+   "muzzle": "bow_release",
+   "mx": 8,
+   "my": -2,
+   "speed": 520,
+   "accel": 0,
+   "arc": 120,
+   "shadow": "yes",
+   "count": 3,
+   "interval": 0.06,
+   "jitter": 20
+  },
+  {
+   "id": "n5",
+   "type": "projectile",
+   "x": 660,
+   "y": 30,
+   "fx": "arrow_elem",
+   "variant": "fire",
+   "muzzle": "",
+   "mx": 8,
+   "my": -2,
+   "speed": 220,
+   "accel": 2600,
+   "arc": 0,
+   "shadow": "yes",
+   "to": "all_targets",
+   "count": 5,
+   "interval": 0.07,
+   "jitter": 26,
+   "impact": "ignite",
+   "from": "sky"
+  },
+  {
+   "id": "n6",
+   "type": "damage",
+   "x": 870,
+   "y": 30,
+   "who": "target",
+   "amount": 4
+  },
+  {
+   "id": "n7",
+   "type": "effect",
+   "x": 870,
+   "y": 150,
+   "fx": "scorch",
+   "variant": "fire",
+   "at": "area",
+   "duration": 2.0
+  },
+  {
+   "id": "n8",
+   "type": "dot",
+   "x": 1080,
+   "y": 150,
+   "who": "all_targets",
+   "status_fx": "burn_status",
+   "tick_fx": "burn_tick",
+   "variant": "fire",
+   "ticks": 3,
+   "interval": 0.6,
+   "amount": 3
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "start",
+   "to": "n3"
+  },
+  {
+   "from": "n2",
+   "out": "hit",
+   "to": "n4"
+  },
+  {
+   "from": "n4",
+   "out": "done",
+   "to": "n5"
+  },
+  {
+   "from": "n5",
+   "out": "arrive",
+   "to": "n6"
+  },
+  {
+   "from": "n5",
+   "out": "done",
+   "to": "n7"
+  },
+  {
+   "from": "n7",
+   "out": "start",
+   "to": "n8"
+  }
+ ]
+}

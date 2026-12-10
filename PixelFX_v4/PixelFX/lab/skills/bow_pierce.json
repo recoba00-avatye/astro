@@ -1,0 +1,81 @@
+{
+ "name": "관통 사격",
+ "desc": "일직선의 모든 대상을 꿰뚫는 한 발 + 관통 궤적.",
+ "group": "활",
+ "kind": "광역",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "attack"
+  },
+  {
+   "id": "n3",
+   "type": "effect",
+   "x": 450,
+   "y": 150,
+   "fx": "pierce_line",
+   "variant": "wind",
+   "at": "caster",
+   "anchor": "center",
+   "ox": 8,
+   "oy": -2
+  },
+  {
+   "id": "n4",
+   "type": "projectile",
+   "x": 450,
+   "y": 30,
+   "fx": "arrow_plain",
+   "variant": "steel",
+   "muzzle": "bow_release",
+   "mx": 8,
+   "my": -2,
+   "speed": 520,
+   "accel": 2400,
+   "arc": 0,
+   "shadow": "yes",
+   "to": "pierce",
+   "impact": "arrow_impact"
+  },
+  {
+   "id": "n5",
+   "type": "damage",
+   "x": 660,
+   "y": 30,
+   "who": "target",
+   "amount": 16
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "hit",
+   "to": "n4"
+  },
+  {
+   "from": "n4",
+   "out": "fire",
+   "to": "n3"
+  },
+  {
+   "from": "n4",
+   "out": "arrive",
+   "to": "n5"
+  }
+ ]
+}

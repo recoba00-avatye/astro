@@ -1,0 +1,105 @@
+{
+ "name": "화염구",
+ "desc": "시전 → 마법진 → 불덩이 발사 → 폭발 → 화상 3틱",
+ "group": "기본",
+ "kind": "",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "cast"
+  },
+  {
+   "id": "n3",
+   "type": "effect",
+   "x": 450,
+   "y": 150,
+   "fx": "magic_circle",
+   "variant": "fire",
+   "at": "caster"
+  },
+  {
+   "id": "n4",
+   "type": "projectile",
+   "x": 450,
+   "y": 30,
+   "fx": "proj_fire",
+   "variant": "fire",
+   "to": "target",
+   "speed": 460
+  },
+  {
+   "id": "n5",
+   "type": "effect",
+   "x": 660,
+   "y": 30,
+   "fx": "explosion_small",
+   "variant": "fire",
+   "at": "target",
+   "anchor": "center"
+  },
+  {
+   "id": "n6",
+   "type": "damage",
+   "x": 870,
+   "y": 30,
+   "who": "target",
+   "amount": 24,
+   "kind": "normal"
+  },
+  {
+   "id": "n7",
+   "type": "dot",
+   "x": 1080,
+   "y": 30,
+   "who": "target",
+   "status_fx": "burn_status",
+   "tick_fx": "burn_tick",
+   "variant": "fire",
+   "ticks": 3,
+   "interval": 0.6,
+   "amount": 5
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "start",
+   "to": "n3"
+  },
+  {
+   "from": "n2",
+   "out": "hit",
+   "to": "n4"
+  },
+  {
+   "from": "n4",
+   "out": "arrive",
+   "to": "n5"
+  },
+  {
+   "from": "n5",
+   "out": "start",
+   "to": "n6"
+  },
+  {
+   "from": "n6",
+   "out": "next",
+   "to": "n7"
+  }
+ ]
+}

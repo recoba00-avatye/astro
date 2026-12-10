@@ -1,0 +1,108 @@
+{
+ "name": "플라즈마 캐논",
+ "desc": "총구에 에너지를 모았다가 → 점점 빨라지는 플라즈마탄.",
+ "group": "총",
+ "kind": "단일",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "cast"
+  },
+  {
+   "id": "n3",
+   "type": "effect",
+   "x": 450,
+   "y": 30,
+   "fx": "cast_charge",
+   "variant": "arcane",
+   "at": "caster",
+   "anchor": "center",
+   "ox": 12
+  },
+  {
+   "id": "n4",
+   "type": "projectile",
+   "x": 660,
+   "y": 30,
+   "fx": "plasma_ball",
+   "variant": "arcane",
+   "mx": 12,
+   "my": -2,
+   "speed": 140,
+   "accel": 900,
+   "arc": 0,
+   "shadow": "yes",
+   "muzzle": "muzzle_laser",
+   "recoil": 6
+  },
+  {
+   "id": "n5",
+   "type": "effect",
+   "x": 870,
+   "y": 30,
+   "fx": "arcane_burst",
+   "variant": "arcane",
+   "at": "target",
+   "anchor": "center"
+  },
+  {
+   "id": "n6",
+   "type": "damage",
+   "x": 1080,
+   "y": 30,
+   "who": "target",
+   "amount": 28,
+   "kind": "normal"
+  },
+  {
+   "id": "n7",
+   "type": "shake",
+   "x": 1290,
+   "y": 30,
+   "power": 4,
+   "time": 0.25
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n4",
+   "out": "arrive",
+   "to": "n5"
+  },
+  {
+   "from": "n5",
+   "out": "start",
+   "to": "n6"
+  },
+  {
+   "from": "n2",
+   "out": "start",
+   "to": "n3"
+  },
+  {
+   "from": "n3",
+   "out": "hit",
+   "to": "n4"
+  },
+  {
+   "from": "n6",
+   "out": "next",
+   "to": "n7"
+  }
+ ]
+}

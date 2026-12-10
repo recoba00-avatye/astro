@@ -1,0 +1,74 @@
+{
+ "name": "방패 막기",
+ "desc": "방어 애니 → 타격 프레임에 패링 섬광 → 보호막 2초",
+ "group": "기본",
+ "kind": "",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "guard"
+  },
+  {
+   "id": "n3",
+   "type": "effect",
+   "x": 450,
+   "y": 30,
+   "fx": "parry",
+   "variant": "gold",
+   "at": "caster",
+   "anchor": "center",
+   "ox": 8
+  },
+  {
+   "id": "n4",
+   "type": "effect",
+   "x": 660,
+   "y": 30,
+   "fx": "shield_bubble",
+   "variant": "holy",
+   "at": "caster",
+   "duration": 2.0
+  },
+  {
+   "id": "n5",
+   "type": "effect",
+   "x": 660,
+   "y": 150,
+   "fx": "def_up",
+   "variant": "gold",
+   "at": "caster"
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "hit",
+   "to": "n3"
+  },
+  {
+   "from": "n3",
+   "out": "start",
+   "to": "n4"
+  },
+  {
+   "from": "n3",
+   "out": "start",
+   "to": "n5"
+  }
+ ]
+}

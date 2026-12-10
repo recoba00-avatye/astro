@@ -1,0 +1,92 @@
+{
+ "name": "빙결 화살",
+ "desc": "얼음 화살 → 얼음 파편 → 대상 빙결.",
+ "group": "활",
+ "kind": "단일",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "attack"
+  },
+  {
+   "id": "n3",
+   "type": "projectile",
+   "x": 450,
+   "y": 30,
+   "fx": "arrow_elem",
+   "variant": "ice",
+   "muzzle": "bow_release",
+   "mx": 8,
+   "my": -2,
+   "speed": 380,
+   "accel": 1400,
+   "arc": 14,
+   "shadow": "yes"
+  },
+  {
+   "id": "n4",
+   "type": "effect",
+   "x": 660,
+   "y": 30,
+   "fx": "ice_burst",
+   "variant": "ice",
+   "at": "target",
+   "anchor": "center"
+  },
+  {
+   "id": "n5",
+   "type": "damage",
+   "x": 870,
+   "y": 30,
+   "who": "target",
+   "amount": 12,
+   "kind": "normal"
+  },
+  {
+   "id": "n6",
+   "type": "effect",
+   "x": 1080,
+   "y": 30,
+   "fx": "freeze",
+   "variant": "ice",
+   "at": "target"
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n3",
+   "out": "arrive",
+   "to": "n4"
+  },
+  {
+   "from": "n4",
+   "out": "start",
+   "to": "n5"
+  },
+  {
+   "from": "n2",
+   "out": "hit",
+   "to": "n3"
+  },
+  {
+   "from": "n5",
+   "out": "next",
+   "to": "n6"
+  }
+ ]
+}

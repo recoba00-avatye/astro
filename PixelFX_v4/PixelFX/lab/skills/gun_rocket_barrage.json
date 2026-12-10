@@ -1,0 +1,96 @@
+{
+ "name": "다연장 로켓",
+ "desc": "로켓이 제각각 휘어 날아가 대상마다 터짐.",
+ "group": "총",
+ "kind": "광역",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "attack"
+  },
+  {
+   "id": "n3",
+   "type": "projectile",
+   "x": 450,
+   "y": 30,
+   "fx": "rocket",
+   "variant": "steel",
+   "mx": 12,
+   "my": -2,
+   "speed": 50,
+   "accel": 2400,
+   "arc": 40,
+   "shadow": "yes",
+   "to": "all_targets",
+   "muzzle": "muzzle_small",
+   "count": 2,
+   "interval": 0.18,
+   "recoil": 3,
+   "arc_rand": 50
+  },
+  {
+   "id": "n4",
+   "type": "effect",
+   "x": 660,
+   "y": 30,
+   "fx": "explosion_small",
+   "variant": "fire",
+   "at": "target",
+   "anchor": "center"
+  },
+  {
+   "id": "n5",
+   "type": "damage",
+   "x": 870,
+   "y": 30,
+   "who": "target",
+   "amount": 10,
+   "kind": "normal"
+  },
+  {
+   "id": "n6",
+   "type": "shake",
+   "x": 1080,
+   "y": 30,
+   "power": 2,
+   "time": 0.15
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n3",
+   "out": "arrive",
+   "to": "n4"
+  },
+  {
+   "from": "n4",
+   "out": "start",
+   "to": "n5"
+  },
+  {
+   "from": "n2",
+   "out": "hit",
+   "to": "n3"
+  },
+  {
+   "from": "n5",
+   "out": "next",
+   "to": "n6"
+  }
+ ]
+}

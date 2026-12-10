@@ -1,0 +1,97 @@
+{
+ "name": "사신의 낫",
+ "desc": "사신 표식 → 거대한 낫 → 크리티컬.",
+ "group": "낫·채찍",
+ "kind": "단일",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "cast"
+  },
+  {
+   "id": "n3",
+   "type": "effect",
+   "x": 450,
+   "y": 150,
+   "fx": "reaper_mark",
+   "at": "target",
+   "anchor": "head",
+   "duration": 1.1
+  },
+  {
+   "id": "n4",
+   "type": "wait",
+   "x": 450,
+   "y": 30,
+   "time": 0.9
+  },
+  {
+   "id": "n5",
+   "type": "effect",
+   "x": 660,
+   "y": 30,
+   "fx": "death_scythe",
+   "at": "target",
+   "anchor": "center"
+  },
+  {
+   "id": "n6",
+   "type": "damage",
+   "x": 870,
+   "y": 30,
+   "who": "target",
+   "amount": 40,
+   "kind": "crit"
+  },
+  {
+   "id": "n7",
+   "type": "shake",
+   "x": 1080,
+   "y": 30,
+   "power": 5,
+   "time": 0.3
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "start",
+   "to": "n3"
+  },
+  {
+   "from": "n2",
+   "out": "start",
+   "to": "n4"
+  },
+  {
+   "from": "n4",
+   "out": "next",
+   "to": "n5"
+  },
+  {
+   "from": "n5",
+   "out": "hit",
+   "to": "n6"
+  },
+  {
+   "from": "n6",
+   "out": "next",
+   "to": "n7"
+  }
+ ]
+}

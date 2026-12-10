@@ -1,0 +1,113 @@
+{
+ "name": "장풍",
+ "desc": "기를 모았다가 굵은 파동으로 전부 날림.",
+ "group": "격투",
+ "kind": "광역",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "cast"
+  },
+  {
+   "id": "n3",
+   "type": "effect",
+   "x": 450,
+   "y": 150,
+   "fx": "ki_charge",
+   "at": "caster",
+   "anchor": "feet",
+   "variant": "holy",
+   "duration": 0.9
+  },
+  {
+   "id": "n4",
+   "type": "wait",
+   "x": 450,
+   "y": 30,
+   "time": 0.9
+  },
+  {
+   "id": "n5",
+   "type": "anim",
+   "x": 660,
+   "y": 30,
+   "who": "caster",
+   "anim": "attack"
+  },
+  {
+   "id": "n6",
+   "type": "effect",
+   "x": 870,
+   "y": 30,
+   "fx": "ki_wave",
+   "at": "caster",
+   "anchor": "center",
+   "ox": 6,
+   "variant": "holy"
+  },
+  {
+   "id": "n7",
+   "type": "damage",
+   "x": 1080,
+   "y": 30,
+   "who": "all_targets",
+   "amount": 18,
+   "kind": "normal"
+  },
+  {
+   "id": "n8",
+   "type": "shake",
+   "x": 1290,
+   "y": 30,
+   "power": 5,
+   "time": 0.3
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "start",
+   "to": "n3"
+  },
+  {
+   "from": "n2",
+   "out": "start",
+   "to": "n4"
+  },
+  {
+   "from": "n4",
+   "out": "next",
+   "to": "n5"
+  },
+  {
+   "from": "n5",
+   "out": "hit",
+   "to": "n6"
+  },
+  {
+   "from": "n6",
+   "out": "hit",
+   "to": "n7"
+  },
+  {
+   "from": "n7",
+   "out": "next",
+   "to": "n8"
+  }
+ ]
+}

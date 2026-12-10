@@ -1,0 +1,57 @@
+{
+ "name": "별 낙하",
+ "desc": "대상마다 별이 하나씩 떨어짐.",
+ "group": "지팡이",
+ "kind": "광역",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "cast"
+  },
+  {
+   "id": "n3",
+   "type": "effect",
+   "x": 450,
+   "y": 30,
+   "fx": "star_drop",
+   "at": "all_targets",
+   "anchor": "feet"
+  },
+  {
+   "id": "n4",
+   "type": "damage",
+   "x": 660,
+   "y": 30,
+   "who": "target",
+   "amount": 12,
+   "kind": "normal"
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "hit",
+   "to": "n3"
+  },
+  {
+   "from": "n3",
+   "out": "hit",
+   "to": "n4"
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+{
+ "name": "연타 + 정권",
+ "desc": "잽 네 번 → 마무리 정권.",
+ "group": "격투",
+ "kind": "단일",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "dash",
+   "x": 240,
+   "y": 30,
+   "distance": 40,
+   "time": 0.13,
+   "hold": 0.9
+  },
+  {
+   "id": "n3",
+   "type": "anim",
+   "x": 450,
+   "y": 30,
+   "who": "caster",
+   "anim": "attack"
+  },
+  {
+   "id": "n4",
+   "type": "repeat",
+   "x": 660,
+   "y": 30,
+   "count": 4,
+   "interval": 0.11
+  },
+  {
+   "id": "n5",
+   "type": "effect",
+   "x": 870,
+   "y": 30,
+   "fx": "jab",
+   "at": "target",
+   "anchor": "center"
+  },
+  {
+   "id": "n6",
+   "type": "damage",
+   "x": 870,
+   "y": 150,
+   "who": "target",
+   "amount": 3,
+   "kind": "normal"
+  },
+  {
+   "id": "n7",
+   "type": "effect",
+   "x": 1080,
+   "y": 30,
+   "fx": "straight",
+   "at": "caster",
+   "anchor": "center",
+   "ox": 6
+  },
+  {
+   "id": "n8",
+   "type": "damage",
+   "x": 1290,
+   "y": 30,
+   "who": "target",
+   "amount": 10,
+   "kind": "normal"
+  },
+  {
+   "id": "n9",
+   "type": "shake",
+   "x": 1500,
+   "y": 30,
+   "power": 3,
+   "time": 0.2
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "arrive",
+   "to": "n3"
+  },
+  {
+   "from": "n3",
+   "out": "start",
+   "to": "n4"
+  },
+  {
+   "from": "n4",
+   "out": "each",
+   "to": "n5"
+  },
+  {
+   "from": "n4",
+   "out": "each",
+   "to": "n6"
+  },
+  {
+   "from": "n4",
+   "out": "end",
+   "to": "n7"
+  },
+  {
+   "from": "n7",
+   "out": "hit",
+   "to": "n8"
+  },
+  {
+   "from": "n8",
+   "out": "next",
+   "to": "n9"
+  }
+ ]
+}

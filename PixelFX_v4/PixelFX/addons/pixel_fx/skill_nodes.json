@@ -1,0 +1,663 @@
+{
+ "start": {
+  "ko": "시작",
+  "color": "#ffd84a",
+  "outs": [
+   [
+    "next",
+    "다음"
+   ]
+  ],
+  "params": []
+ },
+ "anim": {
+  "ko": "캐릭터 애니",
+  "color": "#7ad0ff",
+  "outs": [
+   [
+    "start",
+    "즉시"
+   ],
+   [
+    "hit",
+    "타격 프레임"
+   ],
+   [
+    "end",
+    "끝"
+   ]
+  ],
+  "params": [
+   [
+    "who",
+    "누구",
+    "select",
+    "caster",
+    [
+     [
+      "caster",
+      "시전자"
+     ],
+     [
+      "target",
+      "대상"
+     ],
+     [
+      "all_targets",
+      "대상 전체"
+     ]
+    ]
+   ],
+   [
+    "anim",
+    "애니",
+    "select",
+    "attack",
+    [
+     [
+      "attack",
+      "attack 공격"
+     ],
+     [
+      "cast",
+      "cast 시전"
+     ],
+     [
+      "guard",
+      "guard 방어"
+     ],
+     [
+      "hit",
+      "hit 피격"
+     ],
+     [
+      "idle",
+      "idle 대기"
+     ],
+     [
+      "walk",
+      "walk 걷기"
+     ],
+     [
+      "death",
+      "death 쓰러짐"
+     ]
+    ]
+   ]
+  ]
+ },
+ "effect": {
+  "ko": "이펙트",
+  "color": "#ff8a5a",
+  "outs": [
+   [
+    "start",
+    "즉시"
+   ],
+   [
+    "hit",
+    "타격 프레임"
+   ],
+   [
+    "end",
+    "끝"
+   ]
+  ],
+  "params": [
+   [
+    "fx",
+    "이펙트",
+    "fx",
+    "hit"
+   ],
+   [
+    "variant",
+    "색",
+    "variant",
+    ""
+   ],
+   [
+    "at",
+    "위치",
+    "select",
+    "target",
+    [
+     [
+      "target",
+      "대상"
+     ],
+     [
+      "caster",
+      "시전자"
+     ],
+     [
+      "all_targets",
+      "대상 전체"
+     ],
+     [
+      "area",
+      "범위 중심"
+     ],
+     [
+      "screen",
+      "화면 중앙"
+     ]
+    ]
+   ],
+   [
+    "anchor",
+    "기준",
+    "select",
+    "auto",
+    [
+     [
+      "auto",
+      "자동(이펙트 설정)"
+     ],
+     [
+      "feet",
+      "발밑"
+     ],
+     [
+      "center",
+      "몸 가운데"
+     ],
+     [
+      "head",
+      "머리 위"
+     ]
+    ]
+   ],
+   [
+    "scale",
+    "크기 배율",
+    "number",
+    1
+   ],
+   [
+    "ox",
+    "옆 이동(px)",
+    "number",
+    0
+   ],
+   [
+    "oy",
+    "위아래 이동(px)",
+    "number",
+    0
+   ],
+   [
+    "flip",
+    "방향",
+    "select",
+    "auto",
+    [
+     [
+      "auto",
+      "자동(시전자 쪽 기준)"
+     ],
+     [
+      "none",
+      "그대로"
+     ],
+     [
+      "flip",
+      "반전"
+     ]
+    ]
+   ],
+   [
+    "duration",
+    "반복 이펙트 시간(초)",
+    "number",
+    1.5
+   ]
+  ]
+ },
+ "projectile": {
+  "ko": "투사체",
+  "color": "#ff5ab4",
+  "outs": [
+   [
+    "start",
+    "즉시"
+   ],
+   [
+    "fire",
+    "쏠 때마다"
+   ],
+   [
+    "arrive",
+    "도착할 때마다"
+   ],
+   [
+    "done",
+    "모두 도착"
+   ]
+  ],
+  "params": [
+   [
+    "fx",
+    "이펙트",
+    "fx",
+    "proj_fire"
+   ],
+   [
+    "variant",
+    "색",
+    "variant",
+    ""
+   ],
+   [
+    "from",
+    "출발",
+    "select",
+    "caster",
+    [
+     [
+      "caster",
+      "시전자"
+     ],
+     [
+      "sky",
+      "하늘(위에서 떨어짐)"
+     ]
+    ]
+   ],
+   [
+    "to",
+    "목표",
+    "select",
+    "target",
+    [
+     [
+      "target",
+      "대상"
+     ],
+     [
+      "all_targets",
+      "대상 전체"
+     ],
+     [
+      "pierce",
+      "관통(일직선으로 전부)"
+     ],
+     [
+      "area",
+      "범위 중심"
+     ]
+    ]
+   ],
+   [
+    "speed",
+    "처음 속도(px/초)",
+    "number",
+    420
+   ],
+   [
+    "accel",
+    "가속도(px/초²)",
+    "number",
+    0
+   ],
+   [
+    "arc",
+    "포물선 높이(px)",
+    "number",
+    0
+   ],
+   [
+    "arc_rand",
+    "포물선 랜덤(px)",
+    "number",
+    0
+   ],
+   [
+    "count",
+    "발 수(목표마다)",
+    "number",
+    1
+   ],
+   [
+    "interval",
+    "발 간격(초)",
+    "number",
+    0
+   ],
+   [
+    "spread",
+    "퍼짐 각도(도)",
+    "number",
+    0
+   ],
+   [
+    "jitter",
+    "탄착 흩어짐(px)",
+    "number",
+    0
+   ],
+   [
+    "shadow",
+    "바닥 그림자",
+    "select",
+    "yes",
+    [
+     [
+      "yes",
+      "있음"
+     ],
+     [
+      "no",
+      "없음"
+     ]
+    ]
+   ],
+   [
+    "muzzle",
+    "발사 섬광",
+    "fx",
+    ""
+   ],
+   [
+    "mx",
+    "총구 앞(도트 px)",
+    "number",
+    10
+   ],
+   [
+    "my",
+    "총구 위아래(도트 px)",
+    "number",
+    -2
+   ],
+   [
+    "casing",
+    "탄피",
+    "fx",
+    ""
+   ],
+   [
+    "recoil",
+    "반동(도트 px)",
+    "number",
+    0
+   ],
+   [
+    "impact",
+    "착탄 이펙트",
+    "fx",
+    ""
+   ],
+   [
+    "scale",
+    "크기 배율",
+    "number",
+    1
+   ]
+  ]
+ },
+ "wait": {
+  "ko": "대기",
+  "color": "#a8a2c8",
+  "outs": [
+   [
+    "next",
+    "다음"
+   ]
+  ],
+  "params": [
+   [
+    "time",
+    "시간(초)",
+    "number",
+    0.3
+   ]
+  ]
+ },
+ "damage": {
+  "ko": "피해·회복",
+  "color": "#ff3a3a",
+  "outs": [
+   [
+    "next",
+    "다음"
+   ]
+  ],
+  "params": [
+   [
+    "who",
+    "누구",
+    "select",
+    "target",
+    [
+     [
+      "caster",
+      "시전자"
+     ],
+     [
+      "target",
+      "대상"
+     ],
+     [
+      "all_targets",
+      "대상 전체"
+     ]
+    ]
+   ],
+   [
+    "amount",
+    "수치",
+    "number",
+    10
+   ],
+   [
+    "kind",
+    "종류",
+    "select",
+    "normal",
+    [
+     [
+      "normal",
+      "일반"
+     ],
+     [
+      "crit",
+      "크리티컬"
+     ],
+     [
+      "heal",
+      "회복"
+     ],
+     [
+      "dot",
+      "도트"
+     ],
+     [
+      "miss",
+      "빗나감"
+     ]
+    ]
+   ]
+  ]
+ },
+ "dot": {
+  "ko": "도트 (지속)",
+  "color": "#b46aff",
+  "outs": [
+   [
+    "tick",
+    "틱마다"
+   ],
+   [
+    "end",
+    "끝"
+   ]
+  ],
+  "params": [
+   [
+    "who",
+    "누구",
+    "select",
+    "target",
+    [
+     [
+      "caster",
+      "시전자"
+     ],
+     [
+      "target",
+      "대상"
+     ],
+     [
+      "all_targets",
+      "대상 전체"
+     ]
+    ]
+   ],
+   [
+    "status_fx",
+    "상태 이펙트(반복)",
+    "fx",
+    "burn_status"
+   ],
+   [
+    "tick_fx",
+    "틱 이펙트",
+    "fx",
+    "burn_tick"
+   ],
+   [
+    "variant",
+    "색",
+    "variant",
+    ""
+   ],
+   [
+    "ticks",
+    "횟수",
+    "number",
+    3
+   ],
+   [
+    "interval",
+    "간격(초)",
+    "number",
+    0.6
+   ],
+   [
+    "amount",
+    "틱 수치",
+    "number",
+    4
+   ],
+   [
+    "kind",
+    "종류",
+    "select",
+    "dot",
+    [
+     [
+      "dot",
+      "피해"
+     ],
+     [
+      "heal",
+      "회복"
+     ]
+    ]
+   ]
+  ]
+ },
+ "repeat": {
+  "ko": "반복",
+  "color": "#5ad8a0",
+  "outs": [
+   [
+    "each",
+    "매번"
+   ],
+   [
+    "end",
+    "끝"
+   ]
+  ],
+  "params": [
+   [
+    "count",
+    "횟수",
+    "number",
+    3
+   ],
+   [
+    "interval",
+    "간격(초)",
+    "number",
+    0.2
+   ]
+  ]
+ },
+ "dash": {
+  "ko": "돌진",
+  "color": "#6fdcb8",
+  "outs": [
+   [
+    "arrive",
+    "도착"
+   ],
+   [
+    "back",
+    "복귀"
+   ]
+  ],
+  "params": [
+   [
+    "distance",
+    "대상 앞 거리(px)",
+    "number",
+    40
+   ],
+   [
+    "time",
+    "가는 시간(초)",
+    "number",
+    0.15
+   ],
+   [
+    "hold",
+    "머무는 시간(초)",
+    "number",
+    0.35
+   ],
+   [
+    "fx",
+    "출발 이펙트",
+    "fx",
+    "dash_dust"
+   ]
+  ]
+ },
+ "shake": {
+  "ko": "화면 흔들기",
+  "color": "#c8a070",
+  "outs": [
+   [
+    "next",
+    "다음"
+   ]
+  ],
+  "params": [
+   [
+    "power",
+    "세기(px)",
+    "number",
+    4
+   ],
+   [
+    "time",
+    "시간(초)",
+    "number",
+    0.25
+   ]
+  ]
+ }
+}

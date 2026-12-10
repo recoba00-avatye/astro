@@ -1,0 +1,78 @@
+{
+ "name": "부채 칼날",
+ "desc": "칼날을 부채꼴로 뿌려 대상마다 두 발.",
+ "group": "단검",
+ "kind": "광역",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "attack"
+  },
+  {
+   "id": "n3",
+   "type": "effect",
+   "x": 450,
+   "y": 150,
+   "fx": "fan_of_knives",
+   "at": "caster",
+   "anchor": "center",
+   "ox": 6
+  },
+  {
+   "id": "n4",
+   "type": "projectile",
+   "x": 450,
+   "y": 30,
+   "fx": "dagger_spin",
+   "to": "all_targets",
+   "count": 2,
+   "interval": 0.1,
+   "speed": 420,
+   "accel": 900,
+   "arc": 6,
+   "impact": "dagger_impact",
+   "mx": 8
+  },
+  {
+   "id": "n5",
+   "type": "damage",
+   "x": 660,
+   "y": 30,
+   "who": "target",
+   "amount": 6,
+   "kind": "normal"
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "hit",
+   "to": "n3"
+  },
+  {
+   "from": "n2",
+   "out": "hit",
+   "to": "n4"
+  },
+  {
+   "from": "n4",
+   "out": "arrive",
+   "to": "n5"
+  }
+ ]
+}

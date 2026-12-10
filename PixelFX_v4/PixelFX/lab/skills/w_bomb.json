@@ -1,0 +1,75 @@
+{
+ "name": "폭탄 투척",
+ "desc": "포물선 폭탄 → 꽝.",
+ "group": "투척",
+ "kind": "단일",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "attack"
+  },
+  {
+   "id": "n3",
+   "type": "projectile",
+   "x": 450,
+   "y": 30,
+   "fx": "bomb_throw",
+   "variant": "smoke",
+   "speed": 250,
+   "accel": 0,
+   "arc": 60,
+   "impact": "bomb_blast",
+   "mx": 8,
+   "my": -6
+  },
+  {
+   "id": "n4",
+   "type": "damage",
+   "x": 660,
+   "y": 30,
+   "who": "target",
+   "amount": 20,
+   "kind": "normal"
+  },
+  {
+   "id": "n5",
+   "type": "shake",
+   "x": 870,
+   "y": 30,
+   "power": 4,
+   "time": 0.25
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "hit",
+   "to": "n3"
+  },
+  {
+   "from": "n3",
+   "out": "arrive",
+   "to": "n4"
+  },
+  {
+   "from": "n4",
+   "out": "next",
+   "to": "n5"
+  }
+ ]
+}

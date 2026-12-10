@@ -1,0 +1,99 @@
+{
+ "name": "3연 찌르기",
+ "desc": "높이를 바꿔 세 번 찌름 → 3타.",
+ "group": "창",
+ "kind": "단일",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "dash",
+   "x": 240,
+   "y": 30,
+   "distance": 70,
+   "time": 0.13,
+   "hold": 0.55
+  },
+  {
+   "id": "n3",
+   "type": "anim",
+   "x": 450,
+   "y": 30,
+   "who": "caster",
+   "anim": "attack"
+  },
+  {
+   "id": "n4",
+   "type": "effect",
+   "x": 660,
+   "y": 30,
+   "fx": "spear_triple",
+   "at": "caster",
+   "anchor": "center",
+   "ox": 6
+  },
+  {
+   "id": "n5",
+   "type": "repeat",
+   "x": 870,
+   "y": 30,
+   "count": 3,
+   "interval": 0.09
+  },
+  {
+   "id": "n6",
+   "type": "effect",
+   "x": 1080,
+   "y": 30,
+   "fx": "spear_impact",
+   "at": "target",
+   "anchor": "center"
+  },
+  {
+   "id": "n7",
+   "type": "damage",
+   "x": 1080,
+   "y": 150,
+   "who": "target",
+   "amount": 6,
+   "kind": "normal"
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "arrive",
+   "to": "n3"
+  },
+  {
+   "from": "n3",
+   "out": "hit",
+   "to": "n4"
+  },
+  {
+   "from": "n4",
+   "out": "hit",
+   "to": "n5"
+  },
+  {
+   "from": "n5",
+   "out": "each",
+   "to": "n6"
+  },
+  {
+   "from": "n5",
+   "out": "each",
+   "to": "n7"
+  }
+ ]
+}

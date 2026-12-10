@@ -1,0 +1,85 @@
+{
+ "name": "그림자 난무",
+ "desc": "연막 속에서 대상 전체에 치명 일격.",
+ "group": "단검",
+ "kind": "광역",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "cast"
+  },
+  {
+   "id": "n3",
+   "type": "effect",
+   "x": 450,
+   "y": 30,
+   "fx": "smoke_bomb",
+   "at": "area",
+   "anchor": "feet",
+   "variant": "dark"
+  },
+  {
+   "id": "n4",
+   "type": "wait",
+   "x": 660,
+   "y": 30,
+   "time": 0.35
+  },
+  {
+   "id": "n5",
+   "type": "effect",
+   "x": 870,
+   "y": 30,
+   "fx": "crit_slash",
+   "at": "all_targets",
+   "anchor": "center",
+   "variant": "dark"
+  },
+  {
+   "id": "n6",
+   "type": "damage",
+   "x": 1080,
+   "y": 30,
+   "who": "all_targets",
+   "amount": 12,
+   "kind": "crit"
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "start",
+   "to": "n3"
+  },
+  {
+   "from": "n3",
+   "out": "start",
+   "to": "n4"
+  },
+  {
+   "from": "n4",
+   "out": "next",
+   "to": "n5"
+  },
+  {
+   "from": "n5",
+   "out": "hit",
+   "to": "n6"
+  }
+ ]
+}

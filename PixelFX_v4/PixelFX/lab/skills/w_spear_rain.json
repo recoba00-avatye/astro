@@ -1,0 +1,98 @@
+{
+ "name": "창비",
+ "desc": "경고 원 → 하늘에서 창이 쏟아짐.",
+ "group": "창",
+ "kind": "광역",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "cast"
+  },
+  {
+   "id": "n3",
+   "type": "effect",
+   "x": 450,
+   "y": 150,
+   "fx": "warning_circle",
+   "at": "area",
+   "anchor": "auto",
+   "variant": "blood",
+   "duration": 1.0
+  },
+  {
+   "id": "n4",
+   "type": "wait",
+   "x": 450,
+   "y": 30,
+   "time": 0.5
+  },
+  {
+   "id": "n5",
+   "type": "effect",
+   "x": 660,
+   "y": 30,
+   "fx": "spear_rain",
+   "at": "area",
+   "anchor": "auto"
+  },
+  {
+   "id": "n6",
+   "type": "damage",
+   "x": 870,
+   "y": 30,
+   "who": "all_targets",
+   "amount": 12,
+   "kind": "normal"
+  },
+  {
+   "id": "n7",
+   "type": "shake",
+   "x": 1080,
+   "y": 30,
+   "power": 3,
+   "time": 0.25
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "start",
+   "to": "n3"
+  },
+  {
+   "from": "n2",
+   "out": "start",
+   "to": "n4"
+  },
+  {
+   "from": "n4",
+   "out": "next",
+   "to": "n5"
+  },
+  {
+   "from": "n5",
+   "out": "hit",
+   "to": "n6"
+  },
+  {
+   "from": "n6",
+   "out": "next",
+   "to": "n7"
+  }
+ ]
+}

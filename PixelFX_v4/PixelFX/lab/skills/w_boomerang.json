@@ -1,0 +1,87 @@
+{
+ "name": "부메랑",
+ "desc": "휘어 날아가 두 번 맞힘.",
+ "group": "투척",
+ "kind": "단일",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "attack"
+  },
+  {
+   "id": "n3",
+   "type": "projectile",
+   "x": 450,
+   "y": 30,
+   "fx": "boomerang",
+   "variant": "earth",
+   "speed": 330,
+   "accel": 0,
+   "arc": 34,
+   "impact": "throw_impact",
+   "mx": 8
+  },
+  {
+   "id": "n4",
+   "type": "damage",
+   "x": 660,
+   "y": 30,
+   "who": "target",
+   "amount": 9,
+   "kind": "normal"
+  },
+  {
+   "id": "n5",
+   "type": "wait",
+   "x": 870,
+   "y": 30,
+   "time": 0.2
+  },
+  {
+   "id": "n6",
+   "type": "damage",
+   "x": 1080,
+   "y": 30,
+   "who": "target",
+   "amount": 6,
+   "kind": "normal"
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "hit",
+   "to": "n3"
+  },
+  {
+   "from": "n3",
+   "out": "arrive",
+   "to": "n4"
+  },
+  {
+   "from": "n4",
+   "out": "next",
+   "to": "n5"
+  },
+  {
+   "from": "n5",
+   "out": "next",
+   "to": "n6"
+  }
+ ]
+}

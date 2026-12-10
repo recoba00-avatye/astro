@@ -1,0 +1,111 @@
+{
+ "name": "메테오",
+ "desc": "마법진 채널링 → 경고 원 → 메테오 샤워 → 전체 피해 + 흔들기",
+ "group": "기본",
+ "kind": "",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "cast"
+  },
+  {
+   "id": "n3",
+   "type": "effect",
+   "x": 450,
+   "y": 150,
+   "fx": "magic_circle_loop",
+   "variant": "fire",
+   "at": "caster",
+   "duration": 1.8
+  },
+  {
+   "id": "n4",
+   "type": "effect",
+   "x": 450,
+   "y": 30,
+   "fx": "warning_circle",
+   "variant": "blood",
+   "at": "area",
+   "duration": 0.9
+  },
+  {
+   "id": "n5",
+   "type": "wait",
+   "x": 660,
+   "y": 30,
+   "time": 0.6
+  },
+  {
+   "id": "n6",
+   "type": "effect",
+   "x": 870,
+   "y": 30,
+   "fx": "meteor_shower",
+   "variant": "fire",
+   "at": "area"
+  },
+  {
+   "id": "n7",
+   "type": "damage",
+   "x": 1080,
+   "y": 30,
+   "who": "all_targets",
+   "amount": 30
+  },
+  {
+   "id": "n8",
+   "type": "shake",
+   "x": 1290,
+   "y": 30,
+   "power": 6,
+   "time": 0.5
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "start",
+   "to": "n3"
+  },
+  {
+   "from": "n2",
+   "out": "hit",
+   "to": "n4"
+  },
+  {
+   "from": "n4",
+   "out": "start",
+   "to": "n5"
+  },
+  {
+   "from": "n5",
+   "out": "next",
+   "to": "n6"
+  },
+  {
+   "from": "n6",
+   "out": "hit",
+   "to": "n7"
+  },
+  {
+   "from": "n7",
+   "out": "next",
+   "to": "n8"
+  }
+ ]
+}

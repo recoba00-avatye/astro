@@ -1,0 +1,108 @@
+{
+ "name": "로켓 발사",
+ "desc": "느리게 나가다 확 가속하는 로켓 → 대폭발.",
+ "group": "총",
+ "kind": "광역",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "attack"
+  },
+  {
+   "id": "n3",
+   "type": "projectile",
+   "x": 450,
+   "y": 30,
+   "fx": "rocket",
+   "variant": "steel",
+   "mx": 12,
+   "my": -2,
+   "speed": 60,
+   "accel": 2600,
+   "arc": 10,
+   "shadow": "yes",
+   "to": "area",
+   "muzzle": "muzzle_big",
+   "recoil": 8
+  },
+  {
+   "id": "n4",
+   "type": "effect",
+   "x": 660,
+   "y": 30,
+   "fx": "big_explosion",
+   "variant": "fire",
+   "at": "area"
+  },
+  {
+   "id": "n5",
+   "type": "damage",
+   "x": 870,
+   "y": 30,
+   "who": "all_targets",
+   "amount": 35
+  },
+  {
+   "id": "n6",
+   "type": "shake",
+   "x": 1080,
+   "y": 30,
+   "power": 7,
+   "time": 0.5
+  },
+  {
+   "id": "n7",
+   "type": "effect",
+   "x": 660,
+   "y": 150,
+   "fx": "muzzle_smoke",
+   "variant": "smoke",
+   "at": "caster",
+   "anchor": "center",
+   "ox": 12,
+   "oy": -2
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "hit",
+   "to": "n3"
+  },
+  {
+   "from": "n3",
+   "out": "arrive",
+   "to": "n4"
+  },
+  {
+   "from": "n4",
+   "out": "hit",
+   "to": "n5"
+  },
+  {
+   "from": "n5",
+   "out": "next",
+   "to": "n6"
+  },
+  {
+   "from": "n3",
+   "out": "fire",
+   "to": "n7"
+  }
+ ]
+}

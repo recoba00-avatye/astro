@@ -1,0 +1,86 @@
+{
+ "name": "대지 강타",
+ "desc": "땅을 내려쳐 앞으로 충격파가 달림.",
+ "group": "도끼·둔기",
+ "kind": "광역",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "attack"
+  },
+  {
+   "id": "n3",
+   "type": "effect",
+   "x": 450,
+   "y": 30,
+   "fx": "hammer_quake",
+   "at": "caster",
+   "anchor": "feet",
+   "ox": 24
+  },
+  {
+   "id": "n4",
+   "type": "damage",
+   "x": 660,
+   "y": 30,
+   "who": "all_targets",
+   "amount": 14,
+   "kind": "normal"
+  },
+  {
+   "id": "n5",
+   "type": "effect",
+   "x": 660,
+   "y": 150,
+   "fx": "shockwave_line",
+   "at": "caster",
+   "anchor": "feet",
+   "ox": 10
+  },
+  {
+   "id": "n6",
+   "type": "shake",
+   "x": 870,
+   "y": 30,
+   "power": 7,
+   "time": 0.45
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "hit",
+   "to": "n3"
+  },
+  {
+   "from": "n3",
+   "out": "hit",
+   "to": "n4"
+  },
+  {
+   "from": "n3",
+   "out": "hit",
+   "to": "n5"
+  },
+  {
+   "from": "n4",
+   "out": "next",
+   "to": "n6"
+  }
+ ]
+}

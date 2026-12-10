@@ -1,0 +1,138 @@
+{
+ "name": "천공의 화살비",
+ "desc": "빛의 화살이 하늘을 메운 뒤 심판의 빛기둥으로 마무리.",
+ "group": "활",
+ "kind": "광역",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "cast"
+  },
+  {
+   "id": "n3",
+   "type": "effect",
+   "x": 450,
+   "y": 270,
+   "fx": "magic_circle",
+   "variant": "holy",
+   "at": "caster"
+  },
+  {
+   "id": "n4",
+   "type": "effect",
+   "x": 450,
+   "y": 150,
+   "fx": "warning_circle",
+   "variant": "gold",
+   "at": "area",
+   "duration": 1.6
+  },
+  {
+   "id": "n5",
+   "type": "projectile",
+   "x": 450,
+   "y": 30,
+   "fx": "arrow_spirit",
+   "variant": "holy",
+   "muzzle": "",
+   "mx": 8,
+   "my": -2,
+   "speed": 220,
+   "accel": 2800,
+   "arc": 0,
+   "shadow": "yes",
+   "to": "all_targets",
+   "count": 8,
+   "interval": 0.05,
+   "jitter": 30,
+   "impact": "arrow_impact",
+   "from": "sky"
+  },
+  {
+   "id": "n6",
+   "type": "damage",
+   "x": 660,
+   "y": 30,
+   "who": "target",
+   "amount": 3
+  },
+  {
+   "id": "n7",
+   "type": "effect",
+   "x": 660,
+   "y": 150,
+   "fx": "holy_judgment",
+   "variant": "holy",
+   "at": "area"
+  },
+  {
+   "id": "n8",
+   "type": "damage",
+   "x": 870,
+   "y": 150,
+   "who": "all_targets",
+   "amount": 25,
+   "kind": "crit"
+  },
+  {
+   "id": "n9",
+   "type": "shake",
+   "x": 1080,
+   "y": 150,
+   "power": 5,
+   "time": 0.4
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "start",
+   "to": "n3"
+  },
+  {
+   "from": "n2",
+   "out": "start",
+   "to": "n4"
+  },
+  {
+   "from": "n2",
+   "out": "hit",
+   "to": "n5"
+  },
+  {
+   "from": "n5",
+   "out": "arrive",
+   "to": "n6"
+  },
+  {
+   "from": "n5",
+   "out": "done",
+   "to": "n7"
+  },
+  {
+   "from": "n7",
+   "out": "hit",
+   "to": "n8"
+  },
+  {
+   "from": "n8",
+   "out": "next",
+   "to": "n9"
+  }
+ ]
+}

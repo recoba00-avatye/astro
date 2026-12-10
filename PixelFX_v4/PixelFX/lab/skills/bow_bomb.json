@@ -1,0 +1,91 @@
+{
+ "name": "폭발 화살",
+ "desc": "폭탄을 단 화살이 포물선으로 → 꽝.",
+ "group": "활",
+ "kind": "단일",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "attack"
+  },
+  {
+   "id": "n3",
+   "type": "projectile",
+   "x": 450,
+   "y": 30,
+   "fx": "arrow_bomb",
+   "variant": "steel",
+   "muzzle": "bow_release",
+   "mx": 8,
+   "my": -2,
+   "speed": 320,
+   "accel": 600,
+   "arc": 34,
+   "shadow": "yes"
+  },
+  {
+   "id": "n4",
+   "type": "effect",
+   "x": 660,
+   "y": 30,
+   "fx": "explosion_small",
+   "variant": "fire",
+   "at": "target",
+   "anchor": "center"
+  },
+  {
+   "id": "n5",
+   "type": "damage",
+   "x": 870,
+   "y": 30,
+   "who": "target",
+   "amount": 20,
+   "kind": "normal"
+  },
+  {
+   "id": "n6",
+   "type": "shake",
+   "x": 1080,
+   "y": 30,
+   "power": 3,
+   "time": 0.2
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n3",
+   "out": "arrive",
+   "to": "n4"
+  },
+  {
+   "from": "n4",
+   "out": "start",
+   "to": "n5"
+  },
+  {
+   "from": "n2",
+   "out": "hit",
+   "to": "n3"
+  },
+  {
+   "from": "n5",
+   "out": "next",
+   "to": "n6"
+  }
+ ]
+}

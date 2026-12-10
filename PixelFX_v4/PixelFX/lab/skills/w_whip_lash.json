@@ -1,0 +1,72 @@
+{
+ "name": "채찍질",
+ "desc": "멀리서 채찍 → 끝에서 딱.",
+ "group": "낫·채찍",
+ "kind": "단일",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "attack"
+  },
+  {
+   "id": "n3",
+   "type": "effect",
+   "x": 450,
+   "y": 30,
+   "fx": "whip_lash",
+   "at": "caster",
+   "anchor": "center",
+   "ox": 6
+  },
+  {
+   "id": "n4",
+   "type": "effect",
+   "x": 660,
+   "y": 150,
+   "fx": "whip_crack",
+   "at": "target",
+   "anchor": "center"
+  },
+  {
+   "id": "n5",
+   "type": "damage",
+   "x": 660,
+   "y": 30,
+   "who": "target",
+   "amount": 12,
+   "kind": "normal"
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "hit",
+   "to": "n3"
+  },
+  {
+   "from": "n3",
+   "out": "hit",
+   "to": "n5"
+  },
+  {
+   "from": "n3",
+   "out": "hit",
+   "to": "n4"
+  }
+ ]
+}

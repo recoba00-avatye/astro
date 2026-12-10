@@ -1,0 +1,138 @@
+{
+ "name": "3연 베기",
+ "desc": "돌진 → 공격 애니 타격 프레임에서 3번 베기 → 크리티컬 마무리 + 흔들기",
+ "group": "기본",
+ "kind": "",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "dash",
+   "x": 240,
+   "y": 30,
+   "distance": 44,
+   "time": 0.14,
+   "hold": 1.3
+  },
+  {
+   "id": "n3",
+   "type": "anim",
+   "x": 450,
+   "y": 30,
+   "who": "caster",
+   "anim": "attack"
+  },
+  {
+   "id": "n4",
+   "type": "repeat",
+   "x": 660,
+   "y": 30,
+   "count": 3,
+   "interval": 0.17
+  },
+  {
+   "id": "n5",
+   "type": "effect",
+   "x": 870,
+   "y": 30,
+   "fx": "slash",
+   "variant": "steel",
+   "at": "target",
+   "anchor": "center"
+  },
+  {
+   "id": "n6",
+   "type": "damage",
+   "x": 1080,
+   "y": 30,
+   "who": "target",
+   "amount": 8
+  },
+  {
+   "id": "n7",
+   "type": "wait",
+   "x": 870,
+   "y": 150,
+   "time": 0.2
+  },
+  {
+   "id": "n8",
+   "type": "effect",
+   "x": 1080,
+   "y": 150,
+   "fx": "slash_x",
+   "variant": "blood",
+   "at": "target",
+   "anchor": "center"
+  },
+  {
+   "id": "n9",
+   "type": "damage",
+   "x": 1290,
+   "y": 150,
+   "who": "target",
+   "amount": 32,
+   "kind": "crit"
+  },
+  {
+   "id": "n10",
+   "type": "shake",
+   "x": 1500,
+   "y": 150,
+   "power": 5,
+   "time": 0.25
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "arrive",
+   "to": "n3"
+  },
+  {
+   "from": "n3",
+   "out": "hit",
+   "to": "n4"
+  },
+  {
+   "from": "n4",
+   "out": "each",
+   "to": "n5"
+  },
+  {
+   "from": "n5",
+   "out": "hit",
+   "to": "n6"
+  },
+  {
+   "from": "n4",
+   "out": "end",
+   "to": "n7"
+  },
+  {
+   "from": "n7",
+   "out": "next",
+   "to": "n8"
+  },
+  {
+   "from": "n8",
+   "out": "hit",
+   "to": "n9"
+  },
+  {
+   "from": "n9",
+   "out": "next",
+   "to": "n10"
+  }
+ ]
+}

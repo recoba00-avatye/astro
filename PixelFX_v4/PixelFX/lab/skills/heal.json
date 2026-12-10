@@ -1,0 +1,91 @@
+{
+ "name": "치유",
+ "desc": "시전 섬광 → 회복 → 재생 3틱",
+ "group": "기본",
+ "kind": "",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "cast"
+  },
+  {
+   "id": "n3",
+   "type": "effect",
+   "x": 450,
+   "y": 150,
+   "fx": "cast_flash",
+   "variant": "holy",
+   "at": "caster",
+   "anchor": "center"
+  },
+  {
+   "id": "n4",
+   "type": "effect",
+   "x": 450,
+   "y": 30,
+   "fx": "heal",
+   "variant": "heal",
+   "at": "caster"
+  },
+  {
+   "id": "n5",
+   "type": "damage",
+   "x": 660,
+   "y": 30,
+   "who": "caster",
+   "amount": 30,
+   "kind": "heal"
+  },
+  {
+   "id": "n6",
+   "type": "dot",
+   "x": 870,
+   "y": 30,
+   "who": "caster",
+   "status_fx": "regen",
+   "tick_fx": "heal_tick",
+   "variant": "heal",
+   "ticks": 3,
+   "interval": 0.6,
+   "amount": 6,
+   "kind": "heal"
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "start",
+   "to": "n3"
+  },
+  {
+   "from": "n2",
+   "out": "hit",
+   "to": "n4"
+  },
+  {
+   "from": "n4",
+   "out": "hit",
+   "to": "n5"
+  },
+  {
+   "from": "n5",
+   "out": "next",
+   "to": "n6"
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "name": "쌍검 연격",
+ "desc": "X자 베기를 세 번 연달아.",
+ "group": "단검",
+ "kind": "단일",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "dash",
+   "x": 240,
+   "y": 30,
+   "distance": 45,
+   "time": 0.13,
+   "hold": 0.7
+  },
+  {
+   "id": "n3",
+   "type": "anim",
+   "x": 450,
+   "y": 30,
+   "who": "caster",
+   "anim": "attack"
+  },
+  {
+   "id": "n4",
+   "type": "repeat",
+   "x": 660,
+   "y": 30,
+   "count": 3,
+   "interval": 0.12
+  },
+  {
+   "id": "n5",
+   "type": "effect",
+   "x": 870,
+   "y": 30,
+   "fx": "dagger_x",
+   "at": "target",
+   "anchor": "center"
+  },
+  {
+   "id": "n6",
+   "type": "damage",
+   "x": 870,
+   "y": 150,
+   "who": "target",
+   "amount": 5,
+   "kind": "normal"
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "arrive",
+   "to": "n3"
+  },
+  {
+   "from": "n3",
+   "out": "start",
+   "to": "n4"
+  },
+  {
+   "from": "n4",
+   "out": "each",
+   "to": "n5"
+  },
+  {
+   "from": "n4",
+   "out": "each",
+   "to": "n6"
+  }
+ ]
+}

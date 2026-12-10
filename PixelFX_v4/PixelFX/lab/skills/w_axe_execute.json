@@ -1,0 +1,98 @@
+{
+ "name": "처형",
+ "desc": "조준 → 거대한 칼날이 떨어짐 → 크리티컬.",
+ "group": "도끼·둔기",
+ "kind": "단일",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "cast"
+  },
+  {
+   "id": "n3",
+   "type": "effect",
+   "x": 450,
+   "y": 150,
+   "fx": "target_mark",
+   "at": "target",
+   "anchor": "auto",
+   "variant": "blood",
+   "duration": 0.9
+  },
+  {
+   "id": "n4",
+   "type": "wait",
+   "x": 450,
+   "y": 30,
+   "time": 0.6
+  },
+  {
+   "id": "n5",
+   "type": "effect",
+   "x": 660,
+   "y": 30,
+   "fx": "axe_execute",
+   "at": "target",
+   "anchor": "feet"
+  },
+  {
+   "id": "n6",
+   "type": "damage",
+   "x": 870,
+   "y": 30,
+   "who": "target",
+   "amount": 40,
+   "kind": "crit"
+  },
+  {
+   "id": "n7",
+   "type": "shake",
+   "x": 1080,
+   "y": 30,
+   "power": 6,
+   "time": 0.35
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "start",
+   "to": "n3"
+  },
+  {
+   "from": "n2",
+   "out": "start",
+   "to": "n4"
+  },
+  {
+   "from": "n4",
+   "out": "next",
+   "to": "n5"
+  },
+  {
+   "from": "n5",
+   "out": "hit",
+   "to": "n6"
+  },
+  {
+   "from": "n6",
+   "out": "next",
+   "to": "n7"
+  }
+ ]
+}

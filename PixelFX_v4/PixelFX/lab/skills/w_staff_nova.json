@@ -1,0 +1,73 @@
+{
+ "name": "마력 파동",
+ "desc": "지팡이로 찍어 범위 전체에 파동.",
+ "group": "지팡이",
+ "kind": "광역",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "attack"
+  },
+  {
+   "id": "n3",
+   "type": "effect",
+   "x": 450,
+   "y": 30,
+   "fx": "staff_slam",
+   "at": "caster",
+   "anchor": "feet",
+   "ox": 8
+  },
+  {
+   "id": "n4",
+   "type": "effect",
+   "x": 660,
+   "y": 150,
+   "fx": "staff_nova",
+   "at": "area",
+   "anchor": "feet",
+   "scale": 2
+  },
+  {
+   "id": "n5",
+   "type": "damage",
+   "x": 660,
+   "y": 30,
+   "who": "all_targets",
+   "amount": 10,
+   "kind": "normal"
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "hit",
+   "to": "n3"
+  },
+  {
+   "from": "n3",
+   "out": "hit",
+   "to": "n4"
+  },
+  {
+   "from": "n3",
+   "out": "hit",
+   "to": "n5"
+  }
+ ]
+}

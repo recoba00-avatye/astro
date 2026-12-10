@@ -1,0 +1,80 @@
+{
+ "name": "레이저 블래스터",
+ "desc": "에너지 고리 섬광 + 레이저탄 3발 (탄피 없음).",
+ "group": "총",
+ "kind": "단일",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "attack"
+  },
+  {
+   "id": "n3",
+   "type": "projectile",
+   "x": 450,
+   "y": 30,
+   "fx": "energy_bolt",
+   "variant": "electric",
+   "mx": 12,
+   "my": -2,
+   "speed": 800,
+   "accel": 1200,
+   "arc": 0,
+   "shadow": "yes",
+   "muzzle": "muzzle_laser",
+   "count": 3,
+   "interval": 0.12
+  },
+  {
+   "id": "n4",
+   "type": "effect",
+   "x": 660,
+   "y": 30,
+   "fx": "laser_hit",
+   "variant": "electric",
+   "at": "target",
+   "anchor": "center"
+  },
+  {
+   "id": "n5",
+   "type": "damage",
+   "x": 870,
+   "y": 30,
+   "who": "target",
+   "amount": 8,
+   "kind": "normal"
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "hit",
+   "to": "n3"
+  },
+  {
+   "from": "n3",
+   "out": "arrive",
+   "to": "n4"
+  },
+  {
+   "from": "n4",
+   "out": "start",
+   "to": "n5"
+  }
+ ]
+}

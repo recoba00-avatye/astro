@@ -1,0 +1,64 @@
+{
+ "name": "마력 연사",
+ "desc": "대상마다 휘어 나는 마력탄 세 발.",
+ "group": "지팡이",
+ "kind": "광역",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "cast"
+  },
+  {
+   "id": "n3",
+   "type": "projectile",
+   "x": 450,
+   "y": 30,
+   "fx": "wand_bolt",
+   "to": "all_targets",
+   "count": 3,
+   "interval": 0.08,
+   "speed": 240,
+   "accel": 1000,
+   "arc": 20,
+   "arc_rand": 40,
+   "impact": "staff_impact",
+   "mx": 8
+  },
+  {
+   "id": "n4",
+   "type": "damage",
+   "x": 660,
+   "y": 30,
+   "who": "target",
+   "amount": 4,
+   "kind": "normal"
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "hit",
+   "to": "n3"
+  },
+  {
+   "from": "n3",
+   "out": "arrive",
+   "to": "n4"
+  }
+ ]
+}

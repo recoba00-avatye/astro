@@ -1,0 +1,96 @@
+{
+ "name": "섬광탄",
+ "desc": "던진 섬광탄이 번쩍 → 전체 기절.",
+ "group": "총",
+ "kind": "광역",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "attack"
+  },
+  {
+   "id": "n3",
+   "type": "projectile",
+   "x": 450,
+   "y": 30,
+   "fx": "grenade",
+   "variant": "steel",
+   "mx": 12,
+   "my": -2,
+   "speed": 280,
+   "accel": 0,
+   "arc": 70,
+   "shadow": "yes",
+   "to": "area",
+   "muzzle": ""
+  },
+  {
+   "id": "n4",
+   "type": "effect",
+   "x": 660,
+   "y": 30,
+   "fx": "holy_star",
+   "variant": "holy",
+   "at": "area",
+   "anchor": "center",
+   "scale": 2,
+   "oy": -10
+  },
+  {
+   "id": "n5",
+   "type": "effect",
+   "x": 870,
+   "y": 150,
+   "fx": "stun",
+   "variant": "gold",
+   "at": "all_targets",
+   "anchor": "head",
+   "duration": 2.0
+  },
+  {
+   "id": "n6",
+   "type": "damage",
+   "x": 870,
+   "y": 30,
+   "who": "all_targets",
+   "amount": 5
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "hit",
+   "to": "n3"
+  },
+  {
+   "from": "n3",
+   "out": "arrive",
+   "to": "n4"
+  },
+  {
+   "from": "n4",
+   "out": "start",
+   "to": "n6"
+  },
+  {
+   "from": "n4",
+   "out": "start",
+   "to": "n5"
+  }
+ ]
+}

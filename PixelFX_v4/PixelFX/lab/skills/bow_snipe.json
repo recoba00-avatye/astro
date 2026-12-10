@@ -1,0 +1,118 @@
+{
+ "name": "저격 화살",
+ "desc": "조준 표시로 겨누고 → 아주 빠른 한 발 → 크리티컬.",
+ "group": "활",
+ "kind": "단일",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "effect",
+   "x": 240,
+   "y": 30,
+   "fx": "target_mark",
+   "variant": "blood",
+   "at": "target",
+   "duration": 1.1
+  },
+  {
+   "id": "n3",
+   "type": "wait",
+   "x": 450,
+   "y": 30,
+   "time": 0.85
+  },
+  {
+   "id": "n4",
+   "type": "anim",
+   "x": 660,
+   "y": 30,
+   "who": "caster",
+   "anim": "attack"
+  },
+  {
+   "id": "n5",
+   "type": "projectile",
+   "x": 870,
+   "y": 30,
+   "fx": "arrow_plain",
+   "variant": "gold",
+   "muzzle": "bow_release",
+   "mx": 8,
+   "my": -2,
+   "speed": 700,
+   "accel": 3200,
+   "arc": 0,
+   "shadow": "yes"
+  },
+  {
+   "id": "n6",
+   "type": "effect",
+   "x": 1080,
+   "y": 30,
+   "fx": "sniper_impact",
+   "variant": "steel",
+   "at": "target",
+   "anchor": "center"
+  },
+  {
+   "id": "n7",
+   "type": "damage",
+   "x": 1290,
+   "y": 30,
+   "who": "target",
+   "amount": 40,
+   "kind": "crit"
+  },
+  {
+   "id": "n8",
+   "type": "shake",
+   "x": 1500,
+   "y": 30,
+   "power": 4,
+   "time": 0.25
+  }
+ ],
+ "links": [
+  {
+   "from": "n5",
+   "out": "arrive",
+   "to": "n6"
+  },
+  {
+   "from": "n6",
+   "out": "start",
+   "to": "n7"
+  },
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "start",
+   "to": "n3"
+  },
+  {
+   "from": "n3",
+   "out": "next",
+   "to": "n4"
+  },
+  {
+   "from": "n4",
+   "out": "hit",
+   "to": "n5"
+  },
+  {
+   "from": "n7",
+   "out": "next",
+   "to": "n8"
+  }
+ ]
+}

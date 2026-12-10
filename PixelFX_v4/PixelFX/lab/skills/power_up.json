@@ -1,0 +1,86 @@
+{
+ "name": "각성",
+ "desc": "기 모으기 → 오라 + 공격력 증가",
+ "group": "기본",
+ "kind": "",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "cast"
+  },
+  {
+   "id": "n3",
+   "type": "effect",
+   "x": 450,
+   "y": 30,
+   "fx": "cast_charge",
+   "variant": "fire",
+   "at": "caster",
+   "anchor": "center"
+  },
+  {
+   "id": "n4",
+   "type": "effect",
+   "x": 660,
+   "y": 30,
+   "fx": "power_up",
+   "variant": "gold",
+   "at": "caster",
+   "duration": 2.4
+  },
+  {
+   "id": "n5",
+   "type": "effect",
+   "x": 660,
+   "y": 150,
+   "fx": "atk_up",
+   "variant": "blood",
+   "at": "caster"
+  },
+  {
+   "id": "n6",
+   "type": "shake",
+   "x": 870,
+   "y": 30,
+   "power": 3,
+   "time": 0.2
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "start",
+   "to": "n3"
+  },
+  {
+   "from": "n3",
+   "out": "hit",
+   "to": "n4"
+  },
+  {
+   "from": "n3",
+   "out": "hit",
+   "to": "n5"
+  },
+  {
+   "from": "n4",
+   "out": "start",
+   "to": "n6"
+  }
+ ]
+}

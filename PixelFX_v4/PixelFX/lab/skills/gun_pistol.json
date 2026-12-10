@@ -1,0 +1,97 @@
+{
+ "name": "권총 단발",
+ "desc": "탕! 총구 섬광 → 탄피가 튀어 바닥에 통통 → 착탄 불꽃.",
+ "group": "총",
+ "kind": "단일",
+ "nodes": [
+  {
+   "id": "n1",
+   "type": "start",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "id": "n2",
+   "type": "anim",
+   "x": 240,
+   "y": 30,
+   "who": "caster",
+   "anim": "attack"
+  },
+  {
+   "id": "n3",
+   "type": "projectile",
+   "x": 450,
+   "y": 30,
+   "fx": "bullet",
+   "variant": "fire",
+   "mx": 12,
+   "my": -2,
+   "speed": 900,
+   "accel": 1800,
+   "arc": 0,
+   "shadow": "yes",
+   "muzzle": "muzzle_small",
+   "casing": "casing_pistol",
+   "recoil": 2
+  },
+  {
+   "id": "n4",
+   "type": "effect",
+   "x": 660,
+   "y": 150,
+   "fx": "muzzle_smoke",
+   "variant": "smoke",
+   "at": "caster",
+   "anchor": "center",
+   "ox": 12,
+   "oy": -2
+  },
+  {
+   "id": "n5",
+   "type": "effect",
+   "x": 660,
+   "y": 30,
+   "fx": "bullet_spark",
+   "variant": "fire",
+   "at": "target",
+   "anchor": "center"
+  },
+  {
+   "id": "n6",
+   "type": "damage",
+   "x": 870,
+   "y": 30,
+   "who": "target",
+   "amount": 10,
+   "kind": "normal"
+  }
+ ],
+ "links": [
+  {
+   "from": "n1",
+   "out": "next",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "out": "hit",
+   "to": "n3"
+  },
+  {
+   "from": "n3",
+   "out": "fire",
+   "to": "n4"
+  },
+  {
+   "from": "n3",
+   "out": "arrive",
+   "to": "n5"
+  },
+  {
+   "from": "n5",
+   "out": "start",
+   "to": "n6"
+  }
+ ]
+}
