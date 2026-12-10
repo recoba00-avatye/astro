@@ -194,3 +194,9 @@ python -m http.server 8765 --directory demo
 - [ ] 안 쓰는 옛 에셋 폴더 정리(craftpix, pixel_monsters, items/item_icons, ui/skill_icons, dungeon_floor_atlas) — 파일 삭제 권한 필요
 
 - [x] v66 창고도 아이콘 칸+팝업(보관/꺼내기), 자동 획득 설정(일반·마법·희귀·세트·전설/보석/룬/부적·열쇠/스킬북별 줍기·판매·무시), 아이템 아이콘 검은 배경 투명 처리
+
+
+## v67 (2026-12-11) 새 직업 4종
+- 강령술사(망자의 사도: 뼈 창·해골 소환·저주·시체 폭발), 궁수(그림자 사냥꾼: 다중 사격·화살비·구르기·저격), 원소술사(폭풍의 마녀: 얼음 화살·서리 고리·순간이동·유성), 야만용사(피의 광전사: 회오리·도약·함성·처형)
+- 범용 스킬 엔진 genSkill(effect:'gen'), 소환수 minions[], 적 상태 chill/curseT/dotT, 범용 패시브 gp(kind)
+- 직업별 장비 이름 CLASS_BASES·아이콘 SLOT_ICO, 아이콘 아틀라스 11행, sw v67

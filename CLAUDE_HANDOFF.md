@@ -109,3 +109,9 @@ git pull --ff-only origin main
 - pickRules(localStorage ashen-relic-pick), pickCat/pickRuleFor, openPickPop(가방 #filterBtn). 무시는 l.skip으로 끌어당김/줍기 제외, 바닥에 반투명.
 - 창고: stashRow가 타일, #campPop(openStashPop/closeStashPop).
 - SW 캐시 ashen-relic-v66
+
+
+## v67 (2026-12-11) 새 직업 4종
+- 강령술사(망자의 사도: 뼈 창·해골 소환·저주·시체 폭발), 궁수(그림자 사냥꾼: 다중 사격·화살비·구르기·저격), 원소술사(폭풍의 마녀: 얼음 화살·서리 고리·순간이동·유성), 야만용사(피의 광전사: 회오리·도약·함성·처형)
+- 범용 스킬 엔진 genSkill(effect:'gen'), 소환수 minions[], 적 상태 chill/curseT/dotT, 범용 패시브 gp(kind)
+- 직업별 장비 이름 CLASS_BASES·아이콘 SLOT_ICO, 아이콘 아틀라스 11행, sw v67

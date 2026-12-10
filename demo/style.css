@@ -575,7 +575,7 @@ body.class-knight .resource.mana .orb{filter:hue-rotate(160deg) saturate(1.3)}
 .equipment-slot:not(.filled){padding:3px 8px!important}
 
 /* ---- v63 아이콘(Flare CC-BY-SA) ---- */
-.gi{--gs:24px;display:inline-block;width:var(--gs);height:var(--gs);flex:none;vertical-align:middle;background:url('assets/ui/icons.png') no-repeat;background-size:calc(var(--gs) * 16) calc(var(--gs) * 9);background-position:calc(var(--gx) * var(--gs) * -1) calc(var(--gy) * var(--gs) * -1);border-radius:3px}
+.gi{--gs:24px;display:inline-block;width:var(--gs);height:var(--gs);flex:none;vertical-align:middle;background:url('assets/ui/icons.png') no-repeat;background-size:calc(var(--gs) * 16) calc(var(--gs) * 11);background-position:calc(var(--gx) * var(--gs) * -1) calc(var(--gy) * var(--gs) * -1);border-radius:3px}
 .gi.ii{--gs:30px;margin-right:2px;border:1px solid #3a3027;background-color:#0d0b09;box-shadow:inset 0 0 6px #000}
 .ic-head{align-items:center!important}
 .stash-row>.gi.ii{--gs:28px}
@@ -588,9 +588,9 @@ body.class-knight .resource.mana .orb{filter:hue-rotate(160deg) saturate(1.3)}
 .tnode.locked .ti .gi{filter:grayscale(1) brightness(.6)}
 .td-head .ti .gi{--gs:30px}
 .tree-tabs button>span .gi{--gs:20px}
-.bag-open::before{content:'';width:18px;height:18px;flex:none;background:url('assets/ui/icons.png') no-repeat;background-size:288px 162px;background-position:-90px -0px;border-radius:2px}
+.bag-open::before{content:'';width:18px;height:18px;flex:none;background:url('assets/ui/icons.png') no-repeat;background-size:288px 198px;background-position:-90px -0px;border-radius:2px}
 .equipment-slot:not(.filled){position:relative;padding-left:34px!important}
-.equipment-slot:not(.filled)::before{content:'';position:absolute;left:7px;top:50%;width:22px;height:22px;margin-top:-11px;background:url('assets/ui/icons.png') no-repeat;background-size:352px 198px;opacity:.38;filter:grayscale(.6);border-radius:2px}
+.equipment-slot:not(.filled)::before{content:'';position:absolute;left:7px;top:50%;width:22px;height:22px;margin-top:-11px;background:url('assets/ui/icons.png') no-repeat;background-size:352px 242px;opacity:.38;filter:grayscale(.6);border-radius:2px}
 .equipment-slot:not(.filled)[data-equipped=weapon]::before{background-position:-132px -66px}
 .equipment-slot:not(.filled)[data-equipped=offhand]::before{background-position:-154px -88px}
 .equipment-slot:not(.filled)[data-equipped=helm]::before{background-position:-264px -88px}
@@ -614,11 +614,11 @@ body:not(.class-knight) .equipment-slot:not(.filled)[data-equipped=boots]::befor
 .gem-item .item-actions button{flex:1 1 auto!important;min-width:0}
 
 .mobile-attack{font-size:0!important}
-.mobile-attack::after{content:'';position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;background:url('assets/ui/icons.png') no-repeat;background-size:608px 342px;background-position:-152px -38px;border-radius:50%;opacity:.92;pointer-events:none}
-body:not(.class-knight) .mobile-attack::after{background:url('assets/ui/icons.png') no-repeat;background-size:608px 342px;background-position:-418px -0px}
+.mobile-attack::after{content:'';position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;background:url('assets/ui/icons.png') no-repeat;background-size:608px 418px;background-position:-152px -38px;border-radius:50%;opacity:.92;pointer-events:none}
+body:not(.class-knight) .mobile-attack::after{background:url('assets/ui/icons.png') no-repeat;background-size:608px 418px;background-position:-418px -0px}
 .mobile-jump{font-size:0!important}
-.mobile-jump::after{content:'';position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;background:url('assets/ui/icons.png') no-repeat;background-size:448px 252px;background-position:-168px -28px;border-radius:50%;opacity:.85;pointer-events:none}
-.potion-quick>span{font-size:0!important;width:30px;height:30px;display:block;background:url('assets/ui/icons.png') no-repeat;background-size:480px 270px;background-position:-60px -0px}
+.mobile-jump::after{content:'';position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;background:url('assets/ui/icons.png') no-repeat;background-size:448px 308px;background-position:-168px -28px;border-radius:50%;opacity:.85;pointer-events:none}
+.potion-quick>span{font-size:0!important;width:30px;height:30px;display:block;background:url('assets/ui/icons.png') no-repeat;background-size:480px 330px;background-position:-60px -0px}
 .class-art{background-size:contain!important;background-position:center bottom!important;background-repeat:no-repeat!important}
 @media(max-width:760px),(max-height:560px) and (pointer:coarse){.merc-hud{left:calc(var(--gl) + 124px)!important}}
 .merc-hud>i{font-size:0!important}
@@ -629,7 +629,7 @@ body:not(.class-knight) .mobile-attack::after{background:url('assets/ui/icons.pn
 .inv-bag .inventory-item.filled::after{display:none!important}
 .tile{position:relative;width:100%;height:100%;aspect-ratio:1;border-radius:4px;border:1px solid color-mix(in srgb,var(--tc) 70%,#000);background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--tc) 26%,#14110e),#0c0a08 75%);box-shadow:inset 0 0 0 1px #0008,inset 0 -6px 10px #0007;display:grid;place-items:center;overflow:hidden;transition:transform .08s}
 .inventory-item:active .tile,.equipment-slot:active .tile{transform:scale(.94)}
-.tile .gi.tile-ico{--gs:min(44px,82%);width:82%;height:82%;background-size:calc(var(--gs) * 16) calc(var(--gs) * 9);border-radius:3px;filter:drop-shadow(0 1px 1px #000)}
+.tile .gi.tile-ico{--gs:min(44px,82%);width:82%;height:82%;background-size:calc(var(--gs) * 16) calc(var(--gs) * 11);border-radius:3px;filter:drop-shadow(0 1px 1px #000)}
 .tile .tb{position:absolute;right:2px;top:1px;font-size:11px;line-height:1;text-shadow:0 1px 2px #000,0 0 3px #000}
 .tile .tb.up{color:#5fe07a}.tile .tb.down{color:#ff5a4e}
 .tile .tu{position:absolute;left:3px;top:2px;font-style:normal;font-size:9px;font-weight:700;color:#ffd77a;text-shadow:0 1px 2px #000}
@@ -697,7 +697,7 @@ body:not(.class-knight) .mobile-attack::after{background:url('assets/ui/icons.pn
  .hud-btns{left:var(--gl)!important;top:calc(90px + var(--sa-t))!important;gap:4px}
  .hud-btns>button{font-size:10.5px!important;padding:4px 7px!important;height:26px;box-sizing:border-box;display:flex;align-items:center;gap:4px;white-space:nowrap}
  .hud-btns .gi.hb{--gs:16px}
- .bag-open::before{width:16px!important;height:16px!important;background-size:256px 144px!important}
+ .bag-open::before{width:16px!important;height:16px!important;background-size:256px 176px!important}
  .merc-hud{left:var(--gl)!important;top:calc(120px + var(--sa-t))!important}
  .game-frame>.map-panel{top:calc(40px + var(--sa-t))!important}
 }
@@ -725,3 +725,41 @@ body:not(.class-knight) .mobile-attack::after{background:url('assets/ui/icons.pn
 .pick-row{padding:2px 0!important}
 .seg button{padding:3px 8px!important}
 .pick-card .pop-body{gap:3px}
+/* ---- v67 새 직업 ---- */
+body[data-cls=necro] .equipment-slot:not(.filled)[data-equipped=weapon]::before{background-position:-330px -176px}
+body[data-cls=necro] .equipment-slot:not(.filled)[data-equipped=offhand]::before{background-position:-242px -88px}
+body[data-cls=necro] .equipment-slot:not(.filled)[data-equipped=helm]::before{background-position:-308px -88px}
+body[data-cls=necro] .equipment-slot:not(.filled)[data-equipped=armor]::before{background-position:-110px -110px}
+body[data-cls=necro] .equipment-slot:not(.filled)[data-equipped=gloves]::before{background-position:-264px -110px}
+body[data-cls=necro] .equipment-slot:not(.filled)[data-equipped=boots]::before{background-position:-110px -132px}
+body[data-cls=ranger] .equipment-slot:not(.filled)[data-equipped=weapon]::before{background-position:-44px -198px}
+body[data-cls=ranger] .equipment-slot:not(.filled)[data-equipped=offhand]::before{background-position:-308px -198px}
+body[data-cls=ranger] .equipment-slot:not(.filled)[data-equipped=helm]::before{background-position:-88px -220px}
+body[data-cls=ranger] .equipment-slot:not(.filled)[data-equipped=armor]::before{background-position:-132px -220px}
+body[data-cls=ranger] .equipment-slot:not(.filled)[data-equipped=gloves]::before{background-position:-198px -220px}
+body[data-cls=ranger] .equipment-slot:not(.filled)[data-equipped=boots]::before{background-position:-242px -220px}
+body[data-cls=sorc] .equipment-slot:not(.filled)[data-equipped=weapon]::before{background-position:-110px -198px}
+body[data-cls=sorc] .equipment-slot:not(.filled)[data-equipped=offhand]::before{background-position:-242px -88px}
+body[data-cls=sorc] .equipment-slot:not(.filled)[data-equipped=helm]::before{background-position:-308px -88px}
+body[data-cls=sorc] .equipment-slot:not(.filled)[data-equipped=armor]::before{background-position:-110px -110px}
+body[data-cls=sorc] .equipment-slot:not(.filled)[data-equipped=gloves]::before{background-position:-264px -110px}
+body[data-cls=sorc] .equipment-slot:not(.filled)[data-equipped=boots]::before{background-position:-110px -132px}
+body[data-cls=barb] .equipment-slot:not(.filled)[data-equipped=weapon]::before{background-position:-198px -198px}
+body[data-cls=barb] .equipment-slot:not(.filled)[data-equipped=offhand]::before{background-position:-0px -220px}
+body[data-cls=barb] .equipment-slot:not(.filled)[data-equipped=helm]::before{background-position:-264px -88px}
+body[data-cls=barb] .equipment-slot:not(.filled)[data-equipped=armor]::before{background-position:-132px -220px}
+body[data-cls=barb] .equipment-slot:not(.filled)[data-equipped=gloves]::before{background-position:-198px -110px}
+body[data-cls=barb] .equipment-slot:not(.filled)[data-equipped=boots]::before{background-position:-22px -132px}
+body[data-cls=necro] .mobile-attack::after{background-position:-418px -0px}
+body[data-cls=ranger] .mobile-attack::after{background-position:-152px -304px}
+body[data-cls=sorc] .mobile-attack::after{background-position:-152px -114px}
+body[data-cls=barb] .mobile-attack::after{background-position:-342px -38px}
+.class-options{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+.class-option{padding:6px 8px!important;min-height:0!important}
+.class-option p{font-size:10px!important;line-height:1.35!important;margin:3px 0 0!important}
+.class-option b{font-size:12.5px!important}
+.class-option small{font-size:9.5px!important}
+.class-art{width:54px!important;height:54px!important;margin:0 auto!important}
+.class-card{max-height:calc(100dvh - 16px);overflow-y:auto}
+.class-card h2{font-size:16px!important;margin:2px 0 8px!important}
+@media(max-height:560px){.class-option p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.class-art{width:46px!important;height:46px!important}}
