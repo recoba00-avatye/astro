@@ -763,3 +763,9 @@ body[data-cls=barb] .mobile-attack::after{background-position:-342px -38px}
 .class-card{max-height:calc(100dvh - 16px);overflow-y:auto}
 .class-card h2{font-size:16px!important;margin:2px 0 8px!important}
 @media(max-height:560px){.class-option p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.class-art{width:46px!important;height:46px!important}}
+/* 직업 프로필 일러스트 */
+.hud-portrait{background-size:cover!important;background-position:50% 22%!important;image-rendering:auto!important}
+.hero-portrait{object-fit:cover!important;object-position:50% 20%;image-rendering:auto!important;border-radius:4px}
+.class-art{width:72px!important;height:72px!important;margin:0 auto 4px!important;background-size:cover!important;background-position:50% 22%!important;image-rendering:auto!important;border:1px solid #8a6d3e;border-radius:6px;box-shadow:0 0 0 1px #000,inset 0 0 10px #000a}
+.class-option.selected .class-art,.class-option:hover .class-art{border-color:#e8c66a;box-shadow:0 0 0 1px #000,0 0 10px #e8c66a55}
+@media(max-height:560px){.class-art{width:56px!important;height:56px!important}}
