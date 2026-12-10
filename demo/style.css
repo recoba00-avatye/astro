@@ -67,3 +67,88 @@ body.class-knight .resource.mana .orb{filter:hue-rotate(160deg) saturate(1.3)}
 .camp-card{width:min(520px,94vw);max-height:92vh;overflow:auto;text-align:left}.camp-card h2,.camp-card .eyebrow{text-align:center;display:block}.camp-status{text-align:center;font-size:10px!important;color:#bfae88!important}.camp-status b{color:#ffd77a}.camp-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:10px 0}.camp-tabs button{padding:7px;background:#191511;border:1px solid #4d4130;color:#bba985;font-size:10px}.camp-tabs button.active{background:#30251a;border-color:#d8b45e;color:#ffe2a0}.camp-npc{font-size:9px!important;color:#a6997f!important;margin:0 0 8px;line-height:1.5}.camp-npc small{display:block;color:#8a7d66}.camp-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px;margin-bottom:5px;background:#171512;border:1px solid #3e3427}.camp-row span{display:flex;flex-direction:column;gap:2px}.camp-row b{font-size:10px;color:#e6d3a6}.camp-row small{font-size:8px;color:#8e826e}.camp-row button,.gamble-grid button{min-width:62px;padding:6px 8px;background:#2c2214;border:1px solid #8a6a34;color:#f0d28c;font-size:10px}.camp-row button:disabled,.gamble-grid button:disabled{opacity:.4}.gamble-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.gamble-grid button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px}.gamble-grid small{font-size:8px;color:#bfa77c}.gamble-result{display:flex;flex-direction:column;gap:3px;margin-top:8px;padding:8px;background:#14110e;border:1px solid #3e3427;border-top:2px solid var(--rarity)}.gamble-result b{font-size:10px}.gamble-result small{font-size:8px;color:#9b8c76}.gamble-result .affix{color:#8fb0e8}.gamble-result .legend-power{color:#ff9a3c}.camp-leave{width:100%;margin-top:10px;padding:10px;background:#30251a;border:1px solid #9a7741;color:#f0d89e;font-size:11px}
 .set-name{color:#4fd06b!important}.set-bonus{color:#5d6a5d!important}.set-bonus.on{color:#8fe39f!important}.inventory-item.set-item{box-shadow:inset 0 0 14px #4fd06b26,0 0 10px #4fd06b38}.camp-tabs{grid-template-columns:repeat(4,1fr)}.camp-row.current{border-color:#d8b45e}
 .camp-sound{width:100%;margin-top:10px;padding:7px;background:#191511;border:1px solid #4d4130;color:#bba985;font-size:10px}
+/* ---- v40: 가방 2단·탭, 내부 스크롤, 글자 크기 상향 ---- */
+.inventory-card{display:flex;flex-direction:column;width:min(980px,96vw);height:min(92dvh,820px);max-height:none;overflow:hidden}
+.inventory-card>header{flex:none}
+#inventoryStats{font-size:12px}
+.inv-tabs{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.inv-tabs button{padding:9px 8px;background:#191511;border:1px solid #4d4130;color:#bba985;font-size:13px;touch-action:manipulation}
+.inv-tabs button.active{background:#30251a;border-color:#d8b45e;color:#ffe2a0}
+.inv-pane{flex:1;min-height:0}
+.inv-pane[hidden]{display:none!important}
+.inv-gear{display:grid;grid-template-columns:minmax(220px,34%) 1fr;gap:12px}
+.inv-col{min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-right:4px}
+.inv-skills{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-right:4px}
+.inv-skills .skillbook-panel>.inventory-heading{margin-top:0}
+.inv-equip .equipment-row{grid-template-columns:1fr;margin:0;gap:8px}
+.inv-col>.inventory-heading{position:sticky;top:0;z-index:2;margin:0 0 8px;padding:6px 0;background:#201a14;font-size:13px}
+.inv-bag .inventory-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.inventory-item{min-height:92px;padding:8px;gap:5px}
+.inventory-item b,.inventory-item>b{font-size:12px}
+.inventory-item small{font-size:10.5px;line-height:1.35}
+.inventory-item button,.inventory-heading button,#sellJunkBtn{font-size:11px;padding:6px 9px}
+.equipment-slot{min-height:80px;padding:10px;gap:5px}
+.equipment-slot b{font-size:12.5px}.equipment-slot small,[data-equipped] .affix{font-size:10.5px!important;line-height:1.35}
+.equipment-slot button{font-size:11px;padding:6px 8px}
+.upgrade-badge{font-size:9px;padding:3px 5px}
+.learned-skill{grid-template-columns:30px minmax(110px,1fr) 96px 64px;gap:8px;padding:8px}
+.learned-skill-info b{font-size:12.5px}.learned-skill-info small{font-size:10.5px}
+.learned-skill select,.learned-skill button{font-size:11px;padding:6px}
+.rune-row .rune b{font-size:11px}.rune-row .rune small{font-size:10px}.rune-row .rune{padding:6px 8px}
+.inventory-tip{font-size:10.5px}
+/* 야영지: 탭 고정 + 내용 스크롤 */
+.camp-card{display:flex;flex-direction:column;width:min(640px,96vw);height:min(92dvh,760px);max-height:none;overflow:hidden}
+.camp-card>*{flex:none}
+.camp-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-right:4px}
+.camp-tabs{grid-template-columns:repeat(5,1fr)}
+.camp-tabs button{font-size:12px;padding:8px 4px}
+.camp-status{font-size:12px!important}.camp-npc{font-size:11px!important}
+.camp-row b{font-size:12.5px}.camp-row small{font-size:10.5px;line-height:1.4}
+.camp-row button,.gamble-grid button{font-size:12px;padding:8px 10px}
+.gamble-result b{font-size:12.5px}.gamble-result small{font-size:10.5px}
+.camp-leave,.camp-sound{font-size:13px}
+.modal-card p{font-size:12px}.gameover-actions button{font-size:13px}
+.class-option b{font-size:15px}.class-option small{font-size:11px}.class-option p{font-size:11px}
+/* 챕터 배너 */
+#chapterBanner{position:absolute;z-index:9;left:50%;top:24%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 28px;background:linear-gradient(90deg,transparent,#0c0a08d9 18%,#0c0a08d9 82%,transparent);color:#f1d99d;text-align:center;pointer-events:none;opacity:0;white-space:nowrap}
+#chapterBanner small{font-size:11px;letter-spacing:2px;color:#b8a27a}
+#chapterBanner b{font-size:24px;letter-spacing:2px;text-shadow:0 0 18px #e8bb5260}
+#chapterBanner span{font-size:12px;color:#cdbb95}
+#chapterBanner.show{animation:chapterBanner 3.4s ease forwards}
+@keyframes chapterBanner{0%{opacity:0;transform:translate(-50%,8px)}12%{opacity:1;transform:translate(-50%,0)}78%{opacity:1}100%{opacity:0}}
+/* 모바일: 화면 꽉 채움 + 좌측 정렬 HUD + 큰 글자 */
+@media(max-width:760px),(max-height:560px) and (pointer:coarse){
+ :root{--gl:max(10px,env(safe-area-inset-left));--gr:max(10px,env(safe-area-inset-right))}
+ .game-frame{inset:0!important;top:0!important;left:0!important;right:0!important;bottom:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+ .topbar{left:0!important;right:0!important;padding-left:var(--gl);padding-right:var(--gr)}
+ .brand-title{font-size:11px}
+ .frame-top{left:var(--gl);right:calc(var(--gr) + 150px);top:40px;height:26px;font-size:10px}
+ .floor-label,.wave-label{font-size:10px}
+ .resource{left:var(--gl);width:clamp(170px,27vw,230px);gap:7px;padding:5px 9px 5px 5px;background:#14110fcc;border:1px solid #3d3326;border-radius:7px}
+ .resource.hp{top:72px}.resource.mana{top:118px}
+ .orb{width:28px;height:28px;font-size:13px}
+ .resource-head{font-size:11px}.resource-track{height:7px;margin-top:3px}
+ .resource-body small{display:block;font-size:9.5px;margin-top:2px}
+ .bag-open{left:var(--gl)!important;top:166px!important;font-size:12px;padding:7px 10px}.bag-open b{font-size:11px}
+ .camp-open{left:var(--gl)!important;top:204px!important;font-size:12px;padding:7px 10px}.camp-open b{font-size:12px}
+ .mobile-stick{left:calc(var(--gl) + 12px)!important}
+ .mobile-attack{right:calc(var(--gr) + 12px)!important}.mobile-jump{right:calc(var(--gr) + 22px)!important}
+ .game-frame>.map-panel{right:var(--gr)!important;width:150px}
+ .map-panel .panel-heading{font-size:10px}.map-legend{font-size:9px}
+ .skill>b{font-size:10px}.skill small{font-size:8px}
+ .skill-mode-toggle{font-size:11px;height:28px}
+ .toast{font-size:12px;top:78px}
+ .inventory-card{padding:10px;height:94dvh;width:min(980px,98vw)}
+ .inventory-card h2{font-size:17px}
+ .inv-gear{grid-template-columns:minmax(190px,36%) 1fr;gap:8px}
+ .inv-bag .inventory-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .inventory-item{min-height:84px;padding:7px}
+ .inventory-item b,.inventory-item>b{font-size:11.5px}.inventory-item small{font-size:10px}
+ .learned-skill{grid-template-columns:26px minmax(90px,1fr) 84px 56px;gap:6px;padding:6px}
+ .learned-skill-info b{font-size:12px}.learned-skill-info small{font-size:10px}
+ .learned-skill select,.learned-skill button{font-size:11px}
+ .camp-card{height:94dvh;padding:12px}
+ .modal-card h2{font-size:18px}
+ #chapterBanner b{font-size:20px}
+}
+@media(max-width:760px),(max-height:560px) and (pointer:coarse){#chapterBanner{top:40%}}
