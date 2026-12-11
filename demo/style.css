@@ -825,3 +825,4 @@ body.in-title #xpLine,body.title-open #xpLine{display:none}
 /* v81 서브 던전 히스토리 서술 */
 #chapterBanner .zone-lore{display:block;max-width:min(520px,80vw);white-space:normal;font-style:normal;font-size:12px;line-height:1.5;color:#e0cfa6;opacity:.92;margin-top:2px}
 #chapterBanner.show{animation-duration:7s}
+.set-parts{display:flex;flex-wrap:wrap;gap:3px;margin:2px 0}.set-parts span{font-size:10px;padding:0 4px;border:1px solid #2e5a36;border-radius:3px;color:#6f8f74}.set-parts span.on{color:#7ef08f;border-color:#4fd06b;background:#4fd06b1a}
