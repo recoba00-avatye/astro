@@ -29,6 +29,7 @@
 - 사운드는 `SFX.play(name)`(Web Audio 절차 생성, 파일 없음)·`SFX.startAmbient()`, 화면 연출은 `hurtFlash`/`screenFlash`/`hitStop`
 - 난이도 `DIFF`(`difficulty`/`diffMax` 저장)와 세트 장비 `SETS`(`setOn(key,n)`으로 효과 판정)
 - 야영지(`openCamp`/`renderCamp`: 상인 `SHOP`, 도박 `gamble`, 정복자 `PARAGON`)와 레벨 상한 `LEVEL_CAP=50`(시작 레벨 1, `xpNeed`). 정복자 진행은 저장되고 새 영웅에게도 유지
+- 새 직업 스킬 룬은 `genSkill` 안의 표 `M`(스킬→룬→`g` 수정)으로 적용. 추가 키: `leech/leechMax`(적중 회복), `stun`, `rot`(저주 독), `mr`(표식 범위), `nr/nmul`(버프 시 주변 피해), `rage`, `manaHit`, `heal`. 야만용사 회오리는 cast의 `whirl`에서 `wr`로 처리
 - 스킬 룬(`RUNES`, `rune()`, `skillCd`/`skillCost`)과 장착 장비 강화·재련(`upgradeGear`/`enchantGear`). 룬 선택과 강화 단계는 저장됨
 - 직업 선택(힐러/기사)과 기사 근접 전투·분노 자원·직업별 전설. 직업 정의는 `app.js`의 `CLASSES`, 기사 스프라이트는 `demo/assets/knight/`, 근접 이펙트 7종은 `PixelFX_v4`에서 `demo/pixel_fx`로 복사
 - 균열식 층 진행(정화 진행도 → 균열 수호자 → 다음 층), 2층부터 무작위 맵, 층별 스케일링, 탐색형 미니맵, 히트스톱·넉백·생명 구슬. 보스는 더 이상 타이머로 나오지 않음
