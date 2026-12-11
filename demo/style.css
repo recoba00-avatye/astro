@@ -797,3 +797,9 @@ body.in-title #xpLine,body.title-open #xpLine{display:none}
 .mobile-jump{display:none!important}
 .ach-cls{font-style:normal;font-size:.72em;color:#c9a86a;border:1px solid #c9a86a66;border-radius:3px;padding:0 3px;margin-left:4px}
 .save-io{border:1px solid #3a3226;border-radius:4px;padding:6px 8px;margin-bottom:8px;background:#0e0c0a88}.save-io-btns{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.save-io textarea{width:100%;box-sizing:border-box;background:#0e0c0a;color:#e2d2b5;border:1px solid #3a3226;font-size:11px;margin:4px 0;resize:vertical}.save-file{display:inline-flex;align-items:center;cursor:pointer;padding:4px 10px;border:1px solid #6b5a3a;border-radius:3px;background:#2a2218;color:#e8c26a;font-size:12px}
+
+/* v77 무한의 탑 · 일일 현상금 */
+.tower-row{border-color:rgba(126,224,255,.45)!important;background:linear-gradient(90deg,rgba(126,224,255,.08),transparent)!important}
+.tower-btns{display:flex;flex-direction:column;gap:4px;flex:none}
+.tower-btns button{min-width:72px}
+.bounty-done{font-style:normal;font-size:11px;color:#8fe39a;flex:none}
