@@ -138,7 +138,7 @@
       const row = a.row ?? (a.directional ? ({ up: 0, diagonal: 1, down: 2, side: 3 }[this.direction] ?? 2) : 0);
       const piv = d.pivot || [fw / 2, fh - 1];
       return { img, fw, fh, sxp: (idx % cols) * fw, syp: (row + Math.floor(idx / cols)) * fh, dx: -piv[0], dy: -piv[1] - 1,
-        flip: (this.facing * (d.face || 1)) < 0, scale: this.scale, x: Math.round(this.x + this.offsetX), y: Math.round(this.y) };
+        flip: (this.facing * (d.face || 1) * (this.direction === 'down' && a.downFace ? a.downFace : 1)) < 0, scale: this.scale, x: Math.round(this.x + this.offsetX), y: Math.round(this.y) };
     }
     static drawSnap(ctx, s, color, alpha) {
       if (!s) return;
@@ -163,7 +163,7 @@
       const row = a.row ?? (a.directional ? ({ up: 0, diagonal: 1, down: 2, side: 3 }[this.direction] ?? 2) : 0);
       const cx = idx % cols, cy = row + Math.floor(idx / cols);
       const piv = d.pivot || [fw / 2, fh - 1];
-      const flip = (this.facing * (d.face || 1)) < 0;
+      const flip = (this.facing * (d.face || 1) * (this.direction === 'down' && a.downFace ? a.downFace : 1)) < 0;
       const sx = this.shake > 0 ? Math.round(Math.sin(performance.now() / 18) * this.scale) : 0;
       ctx.save();
       ctx.imageSmoothingEnabled = false;
