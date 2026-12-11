@@ -803,3 +803,21 @@ body.in-title #xpLine,body.title-open #xpLine{display:none}
 .tower-btns{display:flex;flex-direction:column;gap:4px;flex:none}
 .tower-btns button{min-width:72px}
 .bounty-done{font-style:normal;font-size:11px;color:#8fe39a;flex:none}
+/* v80 story dialogue with pixel NPC portraits */
+.cine-talk{display:flex;align-items:center;gap:16px;width:100%;max-width:640px;min-height:140px;box-sizing:border-box;padding:12px 14px;background:#160f09e6;box-shadow:0 0 0 2px #0b0704,0 0 0 4px #6e5330,0 0 0 6px #0b0704;text-align:left}
+.cine-talk.me{flex-direction:row-reverse;text-align:right}
+.talk-face{flex:none;width:128px;height:128px;background:#0b0704 center/cover no-repeat;image-rendering:pixelated;box-shadow:0 0 0 2px #0b0704,0 0 0 4px #b08d57,0 0 0 6px #0b0704,inset 0 0 0 1px #00000066}
+.cine-talk.me .talk-face{box-shadow:0 0 0 2px #0b0704,0 0 0 4px #5f86b8,0 0 0 6px #0b0704}
+.cine-talk.angel .talk-face{background:radial-gradient(circle at 50% 45%,#fff6d0 0 8%,#f3c562 22%,#9a5c1c 48%,#1a0f06 74%);box-shadow:0 0 0 2px #0b0704,0 0 0 4px #f3d48f,0 0 0 6px #0b0704,0 0 26px #f3c56288}
+.talk-body{flex:1;min-width:0}
+.talk-name{display:block;font-size:13px;letter-spacing:.08em;color:#e6c47a}
+.cine-talk.me .talk-name{color:#9cc0ee}
+.talk-text{margin:6px 0 4px;font-size:15px;line-height:1.6;color:#e4d3b0;word-break:keep-all}
+.talk-step{font-size:11px;color:#7d6748}
+.cine-talk.pop .talk-face,.cine-talk.pop .talk-body{animation:talkPop .28s both}
+@keyframes talkPop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.cine-end{display:flex;flex-direction:column;align-items:center;gap:10px}
+.cine.talking .cine-end{display:none}
+.cine:not(.talking) .cine-skip{display:none}
+.cine-skip{padding:4px 12px;font:inherit;font-size:12px;background:none;border:1px solid #5a4429;color:#a88a5c;cursor:pointer}
+@media(max-height:500px),(max-width:520px){.cine-talk{min-height:0;gap:10px;padding:8px 10px}.talk-face{width:72px;height:72px}.talk-text{font-size:13px;line-height:1.45;margin:3px 0 2px}}
