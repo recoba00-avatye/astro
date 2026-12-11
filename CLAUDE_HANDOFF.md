@@ -131,3 +131,10 @@ git pull --ff-only origin main
 - 옛 에셋 삭제: craftpix, pixel_monsters, enemy, items, ui/skill_icons·ui_icons, dungeon_floor_atlas (22MB→14MB)
 - v75: 직업별 고대 유물 `ANCIENT`/`makeAncient`(아이템 `ancient` 키 저장), 직업 업적은 `ACH`의 `cls` 항목 + 스킬 사용 횟수 `stat('sk_'+name)`(`CLASS_ACH_SK`)·`boss_<직업>`. 저장 내보내기/가져오기 `exportSave`/`importSave`(야영지 log 탭, `SAVE_PREFS`). 용병 장비 `mercGear`/`MERC_SLOTS`/`mgSum`/`mercDmg`/`mercTake`/`mercEquip`/`mercUnequip`/`mercGearHtml`(저장 `mercGear`). 음악은 Windows MediaTranscoder로 AAC 64kbps 재인코딩, 음악 캐시 `ashen-relic-music-v2`
 - v76: 야영지 그림은 `assets/town/town.png`(64×46타일 전체 맵, `tools/generate_town_art.py`로 생성)을 `buildDungeonTiles`에서 맵 위에 덮어 그림. 천막·수레 등이 놓인 칸은 `townLayout`에서 막음(생성 스크립트가 막을 칸 목록을 출력). 상자 `tiles/chest.png`는 32×32 닫힘|열림 두 칸(던전·창고 공용), 성소 `tiles/shrines.png`는 `SHRINE_KEYS` 순서로 줄마다 8프레임 + 마지막 줄 사용한 회색판, 포털 `tiles/portal.png`는 `drawPortalSprite`(마을·특수 던전 귀환 공용).
+
+## v85 가방 편의·몬스터 공격 연출·피격감·효과음
+- 가방: 물약 사용 버튼 삭제(물약은 HUD 물약 버튼·1/P 키). 그 자리에 `#equipBestBtn` 일괄 장착(`equipBest`: 점수 차 `gearUpD`가 가장 큰 상향부터 반복 장착, 반지는 `slotKeyFor`가 약한 칸 교체). 가방을 열면 `floatUpgrades`가 상향 장비를 앞으로, 정렬 버튼도 상향 우선.
+- 몬스터 공격: `HITK`(피격 종류→이펙트·소리·흔들림), `FOE_HIT`/`FOE_SND`/`FOE_SW`(몬스터 종류별), 휘두름 `foeSwing`, 빗나감 `foeMiss`, 투사체 도트 `foePr`→`p.spr`(그리기 `drawEP`), 착탄 `p.imp`/`p.isnd`, 피격 종류 `p.hk`. `playerHit(raw,x,y,kind)` 4번째 인자가 피격 종류.
+- 피격 연출: `heroHitFx` → `player.hurt(color,dur)`(pixel_char.js: 흰 번쩍 0.05초 후 외형 실루엣대로 붉은 오버레이), 타입별 이펙트, 큰 피격은 히트스톱·흔들림, 비명 `heroPain`→`SFX.pain(fem,lv)`(lv 0 짧은 윽, 1 큰 피격, 2 사망, 음량 `SFX.painVol`).
+- 효과음 확장 `SFX_X`(SFX.play의 default 분기), `SFX.sweep`. 내가 때린 몬스터 재질음 `MAT_SND`. 목록은 `demo/assets/CREDITS_SFX.md`.
+- SW 캐시 ashen-relic-v85

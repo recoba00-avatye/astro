@@ -87,7 +87,7 @@
       return true;
     }
 
-    hurt() { this.flash = 0.16; this.shake = 0.2; if (!this.dead) this.play('hit', { onEnd: () => this.play('idle') }); }
+    hurt(color, dur) { this.flashColor = color || null; this.flashMax = color ? (dur || 0.32) : 0.12; this.flash = color ? this.flashMax : 0.16; this.shake = color ? 0.26 : 0.2; if (!this.dead) this.play('hit', { onEnd: () => this.play('idle') }); }
 
     die() { this.dead = true; this.play('death'); }
 
@@ -178,8 +178,15 @@
       if (this.flash > 0 && this.flash > 0.1) { ctx.translate(0, 0); }
       ctx.drawImage(img, sxp, syp, fw, fh, dx, dy, fw, fh);
       if (this.flash > 0) {
-        const w = silhouette(img, '#ffffff');
-        if (w) { ctx.globalAlpha = this.alpha * Math.min(1, this.flash / 0.12) * 0.92; ctx.drawImage(w, sxp, syp, fw, fh, dx, dy, fw, fh); }
+        if (this.flashColor) {
+          // 피격: 처음 0.05초는 흰 번쩍임, 이후 외형 실루엣대로 붉은 오버레이가 서서히 빠진다
+          const k = Math.max(0, this.flash / this.flashMax), early = this.flashMax - this.flash < 0.05;
+          const w = silhouette(img, early ? '#fff4f0' : this.flashColor);
+          if (w) { ctx.globalAlpha = this.alpha * (early ? 0.9 : 0.25 + 0.6 * Math.pow(k, 0.7)); ctx.drawImage(w, sxp, syp, fw, fh, dx, dy, fw, fh); }
+        } else {
+          const w = silhouette(img, '#ffffff');
+          if (w) { ctx.globalAlpha = this.alpha * Math.min(1, this.flash / 0.12) * 0.92; ctx.drawImage(w, sxp, syp, fw, fh, dx, dy, fw, fh); }
+        }
       }
       ctx.restore();
     }
