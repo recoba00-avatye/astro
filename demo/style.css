@@ -769,3 +769,7 @@ body[data-cls=barb] .mobile-attack::after{background-position:-342px -38px}
 .class-art{width:72px!important;height:72px!important;margin:0 auto 4px!important;background-size:cover!important;background-position:50% 22%!important;image-rendering:auto!important;border:1px solid #8a6d3e;border-radius:6px;box-shadow:0 0 0 1px #000,inset 0 0 10px #000a}
 .class-option.selected .class-art,.class-option:hover .class-art{border-color:#e8c66a;box-shadow:0 0 0 1px #000,0 0 10px #e8c66a55}
 @media(max-height:560px){.class-art{width:56px!important;height:56px!important}}
+/* 하단 경험치 바 */
+#xpLine{position:fixed;left:0;right:0;bottom:0;width:100%;height:3px;z-index:9999;background:#0b0907cc;pointer-events:none}
+#xpLine i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a5a12,#e8c66a 70%,#fff2b8);box-shadow:0 0 4px #e8c66a99;transition:width .25s ease-out}
+body.in-title #xpLine,body.title-open #xpLine{display:none}
