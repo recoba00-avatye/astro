@@ -138,3 +138,9 @@ git pull --ff-only origin main
 - 피격 연출: `heroHitFx` → `player.hurt(color,dur)`(pixel_char.js: 흰 번쩍 0.05초 후 외형 실루엣대로 붉은 오버레이), 타입별 이펙트, 큰 피격은 히트스톱·흔들림, 비명 `heroPain`→`SFX.pain(fem,lv)`(lv 0 짧은 윽, 1 큰 피격, 2 사망, 음량 `SFX.painVol`).
 - 효과음 확장 `SFX_X`(SFX.play의 default 분기), `SFX.sweep`. 내가 때린 몬스터 재질음 `MAT_SND`. 목록은 `demo/assets/CREDITS_SFX.md`.
 - SW 캐시 ashen-relic-v85
+
+## v86 피격 파편
+- `chips(x,y,재질,세기,방향각)`이 `debris[]`에 조각을 넣음: 높이 z로 튀고(재질별 `DEB`: 튀는 힘·바운스·쌓여 있는 시간), 바닥에 닿으면 쌓였다가 서서히 사라짐. 쌓인 조각이 170개를 넘으면 오래된 것부터 빨리 사라짐. 피·점액·산성은 바닥 얼룩(`splat`), 불씨는 재(`ash`)로 바뀜, 쇠 불꽃·신성·암흑은 쌓이지 않음.
+- 재질: 몬스터 `FOE_MAT`(해골 뼈, 슬라임 점액, 식물 잎, 화염술사 불씨, 악마 검붉은 피, 나머지 피), 내 공격 `CLASS_MAT`(강령술사 뼈, 궁수 나무 조각, 원소술사 얼음, 기사·야만용사 쇠 불꽃, 힐러 빛), 스킬 `SKILL_MAT`(시전 후 1.4초 동안 `castMat` 우선), 영웅 피격 `HIT_MAT`(+물리 피격은 내 피, 기사·야만용사는 갑옷 불꽃).
+- 그리기: 쌓인 조각은 바닥 층(`drawDebris(true)`, drawHazards 다음), 날아가는 조각은 불꽃과 같은 층(`drawDebris(false)`). 층 이동·마을 이동 때 비움. 디버그 `__game.dbg.chips`.
+- SW 캐시 ashen-relic-v86
