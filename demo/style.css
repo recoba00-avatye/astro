@@ -821,3 +821,7 @@ body.in-title #xpLine,body.title-open #xpLine{display:none}
 .cine:not(.talking) .cine-skip{display:none}
 .cine-skip{padding:4px 12px;font:inherit;font-size:12px;background:none;border:1px solid #5a4429;color:#a88a5c;cursor:pointer}
 @media(max-height:500px),(max-width:520px){.cine-talk{min-height:0;gap:10px;padding:8px 10px}.talk-face{width:72px;height:72px}.talk-text{font-size:13px;line-height:1.45;margin:3px 0 2px}}
+
+/* v81 서브 던전 히스토리 서술 */
+#chapterBanner .zone-lore{display:block;max-width:min(520px,80vw);white-space:normal;font-style:normal;font-size:12px;line-height:1.5;color:#e0cfa6;opacity:.92;margin-top:2px}
+#chapterBanner.show{animation-duration:7s}
