@@ -1,4 +1,4 @@
-const CACHE='ashen-relic-v74',MCACHE='ashen-relic-music-v1';
+const CACHE='ashen-relic-v75',MCACHE='ashen-relic-music-v2';
 const H=['대기','걷기','공격','스킬','점프','피격','죽음','portrait'],M=['skeleton','slime','bat','wolf','orc','goblin','fire','plant','demon'];
 const CORE=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./assets/icon.svg','./assets/walls.png',...['healer','knight','necro','ranger','sorc','barb'].map(n=>`./assets/portraits/${n}.jpg`),...['floors','walls','props','chest','fire'].map(n=>`./assets/tiles/${n}.png`),'./pixel_fx/pixel_fx.js','./pixel_fx/pixel_char.js','./pixel_fx/manifest.json','./pixel_fx/manifest-inline.js','./assets/ui/icons.png','./assets/ui/title.jpg',...['knight','healer','merc_spear','merc_nun','merc_archer','merc_mage','necro','ranger','sorc','barb'].flatMap(d=>H.map(n=>`./assets/${d}/${n}.png`)),...M.flatMap(m=>['Idle','Walk','Attack','Hurt','Dead'].map(a=>`./assets/monsters/${m}/${a}.png`)),...['shop','gamble','smith','diff','merc','special'].map(n=>`./assets/npc/${n}.png`)];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(CORE.map(u=>c.add(u))))));

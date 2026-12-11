@@ -129,3 +129,4 @@ git pull --ff-only origin main
 - 직업별 전설 3종(necro_l1~barb_l3)·세트 4종(grave/hunt/tempest/immortal)
 - 용병 추가: 바람의 궁수(archer)·서리 마법사(mage)
 - 옛 에셋 삭제: craftpix, pixel_monsters, enemy, items, ui/skill_icons·ui_icons, dungeon_floor_atlas (22MB→14MB)
+- v75: 직업별 고대 유물 `ANCIENT`/`makeAncient`(아이템 `ancient` 키 저장), 직업 업적은 `ACH`의 `cls` 항목 + 스킬 사용 횟수 `stat('sk_'+name)`(`CLASS_ACH_SK`)·`boss_<직업>`. 저장 내보내기/가져오기 `exportSave`/`importSave`(야영지 log 탭, `SAVE_PREFS`). 용병 장비 `mercGear`/`MERC_SLOTS`/`mgSum`/`mercDmg`/`mercTake`/`mercEquip`/`mercUnequip`/`mercGearHtml`(저장 `mercGear`). 음악은 Windows MediaTranscoder로 AAC 64kbps 재인코딩, 음악 캐시 `ashen-relic-music-v2`
