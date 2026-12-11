@@ -80,7 +80,9 @@
         if (cb.onEnd) setTimeout(() => cb.onEnd(), 260);
         return false;
       }
-      this.anim = name; this.t = 0; this.frame = 0;
+      // 이전 동작의 타격 시점이 아직이면(공속이 애니보다 빠르거나 피격으로 끊김) 지금 발동해 피해가 사라지지 않게
+      const pc = this.cb; if (pc && pc.onHit && !this.hitSent && name !== 'death') { this.hitSent = true; try { pc.onHit(); } catch (e) { console.error(e); } }
+      this.anim = name; this.t = 0; this.frame = 0; this.rate = cb.rate || 1;
       this.cb = cb; this.hitSent = false;
       const a = this._a();
       if ((a.hit || 0) === 0 && cb.onHit && a.hit !== undefined) { this.hitSent = true; cb.onHit(); }
@@ -97,7 +99,7 @@
       this.flash -= dt; this.shake -= dt;
       const a = this._a();
       this.t += dt;
-      let f = Math.floor(this.t * (a.fps || 8));
+      let f = Math.floor(this.t * (a.fps || 8) * (this.rate || 1));
       if (f >= a.count) {
         if (a.loop) f %= a.count;
         else {

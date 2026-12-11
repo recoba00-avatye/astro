@@ -144,3 +144,4 @@ git pull --ff-only origin main
 - 재질: 몬스터 `FOE_MAT`(해골 뼈, 슬라임 점액, 식물 잎, 화염술사 불씨, 악마 검붉은 피, 나머지 피), 내 공격 `CLASS_MAT`(강령술사 뼈, 궁수 나무 조각, 원소술사 얼음, 기사·야만용사 쇠 불꽃, 힐러 빛), 스킬 `SKILL_MAT`(시전 후 1.4초 동안 `castMat` 우선), 영웅 피격 `HIT_MAT`(+물리 피격은 내 피, 기사·야만용사는 갑옷 불꽃).
 - 그리기: 쌓인 조각은 바닥 층(`drawDebris(true)`, drawHazards 다음), 날아가는 조각은 불꽃과 같은 층(`drawDebris(false)`). 층 이동·마을 이동 때 비움. 디버그 `__game.dbg.chips`.
 - SW 캐시 ashen-relic-v86
+- v86b: 원거리 평타가 공격 속도보다 애니가 길면 타격 프레임 전에 다음 평타가 애니를 다시 시작해 피해가 통째로 사라지던 버그 수정. `PixelChar.play(name,{rate})`로 애니 재생 배속을 받고(원거리 평타는 공속에 맞춰 배속), 다른 동작으로 끊길 때 아직 안 나간 `onHit`은 즉시 발동(사망 제외). SW 캐시 ashen-relic-v86b
