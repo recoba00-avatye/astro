@@ -130,3 +130,4 @@ git pull --ff-only origin main
 - 용병 추가: 바람의 궁수(archer)·서리 마법사(mage)
 - 옛 에셋 삭제: craftpix, pixel_monsters, enemy, items, ui/skill_icons·ui_icons, dungeon_floor_atlas (22MB→14MB)
 - v75: 직업별 고대 유물 `ANCIENT`/`makeAncient`(아이템 `ancient` 키 저장), 직업 업적은 `ACH`의 `cls` 항목 + 스킬 사용 횟수 `stat('sk_'+name)`(`CLASS_ACH_SK`)·`boss_<직업>`. 저장 내보내기/가져오기 `exportSave`/`importSave`(야영지 log 탭, `SAVE_PREFS`). 용병 장비 `mercGear`/`MERC_SLOTS`/`mgSum`/`mercDmg`/`mercTake`/`mercEquip`/`mercUnequip`/`mercGearHtml`(저장 `mercGear`). 음악은 Windows MediaTranscoder로 AAC 64kbps 재인코딩, 음악 캐시 `ashen-relic-music-v2`
+- v76: 야영지 그림은 `assets/town/town.png`(64×46타일 전체 맵, `tools/generate_town_art.py`로 생성)을 `buildDungeonTiles`에서 맵 위에 덮어 그림. 천막·수레 등이 놓인 칸은 `townLayout`에서 막음(생성 스크립트가 막을 칸 목록을 출력). 상자 `tiles/chest.png`는 32×32 닫힘|열림 두 칸(던전·창고 공용), 성소 `tiles/shrines.png`는 `SHRINE_KEYS` 순서로 줄마다 8프레임 + 마지막 줄 사용한 회색판, 포털 `tiles/portal.png`는 `drawPortalSprite`(마을·특수 던전 귀환 공용).

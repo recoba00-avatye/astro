@@ -243,8 +243,18 @@ Dungeon Crawl Stone Soup(https://github.com/crawl/crawl) `crawl-ref/source/rltil
 - 라이선스: CC0 1.0 (퍼블릭 도메인, 출처 표기 의무 없음 — 감사의 뜻으로 표기)
 - 작가: Dungeon Crawl Stone Soup 팀과 기여자, RLTiles
 
+## 야영지(마을)·보물상자 (`assets/town/town.png`, `assets/tiles/chest.png`)
+LPC Tile Atlas(https://opengameart.org/content/lpc-tile-atlas, Atlas_0.zip의 terrain_atlas·base_out_atlas와 build_atlas)에서 풀밭·흙길·나무·덤불·바위·천막·울타리·수레·통·간판·횃불·비석·상자를 골라 `tools/generate_town_art.py`로 합성하고 밝기·채도를 낮췄습니다. 상자 한 장을 던전 보물상자와 야영지 창고가 함께 씁니다.
+- 라이선스: CC-BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/) / GPL 3.0 중 CC-BY-SA 3.0 선택
+- 작가: Liberated Pixel Cup 참가자 — Lanea Zimmerman (Sharm), Stephen Challener (Redshrike), Charles Sanchez (CharlesGabriel), Manuel Riecke (MrBeast), Daniel Armstrong (HughSpectrum), Casper Nilsson, Daniel Eddeland, Johann Charlot, Skyler Robert Colladay (Atlas_0.zip의 Attribution.txt 참고)
+
+## 성소 제단·포털 (`assets/tiles/shrines.png`, `assets/tiles/portal.png`)
+Dungeon Crawl Stone Soup(https://github.com/crawl/crawl) `crawl-ref/source/rltiles/dngn/altars`(makhleb·okawaru·dithmenos·pakellas·gozag·elyvilon 제단)와 `dngn/gateways/portal.png`. 사용한 성소 제단은 회색 버전을 덧붙였습니다. 마을 포털과 특수 던전 귀환 포털이 같은 그림을 씁니다.
+- 라이선스: CC0 1.0 (RLTiles 퍼블릭 도메인)
+- 작가: Dungeon Crawl Stone Soup 팀과 기여자, RLTiles
+
 ## 직접 그린 그림
-- `assets/tiles/chest.png`(상자), `assets/tiles/fire.png`(촛대·횃불·화로), `assets/walls.png`(예비 벽)
+- `assets/tiles/fire.png`(촛대·횃불·화로), `assets/walls.png`(예비 벽)
 
 ## 그 외
 - 음악: `assets/music/CREDITS.md`
