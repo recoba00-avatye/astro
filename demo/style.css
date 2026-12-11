@@ -773,3 +773,18 @@ body[data-cls=barb] .mobile-attack::after{background-position:-342px -38px}
 #xpLine{position:fixed;left:0;right:0;bottom:0;width:100%;height:3px;z-index:9999;background:#0b0907cc;pointer-events:none}
 #xpLine i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a5a12,#e8c66a 70%,#fff2b8);box-shadow:0 0 4px #e8c66a99;transition:width .25s ease-out}
 body.in-title #xpLine,body.title-open #xpLine{display:none}
+/* v71 질주 버튼 · 스킬 슬롯 고르기 */
+.sprint-btn{position:absolute;z-index:6;right:84px;bottom:18px;width:52px;height:52px;border-radius:50%;border:2px solid #7fa6c9;background:conic-gradient(#3c5f80 calc(var(--p,1)*360deg),#141a22 0);color:#e4f0ff;display:grid;place-items:center;font:inherit;cursor:pointer;touch-action:manipulation;padding:0;overflow:hidden;box-shadow:0 0 0 2px #0a0d12 inset}
+.sprint-btn .gi{transform:scale(1.15);margin-top:-8px}
+.sprint-btn b{position:absolute;bottom:6px;left:0;right:0;font-size:9px;letter-spacing:.5px;text-shadow:0 1px 0 #000}
+.sprint-btn kbd{position:absolute;top:2px;right:6px;font-size:8px;color:#b9cbe0;font-family:inherit}
+.sprint-btn .cd{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:18px;font-weight:700;color:#fff;text-shadow:0 1px 2px #000}
+.sprint-btn.cooling .gi,.sprint-btn.cooling b{opacity:.35}
+.sprint-btn.on{border-color:#bfe2ff;box-shadow:0 0 12px #7fc4ff,0 0 0 2px #0a0d12 inset;animation:sprintPulse .5s ease-in-out infinite alternate}
+@keyframes sprintPulse{to{box-shadow:0 0 20px #a9d8ff,0 0 0 2px #0a0d12 inset}}
+@media(max-width:760px),(max-height:560px) and (pointer:coarse){.sprint-btn{right:calc(var(--gr,27px) + 18px);bottom:calc(164px + var(--sa-b,0px));width:46px;height:46px}.sprint-btn kbd{display:none}}
+.slot-pick{margin-top:10px;padding:10px;border:1px solid #d5ad63;background:#2a1f12;border-radius:6px;animation:slotPick 1s ease-in-out infinite alternate}
+.slot-pick p{margin:0 0 8px;font-size:11px;color:#f3dca0}
+.slot-pick .td-slots{margin:0}
+.slot-pick .pick-skip{margin-top:8px;width:100%;background:none;border:1px solid #5a4a36;color:#a99880;font:inherit;font-size:10px;padding:4px;cursor:pointer}
+@keyframes slotPick{to{box-shadow:0 0 14px #d5ad6377}}

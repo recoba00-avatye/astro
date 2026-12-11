@@ -125,6 +125,32 @@
       return { x, y: this.y - bh * s * 0.5 };
     }
 
+    // 잔상용: 현재 프레임을 기억해 두었다가 나중에 색을 입혀 그린다
+    snap() {
+      const img = this._img();
+      if (!img) return null;
+      const a = this._a(), d = this.def;
+      const cols = a.cols || d.cols;
+      const fw = this.frameW, fh = this.frameH;
+      const idx = (a.start || 0) + this.frame;
+      const row = a.row ?? (a.directional ? ({ up: 0, diagonal: 1, down: 2, side: 3 }[this.direction] ?? 2) : 0);
+      const piv = d.pivot || [fw / 2, fh - 1];
+      return { img, fw, fh, sxp: (idx % cols) * fw, syp: (row + Math.floor(idx / cols)) * fh, dx: -piv[0], dy: -piv[1] - 1,
+        flip: (this.facing * (d.face || 1)) < 0, scale: this.scale, x: Math.round(this.x + this.offsetX), y: Math.round(this.y) };
+    }
+    static drawSnap(ctx, s, color, alpha) {
+      if (!s) return;
+      const src = color ? silhouette(s.img, color) : s.img;
+      if (!src) return;
+      ctx.save();
+      ctx.imageSmoothingEnabled = false;
+      ctx.globalAlpha = alpha;
+      ctx.translate(s.x, s.y);
+      ctx.scale(s.flip ? -s.scale : s.scale, s.scale);
+      ctx.drawImage(src, s.sxp, s.syp, s.fw, s.fh, s.dx, s.dy, s.fw, s.fh);
+      ctx.restore();
+    }
+
     draw(ctx) {
       const img = this._img();
       if (!img) return;
