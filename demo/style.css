@@ -782,7 +782,7 @@ body.in-title #xpLine,body.title-open #xpLine{display:none}
 .sprint-btn.cooling .gi,.sprint-btn.cooling b{opacity:.35}
 .sprint-btn.on{border-color:#bfe2ff;box-shadow:0 0 12px #7fc4ff,0 0 0 2px #0a0d12 inset;animation:sprintPulse .5s ease-in-out infinite alternate}
 @keyframes sprintPulse{to{box-shadow:0 0 20px #a9d8ff,0 0 0 2px #0a0d12 inset}}
-@media(max-width:760px),(max-height:560px) and (pointer:coarse){.sprint-btn{right:calc(var(--gr,27px) + 18px);bottom:calc(164px + var(--sa-b,0px));width:46px;height:46px}.sprint-btn kbd{display:none}}
+@media(max-width:760px),(max-height:560px) and (pointer:coarse){.sprint-btn{right:calc(var(--gr,27px) + 20px);bottom:calc(104px + var(--sa-b,0px));width:48px;height:48px}.sprint-btn kbd{display:none}}
 .slot-pick{margin-top:10px;padding:10px;border:1px solid #d5ad63;background:#2a1f12;border-radius:6px;animation:slotPick 1s ease-in-out infinite alternate}
 .slot-pick p{margin:0 0 8px;font-size:11px;color:#f3dca0}
 .slot-pick .td-slots{margin:0}
@@ -794,3 +794,4 @@ body.in-title #xpLine,body.title-open #xpLine{display:none}
 .cube-row>span{flex:1 1 40%;min-width:0}
 .cube-opts{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;flex:1 1 60%}
 .cube-opts button{min-width:0;padding:5px 7px;font-size:9.5px;white-space:nowrap}
+.mobile-jump{display:none!important}
