@@ -57,6 +57,10 @@
 
 - 장비 칸 `GEAR_SLOTS`(equipment 키 10개: ring1/ring2 포함), 아이템 부위 `ITEM_SLOTS`(ring 하나), `SLOT_STAT`/`SLOT_W`/`rollSlot`/`slotIcon`(아이콘 -1·-2는 `drawSlotGlyph`), 반지 칸 선택 `slotKeyFor`, 비교 대상 `eqFor`, 평타 속도 `state.aspd`
 
+- 스프라이트 배율 `SPR=.75`(몬스터 `drawEnemy`·소환수·영웅 `makeHero` scale/fx_scale/body에 곱함). 몸통·사거리 `FOE` body/reach, `foeReach`/`foeBody` 기본값, 근접 판정 +11, 투사체 피격 반경 17도 함께 75~80%로 축소
+- 보석 세공 `CUBE`(제작식 12종: 승급·혼합 승급·변환·다이아몬드·해골·소켓 뚫기·보석 회수·룬 승급/분해/정제·부적 재감정·보석 연금), 야영지 탭 `cube`(`cubeCampHtml`/`runCube`). 제작 전용 보석은 `GEMS`의 `craft:1`(무작위 드롭 제외), 아이콘은 `ico`
+- 도트 VFX 연출 `fxAt`(없는 이펙트면 무시)/`fxMoment(levelup|paragon|clear|victory|boss)`/`fxDeath`/`fxCrit`/`fxShrine`. PixelFX_v4에서 29종을 `demo/pixel_fx/sheets`로 복사하고 manifest.json·manifest-inline.js에 병합
+
 ## 현재 제약/미완료
 
 - 가방, 장비, 물약, 습득 스킬·슬롯, 레벨/XP/기본 공격력/최대 HP는 `localStorage` 키 `ashen-relic-save-v1`에 저장됩니다(변경 시·5초마다·페이지 숨김 시). “다시 시작”은 저장도 초기화합니다. 스킬 자동/수동 설정은 아직 저장하지 않습니다.

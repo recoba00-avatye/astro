@@ -788,3 +788,9 @@ body.in-title #xpLine,body.title-open #xpLine{display:none}
 .slot-pick .td-slots{margin:0}
 .slot-pick .pick-skip{margin-top:8px;width:100%;background:none;border:1px solid #5a4a36;color:#a99880;font:inherit;font-size:10px;padding:4px;cursor:pointer}
 @keyframes slotPick{to{box-shadow:0 0 14px #d5ad6377}}
+
+/* 보석 세공 */
+.cube-row{align-items:flex-start}
+.cube-row>span{flex:1 1 40%;min-width:0}
+.cube-opts{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;flex:1 1 60%}
+.cube-opts button{min-width:0;padding:5px 7px;font-size:9.5px;white-space:nowrap}
