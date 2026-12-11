@@ -859,7 +859,7 @@ body.in-title #xpLine,body.title-open #xpLine{display:none}
 .tile .ts{left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);display:flex;gap:3px;font-size:0;letter-spacing:0;pointer-events:none;z-index:2}
 .tile .ts s{display:block;width:10px;height:10px;border-radius:50%;box-sizing:border-box;border:1.5px solid #d7dceacc;background:radial-gradient(circle at 50% 45%,#000c 0 55%,#0008 70%);box-shadow:0 0 0 1px #000a,inset 0 0 2px #000}
 .tile .ts s.on{border-color:color-mix(in srgb,var(--sc) 70%,#fff);background:radial-gradient(circle at 35% 30%,#fff 0 12%,var(--sc) 30%,color-mix(in srgb,var(--sc) 45%,#000) 100%);box-shadow:0 0 0 1px #000a,0 0 5px var(--sc)}
-/* ---- v96 캐릭터 창(프로필 터치) · 용병 창(용병 버튼) ---- */
+/* ---- v97 캐릭터 창(프로필 터치) · 용병 창(용병 버튼) ---- */
 .hud-portrait{pointer-events:auto!important;cursor:pointer;touch-action:manipulation}
 .hero-card .portrait{cursor:pointer}
 .merc-hud{pointer-events:auto!important;cursor:pointer;touch-action:manipulation}
