@@ -62,7 +62,7 @@
 - 보석 세공 `CUBE`(제작식 12종: 승급·혼합 승급·변환·다이아몬드·해골·소켓 뚫기·보석 회수·룬 승급/분해/정제·부적 재감정·보석 연금), 야영지 탭 `cube`(`cubeCampHtml`/`runCube`). 제작 전용 보석은 `GEMS`의 `craft:1`(무작위 드롭 제외), 아이콘은 `ico`
 - 도트 VFX 연출 `fxAt`(없는 이펙트면 무시)/`fxMoment(levelup|paragon|clear|victory|boss)`/`fxDeath`/`fxCrit`/`fxShrine`. PixelFX_v4에서 29종을 `demo/pixel_fx/sheets`로 복사하고 manifest.json·manifest-inline.js에 병합
 
-- v91: 층 지도는 입장마다 무작위(`floorSeed`, `buildDungeonTiles`에서 새로 뽑음, 테마는 층 번호 기준 유지). 상자는 가까이 가면 `#chestOpen` 버튼(G 키·상자 클릭)으로 `openChest` → '띠링'(`SFX ding`) + 아이템 포물선 등장(`popLoot`, loot의 `pop/z`). 장착보다 좋은 장비 드롭 시 중앙 알림 `upgradeAlert`(`#upAlert`), 드롭 효과음 `drop`/`drop_rare`/`upgrade`
+- v92: 층 지도는 입장마다 무작위(`floorSeed`, `buildDungeonTiles`에서 새로 뽑음, 테마는 층 번호 기준 유지). 상자는 가까이 가면 `#chestOpen` 버튼(G 키·상자 클릭)으로 `openChest` → '띠링'(`SFX ding`) + 아이템 포물선 등장(`popLoot`, loot의 `pop/z`). 장착보다 좋은 장비 드롭 시 중앙 알림 `upgradeAlert`(`#upAlert`), 드롭 효과음 `drop`/`drop_rare`/`upgrade`
 
 ## 현재 제약/미완료
 
