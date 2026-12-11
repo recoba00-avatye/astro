@@ -80,7 +80,7 @@
         scale: o.scale || this.defaultScale, rotation: o.rotation || 0,
         flip: !!o.flip, flipV: !!o.flipV, speed: o.speed || 1,
         loop: o.loop !== undefined ? o.loop : info.loop,
-        life: o.duration || 0, alpha: o.alpha !== undefined ? o.alpha : 1, z: o.z || 0,
+        life: o.duration || (o.loop === undefined && info.loop ? Math.max(1, info.frames / info.fps * 2) : 0), alpha: o.alpha !== undefined ? o.alpha : 1, z: o.z || 0,
         t: 0, age: 0, frame: 0, done: false, hitSent: false,
         onHit: o.onHit, onEnd: o.onEnd,
         stop: () => this._end(inst),

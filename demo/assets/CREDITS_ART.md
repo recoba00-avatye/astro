@@ -251,3 +251,6 @@ Dungeon Crawl Stone Soup(https://github.com/crawl/crawl) `crawl-ref/source/rltil
 - 타이틀 아트: 프로젝트 소유자 제공
 
 > CC-BY-SA 소재를 쓰므로 이 아트를 수정해 배포할 때는 같은 라이선스와 출처 표기를 유지해야 합니다.
+
+
+> v70: craftpix·pixel_monsters 등 옛 에셋은 게임에서 더 이상 쓰지 않아 삭제했습니다.
