@@ -110,12 +110,6 @@ body.class-knight .resource.mana .orb{filter:hue-rotate(160deg) saturate(1.3)}
 .modal-card p{font-size:12px}.gameover-actions button{font-size:13px}
 .class-option b{font-size:15px}.class-option small{font-size:11px}.class-option p{font-size:11px}
 /* 챕터 배너 */
-#chapterBanner{position:absolute;z-index:9;left:50%;top:24%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 28px;background:linear-gradient(90deg,transparent,#0c0a08d9 18%,#0c0a08d9 82%,transparent);color:#f1d99d;text-align:center;pointer-events:none;opacity:0;white-space:nowrap}
-#chapterBanner small{font-size:11px;letter-spacing:2px;color:#b8a27a}
-#chapterBanner b{font-size:24px;letter-spacing:2px;text-shadow:0 0 18px #e8bb5260}
-#chapterBanner span{font-size:12px;color:#cdbb95}
-#chapterBanner.show{animation:chapterBanner 3.4s ease forwards}
-@keyframes chapterBanner{0%{opacity:0;transform:translate(-50%,8px)}12%{opacity:1;transform:translate(-50%,0)}78%{opacity:1}100%{opacity:0}}
 /* 모바일: 화면 꽉 채움 + 좌측 정렬 HUD + 큰 글자 */
 @media(max-width:760px),(max-height:560px) and (pointer:coarse){
  :root{--gl:max(10px,var(--sa-l));--gr:max(10px,var(--sa-r))}
@@ -149,9 +143,8 @@ body.class-knight .resource.mana .orb{filter:hue-rotate(160deg) saturate(1.3)}
  .learned-skill select,.learned-skill button{font-size:11px}
  .camp-card{height:94dvh;padding:12px}
  .modal-card h2{font-size:18px}
- #chapterBanner b{font-size:20px}
 }
-@media(max-width:760px),(max-height:560px) and (pointer:coarse){#chapterBanner{top:40%}}
+
 /* v41: 물약 버튼, 창고, 스토리, 지도 */
 .potion-quick{position:absolute;z-index:6;right:16px;bottom:16px;width:56px;height:56px;border-radius:50%;border:2px solid #b3473b;background:radial-gradient(circle at 35% 30%,#d4755d,#721d28 62%,#251313);color:#ffe2c5;display:grid;place-items:center;font-size:20px;touch-action:manipulation;cursor:pointer;box-shadow:0 0 12px #c4433550}
 .potion-quick b{position:absolute;right:-4px;bottom:-4px;min-width:20px;height:20px;padding:0 4px;border-radius:10px;background:#1a1412;border:1px solid #b3473b;font-size:11px;line-height:18px;color:#ffd7c2}
@@ -224,7 +217,6 @@ body.class-knight .resource.mana .orb{filter:hue-rotate(160deg) saturate(1.3)}
  .bag-open{top:calc(166px + var(--sa-t))!important}.camp-open{top:calc(204px + var(--sa-t))!important}
  .potion-quick{bottom:calc(26px + var(--sa-b))!important}
  .toast{max-width:calc(100vw - var(--sa-l) - var(--sa-r) - 280px);white-space:normal;text-align:center}
- #chapterBanner{max-width:calc(100vw - var(--sa-l) - var(--sa-r) - 40px);white-space:normal}
 }
 /* v48: 큰 조이스틱, 하위 장비 판매 버튼 */
 #sellWorseBtn{background:#2a1a16;border-color:#8a4a36;color:#f0b898}#sellWorseBtn:disabled{opacity:.45}#sellWorseBtn[data-armed]{background:#5a2218;color:#ffd8c8}
@@ -823,8 +815,6 @@ body.in-title #xpLine,body.title-open #xpLine{display:none}
 @media(max-height:500px),(max-width:520px){.cine-talk{min-height:0;gap:10px;padding:8px 10px}.talk-face{width:72px;height:72px}.talk-text{font-size:13px;line-height:1.45;margin:3px 0 2px}}
 
 /* v81 서브 던전 히스토리 서술 */
-#chapterBanner .zone-lore{display:block;max-width:min(520px,80vw);white-space:normal;font-style:normal;font-size:12px;line-height:1.5;color:#e0cfa6;opacity:.92;margin-top:2px}
-#chapterBanner.show{animation-duration:7s}
 .set-parts{display:flex;flex-wrap:wrap;gap:3px;margin:2px 0}.set-parts span{font-size:10px;padding:0 4px;border:1px solid #2e5a36;border-radius:3px;color:#6f8f74}.set-parts span.on{color:#7ef08f;border-color:#4fd06b;background:#4fd06b1a}
 .gi.st{background-image:url('assets/ui/stones.png')!important;background-size:calc(var(--gs) * 8) calc(var(--gs) * 5)!important;image-rendering:pixelated}
 /* v84 스킬 트리 확장 (7단) */
@@ -965,3 +955,21 @@ body.in-title #xpLine,body.title-open #xpLine{display:none}
 @media (orientation:portrait) and (max-width:390px){.hud-btns>button{font-size:9.5px!important;padding:4px 4px!important}.hud-btns .gi.hb{--gs:14px}}
 /* v111: 배경(게임 화면)은 기기 전체를, HUD는 안전 영역 안에 */
 @media(max-width:760px),(max-height:560px) and (pointer:coarse){.app-shell{position:fixed!important;inset:0!important;width:auto!important;height:auto!important}}
+/* v113: 층 이동 제목 — 전체 화면 딤드, 2초 후 자동 닫힘 */
+#chapterBanner{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:calc(20px + var(--sa-t,0px)) calc(20px + var(--sa-r,0px)) calc(20px + var(--sa-b,0px)) calc(20px + var(--sa-l,0px));background:radial-gradient(ellipse at center,#0a0806b8 0%,#050403e0 70%,#030202f0 100%);color:#f1d99d;text-align:center;opacity:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#chapterBanner[hidden]{display:none}
+#chapterBanner.show{animation:cbIn .28s ease-out forwards}
+#chapterBanner.out{animation:cbOut .32s ease-in forwards}
+@keyframes cbIn{from{opacity:0}to{opacity:1}}
+@keyframes cbOut{from{opacity:1}to{opacity:0}}
+#chapterBanner .cb-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;max-width:min(640px,92vw);padding:22px 34px}
+#chapterBanner .cb-card::before,#chapterBanner .cb-card::after{content:"";display:block;width:min(360px,70vw);height:4px;background:linear-gradient(90deg,transparent 0 6px,#c79a4a 6px calc(100% - 6px),transparent calc(100% - 6px)),linear-gradient(90deg,#c79a4a 0 4px,transparent 4px calc(100% - 4px),#c79a4a calc(100% - 4px));background-size:100% 2px,100% 4px;background-repeat:no-repeat;background-position:center,center;image-rendering:pixelated;opacity:.85}
+#chapterBanner .cb-card::before{margin-bottom:6px}#chapterBanner .cb-card::after{margin-top:6px}
+#chapterBanner small{font-size:12px;letter-spacing:4px;color:#b8a27a}
+#chapterBanner b{font-size:34px;line-height:1.15;letter-spacing:3px;color:#f6e2a8;text-shadow:0 2px 0 #3a2410,0 0 22px #e8bb5266}
+#chapterBanner span{font-size:14px;letter-spacing:1px;color:#d8c49a}
+#chapterBanner .zone-lore{display:block;max-width:min(520px,84vw);white-space:normal;font-style:normal;font-size:13px;line-height:1.6;color:#e0cfa6;opacity:.9;margin-top:4px}
+#chapterBanner.show .cb-card{animation:cbCard .42s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cbCard{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+@media(max-width:760px),(max-height:560px){#chapterBanner b{font-size:26px}#chapterBanner span{font-size:13px}#chapterBanner .zone-lore{font-size:12px}#chapterBanner .cb-card{padding:16px 18px}}
+#pixelWipe{position:fixed;inset:0;width:100vw;height:100vh;z-index:80;pointer-events:auto;image-rendering:pixelated}
