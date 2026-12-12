@@ -1037,6 +1037,75 @@ body.in-title #xpLine,body.title-open #xpLine{display:none}
 .potion-quick.mana-quick.res-rage b{border-color:#c8783b;color:#ffe0c4}
 .potion-quick.mana-quick.res-focus{border-color:#4ba86a;background:radial-gradient(circle at 35% 30%,#7fd09a,#1d5a33 62%,#112116);box-shadow:0 0 10px #3cd07050}
 .potion-quick.mana-quick.res-focus b{border-color:#4ba86a;color:#d4ffe0}
+/* v132 제작 UI */
+.craft-wrap{display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden!important}
+.craft{display:flex;flex-direction:column;gap:8px;height:100%;min-height:0;color:#e6d6b2}
+.craft-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 9px;background:#14110d;border:1px solid #3d3326;font-size:11px}
+.craft-top small{color:#9b8c76;font-size:10px;margin-left:auto}
+.craft-have{display:flex;align-items:center;gap:4px}.craft-have b{margin-right:8px;color:#f1dca6}
+.craft .gi.cmi{--gs:26px}.cm .gi.cmi{--gs:30px}.craft .gi.cmi.big{--gs:36px}.craft-have .gi.cmi{--gs:20px}
+.craft-cats{display:flex;gap:5px;overflow-x:auto;flex:none;scrollbar-width:none}.craft-cats::-webkit-scrollbar{display:none}
+.craft-cats button{flex:none;padding:7px 12px;background:#191511;border:1px solid #4d4130;color:#a8987a;font-size:12px;border-radius:14px;white-space:nowrap}
+.craft-cats button.has{color:#e2cf9f}
+.craft-cats button.active{background:#3a2c18;border-color:#e0b85e;color:#ffe2a0}
+.craft-cats em,.crec em,.cbadge{font-style:normal;display:inline-block;min-width:16px;padding:0 4px;margin-left:3px;border-radius:8px;background:#3f8a46;color:#eaffea;font-size:10px;line-height:16px;text-align:center}
+.craft-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(190px,250px) minmax(0,1fr);gap:8px}
+.craft-list{min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:4px;padding-right:2px}
+.crec{display:flex;align-items:center;gap:8px;padding:6px 8px;background:#15120e;border:1px solid #3a3127;color:#cdbd9b;text-align:left;width:100%}
+.crec>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.crec b{font-size:12px;color:#e8d6aa}.crec small{font-size:10px;color:#8f826d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crec:not(.ok) .gi{filter:grayscale(.7) brightness(.75)}.crec:not(.ok) b{color:#a99a7c}
+.crec.ok{border-color:#5b6b3a}
+.crec.active{background:#2c2216;border-color:#e0b85e;box-shadow:inset 3px 0 0 #e0b85e}
+.cno{font-style:normal;color:#5a5044}
+.craft-detail{min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:6px;padding-right:2px}
+.cd-head{display:flex;gap:10px;align-items:center;padding:8px 10px;background:#1c1712;border:1px solid #4d4130}
+.cd-head span{display:flex;flex-direction:column;gap:3px}.cd-head b{font-size:15px;color:#f1d99d}.cd-head small{font-size:11px;color:#a8987a;line-height:1.4}
+.craft-last{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#1d2a17;border:1px solid #5f8a3e;color:#cfe8b0;font-size:11px;animation:craftPop .5s ease-out}
+.craft-last b{color:#eaffc8}
+@keyframes craftPop{0%{transform:scale(.96);filter:brightness(1.8)}100%{transform:none;filter:none}}
+.cr{display:grid;grid-template-columns:minmax(0,auto) auto minmax(0,1fr) 84px;align-items:center;gap:8px;padding:8px 10px;background:#13100c;border:1px solid #3a3127;opacity:.82}
+.cr.ok{background:#191d12;border-color:#6d8240;opacity:1}
+.cr-in{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.cm{position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:1px;min-width:44px;max-width:76px;padding:3px 4px 2px;background:#0d0b09;border:1px solid #4a5e33;border-radius:3px}
+.cm b{font-size:11px;color:#a8e08a;line-height:1}.cm small{font-size:9px;color:#9b8c76;line-height:1.15;text-align:center;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.cm.lack{border-color:#7a3a33;background:#1a0e0c}.cm.lack b{color:#ff7a6a}.cm.lack .gi{filter:grayscale(.6) brightness(.7)}
+.cm.gold b{color:#ffd36a}.cm.gold.lack b{color:#ff7a6a}
+.cplus,.carrow{font-style:normal;color:#8f826d;font-size:13px}.carrow{color:#e0b85e;font-size:18px}
+.cr-out{display:flex;align-items:center;gap:6px;min-width:0;position:relative}
+.cr-out .gi{box-shadow:0 0 0 1px var(--oc),0 0 10px color-mix(in srgb,var(--oc) 45%,transparent);background-color:#0d0b09}
+.cr-out em{position:absolute;left:26px;top:-4px;font-style:normal;font-size:10px;color:#fff;background:#000a;padding:0 3px;border-radius:3px}
+.cr-out span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cr-out b{font-size:12px;color:var(--oc)}.cr-out small{font-size:10px;color:#b9a987;line-height:1.3}
+.cr-out .rnd{display:inline;font-size:9px;color:#c9a2ff;border:1px solid #6b4f8a;padding:0 3px;border-radius:3px}
+.cr-go{padding:10px 6px;font-size:13px;font-weight:bold;background:linear-gradient(#6b5226,#3d2c14);border:1px solid #e0b85e;color:#ffe9b0;border-radius:4px;touch-action:manipulation}
+.cr-go:disabled{background:#1b1712;border-color:#3d3326;color:#6a5f50;font-weight:normal}
+.cr-go:not(:disabled):active{filter:brightness(1.3)}
+.cr-why{grid-column:1/-1;margin:0;font-size:10px;color:#d98a7a}
+.craft-empty{margin:20px 6px;color:#8f826d;font-size:12px;text-align:center;line-height:1.6}
+#craftQuick{margin-left:auto;background:#1d2a17!important;border-color:#5f8a3e!important;color:#cfe8b0!important}#craftQuick+#equipBestBtn{margin-left:6px}#craftQuick i{font-style:normal;color:#eaffc8}#craftQuick[hidden]{display:none}
+.inv-tabs .cbadge{vertical-align:1px}
+#campModal .craft{height:100%}
+@media (orientation:portrait) and (max-width:760px){
+.inventory-card{grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto auto minmax(0,1fr)!important;grid-template-areas:"head x" "tabs tabs" "pane pane"!important}
+.inventory-card>.inv-tabs{overflow-x:auto;scrollbar-width:none}.inventory-card>.inv-tabs>button{flex:1 0 auto}
+}
+@media(max-width:760px),(orientation:portrait) and (max-width:900px){
+.craft-main{display:flex;flex-direction:column;gap:6px;overflow-y:auto;overscroll-behavior:contain}
+.craft-list{flex:none;flex-direction:row;overflow-x:auto;overflow-y:hidden;gap:5px;padding-bottom:3px;scrollbar-width:thin}
+.crec{flex:none;width:auto;min-width:104px;max-width:140px;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:6px 6px 5px;position:relative}
+.crec>span{align-items:center}.crec small{display:none}.crec b{font-size:11px;white-space:nowrap}
+.crec em{position:absolute;top:3px;right:3px;margin:0}.crec .cno{display:none}
+.crec.active{box-shadow:inset 0 -3px 0 #e0b85e}
+.craft-detail{flex:none;overflow:visible}
+.cr{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"in arrow out" "go go go" "why why why";gap:6px;padding:7px 8px}
+.cr-in{grid-area:in}.carrow{grid-area:arrow}.cr-out{grid-area:out}.cr-go{grid-area:go;padding:9px}.cr-why{grid-area:why}
+.cd-head b{font-size:14px}.cd-head small{font-size:10.5px}
+.craft-top small{margin-left:0}
+}
+.inventory-card>header h2{white-space:nowrap;flex:none}
+.craft{container-type:inline-size}
+@container (max-width:330px){.cr{grid-template-columns:auto minmax(0,1fr)!important;grid-template-areas:"in in" "arrow out" "go go" "why why"!important}.cr-out b{font-size:11.5px}}
 /* v132: 용병 초상화 옆 치유 물약 버튼 (캐릭터와 물약 공유) */
 .merc-hud .mh-body{display:contents}
 .merc-hud .mh-pot{position:relative;flex:none;width:26px;height:26px;min-width:0;margin:0 0 0 2px;padding:0;border-radius:50%;border:1.5px solid #b3473b;background:radial-gradient(circle at 35% 30%,#d4755d,#721d28 62%,#251313);display:grid;place-items:center;cursor:pointer;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 0 6px #c4433540}
