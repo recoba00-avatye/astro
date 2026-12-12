@@ -423,6 +423,18 @@ defs.warp=G({name:'순간이동',short:'순간이동',icon:'✧',iconClass:'warp
 SKDESC.warp='장비 스킬 · 이동 방향(조이스틱·WASD)이나 클릭한 지점으로 벽을 넘어 순간이동합니다. 방향 입력이 없으면 바라보는 쪽으로. 직후 잠깐 무적.';
 ICO.S.warp=ICO.S.ui_portal;
 RUNEWORDS.push({name:'틈새 걸음',runes:['frost','abyss','dawn'],slots:['armor'],aff:[['hpPct',12],['speed',8],['dr',6]],skill:'warp'});
+/* v118: 새 룬워드·장비 스킬 4종 (X칸) */
+defs.g_meteor=G({name:'별똥 심판',short:'별똥 심판',icon:'☄',iconClass:'warp',cost:28,cd:7,range:180,radius:105,role:'execute',gear:1,gen:{k:'aoeT',r:105,mul:2.3,delay:600,fx:'meteor',v:'fire',fx2:'explosion',v2:'fire',burn:3,sfx:'meteor_fall'}});
+defs.g_chain=G({name:'폭풍 사슬',short:'폭풍 사슬',icon:'ϟ',iconClass:'warp',cost:16,cd:2.2,range:170,role:'target',gear:1,gen:{k:'chain',n:6,mul:.85,fx:'chain_arc',v:'electric',hit:'zap',hv:'electric',sfx:'zap'}});
+defs.g_nova=G({name:'서리 폭발',short:'서리 폭발',icon:'✺',iconClass:'warp',cost:20,cd:6,radius:125,role:'area',gear:1,gen:{k:'aoeS',r:125,mul:1.1,chill:4,ward:2,fx:'frost_nova',v:'ice',sfx:'shatter'}});
+defs.g_cry=G({name:'전쟁의 함성',short:'전쟁 함성',icon:'❖',iconClass:'warp',cost:10,cd:16,role:'defense',gear:1,gen:{k:'buff',cry:8,bonus:1.3,ward:3,fx:'rage',v:'blood',sfx:'roar'}});
+Object.assign(SKDESC,{g_meteor:'장비 스킬 · 사거리 안의 적에게 별똥을 떨어뜨려 넓은 범위에 큰 화염 피해를 주고 불태웁니다.',g_chain:'장비 스킬 · 적 6명까지 튕기는 번개 사슬. 튕길수록 피해가 조금씩 줄어듭니다.',g_nova:'장비 스킬 · 주변에 서리를 터뜨려 피해를 주고 4초간 얼립니다. 2초간 보호막.',g_cry:'장비 스킬 · 8초간 피해 +30%, 3초간 보호막.'});
+Object.assign(ICO.S,{g_meteor:ICO.S.sk_flame??ICO.S.fireball,g_chain:ICO.S.smite,g_nova:ICO.S.nova,g_cry:ICO.S.warcry});
+RUNEWORDS.push(
+{name:'별똥 심판',runes:['ember','abyss','blood'],slots:['weapon'],aff:[['powPct',30],['critDmg',25]],skill:'g_meteor'},
+{name:'폭풍 사슬',runes:['oath','frost','sanct'],slots:['weapon'],aff:[['powPct',22],['speed',6],['cdr',8]],skill:'g_chain'},
+{name:'서리 장막',runes:['frost','grave','ash'],slots:['armor'],aff:[['defPct',30],['hpPct',10]],skill:'g_nova'},
+{name:'전쟁의 함성',runes:['blood','oath'],slots:['weapon','armor','helm','offhand'],aff:[['powPct',15],['leech',5]],skill:'g_cry'});
 function rwSkill(it){if(!it||it.rarity!=='룬워드')return null;const W=RUNEWORDS.find(w=>w.name===(it.rw||it.name));return W?.skill&&defs[W.skill]?W.skill:null}
 function gearSkill(){for(const sl of GEAR_SLOTS){const k=rwSkill(equipment[sl]);if(k)return k}return null}
 function renderGearSlot(button,name){button.classList.toggle('gear-empty',!name);if(name)return false;button.dataset.skill='';const ic=button.querySelector('.skill-icon');ic.className='skill-icon gear-none';ic.innerHTML='◇';button.querySelector('b').textContent='X';button.querySelector('small').textContent='장비';button.title='장비 스킬 칸 · 스킬이 붙은 장비를 착용하면 활성화';button.setAttribute('aria-label','X 장비 스킬 칸, 비어 있음');const bd=button.querySelector('.skill-range');if(bd)bd.textContent='';button.classList.remove('cooling');return true}
@@ -475,6 +487,7 @@ const FOE_MAT={skeleton:'bone',slime:'goo',bat:'blood',wolf:'blood',orc:'blood',
 CLASS_MAT={knight:'spark',barb:'spark',healer:'holy',sorc:'ice',necro:'bone',ranger:'wood'},
 SKILL_MAT={bonespear:'bone',corpse:'bone',bonearmor:'bone',raise:'bone',icebolt:'ice',frostnova:'ice',blizzard:'ice',meteor:'ember',fireball:'ember',multishot:'wood',rainarrow:'wood',snipe:'wood',trap:'wood',quake:'rock',leap:'rock',cleave:'spark',whirl:'spark',execute:'spark',bash:'spark',chain:'spark',curse:'dark',poisonnova:'acid'},
 HIT_MAT={blade:'blood',claw:'blood',bite:'blood',club:'rock',slam:'rock',arrow:'wood',bone:'bone',fire:'ember',fireball:'ember',burn:'ember',acid:'acid',squish:'goo',poison:'acid',zap:'spark',frost:'ice',blood:'blood',hit:'blood'};
+Object.assign(SKILL_MAT,{g_meteor:'ember',g_nova:'ice'});
 /* chips(x,y,재질,세기,방향각) — y는 맞은 높이(몸통). 방향각을 주면 그쪽으로 더 많이 튐 */
 function chips(x,y,mat,k=1,ang=null){const D=DEB[mat];if(!D||!player||Math.abs(x-player.x)>760||Math.abs(y-player.y)>520)return;const n=Math.max(1,Math.round(D.n*k*(.7+Math.random()*.6)));for(let i=0;i<n;i++){const a=ang==null?Math.random()*6.283:ang+rnd(-1.05,1.05),v=D.spd*(.35+Math.random()*.8)*Math.min(1.6,.75+k*.25),gy=y+16+rnd(-4,8);debris.push({x,y:gy,z:gy-y,vx:Math.cos(a)*v,vy:Math.sin(a)*v*.5,vz:D.up*(.5+Math.random()*.7)*Math.min(1.5,.8+k*.2),m:mat,D,c:D.c[i%D.c.length],w:D.w[0]+Math.floor(Math.random()*(D.w[1]-D.w[0]+1)),r:Math.random()*6.28,vr:rnd(-14,14),rest:false,t:0})}if(debris.length>520)debris.splice(0,debris.length-520)}
 function updateDebris(dt){let resting=0;for(let i=debris.length-1;i>=0;i--){const p=debris[i];if(p.rest){p.t-=dt;resting++;if(resting>170&&p.t>.9)p.t=.9;continue}p.vz-=560*dt;if(p.D.flutter&&p.vz<0){p.vz=Math.max(p.vz,-70);p.vx+=Math.sin(p.r*3)*40*dt}p.z+=p.vz*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;if(p.z<=0){p.z=0;if(p.D.bounce&&p.vz<-70){p.vz=-p.vz*p.D.bounce;p.vx*=.55;p.vy*=.55;p.vr*=.6;continue}if(!p.D.rest){debris.splice(i,1);continue}p.rest=true;p.t=p.D.rest*(.75+Math.random()*.5);p.max=p.t;if(p.D.splat){p.sw=Math.round(p.w*(.9+Math.random()*.7));p.r=0}if(p.D.ash)p.c=p.D.ash}}debris=debris.filter(p=>!p.rest||p.t>0)}

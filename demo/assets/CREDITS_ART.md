@@ -403,6 +403,11 @@ Dungeon Crawl Stone Soup(https://github.com/crawl/crawl) `crawl-ref/source/rltil
 - 라이선스: CC0 1.0 (RLTiles 퍼블릭 도메인)
 - 작가: Dungeon Crawl Stone Soup 팀과 기여자, RLTiles
 
+## 룬 아이콘 (`assets/ui/stones.png` 24~33칸, v118)
+Dungeon Crawl Stone Soup(https://github.com/crawl/crawl) `crawl-ref/source/rltiles/item/misc/runes`의 룬 타일 10장(dis·gehenna·spider·tomb·tartarus·cocytus·abyss·gloorx_vloq·vaults·cerebov)을 2배 확대해 `tools/apply_dcss_runes.py`로 붙였습니다. 보석 칸은 그대로 `tools/generate_stones.py`가 그린 그림입니다.
+- 라이선스: CC0 1.0 (RLTiles 퍼블릭 도메인)
+- 작가: Dungeon Crawl Stone Soup 팀과 기여자, RLTiles
+
 ## 직접 그린 그림
 - `assets/tiles/fire.png`(촛대·횃불·화로), `assets/walls.png`(예비 벽)
 
