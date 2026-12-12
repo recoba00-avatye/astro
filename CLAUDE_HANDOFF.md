@@ -181,3 +181,9 @@ git pull --ff-only origin main
 - 아이콘: icons.png 174 분노 물약(DCSS potion/orange), 175 집중 물약(potion/emerald). 마나는 기존 3번.
 
 - v134: 재화·재료 부족 공용 토스트 `lackToast(list,why,hint)`/`lackGold(need,why)`/`gNeed`/`diaNeed`(항목 `{n,need,have,u}`) → `topToast`(body 직속 `#topToast`, 모든 창 위, setTimeout으로 스스로 사라짐) + `SFX deny`. 부족할 때 버튼은 `disabled` 대신 `lk(ok,hard)`로 `data-lack`(흐리게 보이지만 눌러 보면 무엇이 얼마나 부족한지 안내). 창이 열려 있을 때 `say()`도 같은 맨 위 토스트로 비춤. 새 부족 지점은 `say('…부족')` 대신 `lackToast`를 쓸 것
+
+## v135 용병 성장 (장비 강화·소켓·제작·레벨업)
+- 용병 레벨 `merc.lv`/`merc.xp`(저장 `merc.lv/xp`, 예전 저장은 주인 레벨로 시작). 새로 고용하면 주인 레벨-3. `mercLv()`는 주인 레벨을 넘지 않음. 경험치는 주인이 얻는 만큼(`mercXpTick`이 `xp` 증가분을 매 프레임 감지, 주인 레벨업 분기에서 `mxLast` 보정) → `mercAddXp`, 필요치 `mercNeed(lv)`(주인 곡선의 80%). 레벨 차이 보정 `mercLvF()`(주인보다 낮으면 공격력 감소), `mercMax`/`mercTake`는 `mercLv()` 사용. 전투력 `mercCP()`
+- 용병 장비 키 `'m:weapon'` 등: `gearAt(k)`/`gearSlot(k)`/`slotKo(k)`/`wornKeys()`. `upgradeGear`·`enchantGear`·`socketGem`과 제작(소켓 뚫기·보석 회수·룬워드 만들기)이 용병 장비도 대상으로 함
+- 용병 창: 장착 칸 `[data-mequip]` 클릭 → 아이템 팝업(`mq|슬롯`, `_full`=`mercForgeHtml`)에서 강화·재련·벗기기. 가방 장비 팝업에 '용병에게' 버튼(`data-merc-equip`). HUD 용병 이름 앞 `Lv`
+- QA `?debug` → `__game.v135`. SW 캐시 ashen-relic-v135

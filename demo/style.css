@@ -1128,3 +1128,12 @@ body.in-title #xpLine,body.title-open #xpLine{display:none}
 /* 재화가 모자라 누를 수 없는 것처럼 보이지만, 눌러 보면 무엇이 얼마나 부족한지 알려 준다 */
 button[data-lack]{opacity:.5;cursor:not-allowed}
 .cr-go[data-lack]{opacity:1;background:#1b1712;border-color:#3d3326;color:#6a5f50;font-weight:normal}
+/* v135 용병 성장 */
+.inv-merc .mcp{color:#e8d6a8}.inv-merc .mcp b{color:#ffd76a;font-size:12px}.inv-merc .mcp i{color:#8f8270;font-style:normal}
+.inv-merc .char-xp i{background:linear-gradient(90deg,#3f7a45,#8fdc8a)}
+.inv-merc .merc-eq{grid-template-columns:repeat(3,minmax(46px,64px))}
+.inv-merc .merc-eq .char-slot.filled{cursor:pointer}
+.inventory-heading .mh-tip{font-size:9px;color:#8f8270;font-weight:400;margin-left:6px}
+.inv-merc .merc-note{font-size:10px;color:#9d917e;margin:6px 0 0;line-height:1.45}
+.merc-hud .mh-lv{text-decoration:none;color:#ffe2a0;font:700 9px 'DM Mono',monospace;margin-right:2px}
+@media(max-width:640px){.inv-merc{grid-template-columns:1fr!important}.inv-merc .merc-right{border-top:1px solid #3a3128;padding-top:6px}}
