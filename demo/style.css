@@ -1114,3 +1114,17 @@ body.in-title #xpLine,body.title-open #xpLine{display:none}
 .merc-hud .mh-pot.cooling::after{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(#000a var(--cd,0deg),transparent 0)}
 .merc-hud .mh-pot.empty{filter:grayscale(1) brightness(.6)}
 .merc-hud .mh-pot:active{transform:scale(.92)}
+/* v134 재화·재료 부족 공용 토스트: 모든 창 위 */
+.top-toast{position:fixed;z-index:2147483000;left:50%;top:calc(var(--sa-t,0px) + 64px);transform:translate(-50%,-8px);max-width:min(92vw,520px);display:grid;gap:3px;justify-items:center;text-align:center;padding:9px 16px;background:#1c1210f2;border:1px solid #8a6a3d;box-shadow:0 0 0 3px #0e0a08cc,0 8px 26px #000c;color:#f0dfb6;font-size:12px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+.top-toast.show{opacity:1;transform:translate(-50%,0)}
+.top-toast b{font-size:13px;font-weight:700;letter-spacing:.3px}
+.top-toast small{font-size:10px;color:#c8b48e}
+.top-toast.lack{border-color:#c4524a;background:#2a0f0ef5;box-shadow:0 0 0 3px #120606cc,0 0 18px #ff4a3a44,0 8px 26px #000c}
+.top-toast.lack b{color:#ffb4a4}
+.top-toast.lack b::before{content:'⚠ ';color:#ff7a5a}
+.top-toast.lack.show{animation:lackShake .32s ease}
+@keyframes lackShake{0%,100%{transform:translate(-50%,0)}25%{transform:translate(calc(-50% - 5px),0)}75%{transform:translate(calc(-50% + 5px),0)}}
+@media(max-width:760px),(orientation:portrait){.top-toast{top:calc(var(--sa-t,0px) + 52px);font-size:13px}.top-toast b{font-size:14px}.top-toast small{font-size:11px}}
+/* 재화가 모자라 누를 수 없는 것처럼 보이지만, 눌러 보면 무엇이 얼마나 부족한지 알려 준다 */
+button[data-lack]{opacity:.5;cursor:not-allowed}
+.cr-go[data-lack]{opacity:1;background:#1b1712;border-color:#3d3326;color:#6a5f50;font-weight:normal}
