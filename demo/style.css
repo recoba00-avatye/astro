@@ -954,11 +954,13 @@ body.in-title #xpLine,body.title-open #xpLine{display:none}
  .next-guide{max-width:calc(100vw - var(--gl) - var(--gr) - clamp(96px,28vw,120px) - 8px)!important}
  #buffBar{left:var(--gl);transform:none;top:calc(var(--sa-t) + 162px)}
  #spTimer{top:calc(var(--sa-t) + 220px)!important}
- .mobile-attack{right:calc(var(--gr) + 8px)!important;bottom:calc(20px + var(--sa-b))!important}
- .sprint-btn{right:calc(var(--gr) + 18px)!important;bottom:calc(98px + var(--sa-b))!important}
- .potion-quick{right:calc(var(--gr) + 86px)!important;bottom:calc(28px + var(--sa-b))!important}
- .skill-row{bottom:calc(156px + var(--sa-b))!important}
- .skill-mode-toggle{bottom:calc(218px + var(--sa-b))!important}
- .chest-open{bottom:calc(252px + var(--sa-b))!important}
+ .mobile-attack{right:calc(var(--gr) + 8px)!important;bottom:calc(84px + var(--sa-b))!important}
+ .sprint-btn{right:calc(var(--gr) + 18px)!important;bottom:calc(162px + var(--sa-b))!important}
+ .potion-quick{right:calc(var(--gr) + 86px)!important;bottom:calc(92px + var(--sa-b))!important}
+ .skill-row{bottom:calc(10px + var(--sa-b))!important}
+ .mobile-stick{bottom:calc(74px + var(--sa-b))!important}
+ .skill-mode-toggle{bottom:calc(72px + var(--sa-b))!important}
+ .chest-open{bottom:calc(232px + var(--sa-b))!important}
+ html.ios-portrait body::after{content:'';position:fixed;left:0;right:0;top:0;height:var(--sa-t);z-index:9;background:#11100f;pointer-events:none}
 }
 @media (orientation:portrait) and (max-width:390px){.hud-btns>button{font-size:9.5px!important;padding:4px 4px!important}.hud-btns .gi.hb{--gs:14px}}
