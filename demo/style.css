@@ -927,3 +927,12 @@ body.in-title #xpLine,body.title-open #xpLine{display:none}
 .grow-banner b{color:#ffe28a}
 .grow-banner small{color:#a9c792;margin-left:6px}
 @keyframes gban{0%{opacity:0;transform:translate(-50%,8px)}10%{opacity:1;transform:translate(-50%,0)}80%{opacity:1}100%{opacity:0}}
+/* ---- v102 용병 초상화 HUD ---- */
+.merc-hud .mh-face{flex:none;width:28px;height:28px;border:1px solid #5f8a5a;border-radius:4px;background:#14110f center/cover no-repeat;background-position:50% 22%;font-size:0}
+.merc-hud.dead .mh-face{filter:grayscale(1) brightness(.6)}
+@media(max-width:760px),(max-height:560px) and (pointer:coarse){
+ .merc-hud{left:calc(var(--gl) + 44px + clamp(150px,24vw,200px) + 6px)!important;top:calc(40px + var(--sa-t))!important;height:44px;box-sizing:border-box;padding:3px 7px 3px 3px!important;gap:6px!important;border-radius:6px;background:#14110fd9!important;border-color:#4f6e4a!important}
+ .merc-hud .mh-face{width:36px;height:36px}
+ .merc-hud span{min-width:64px!important}
+ .merc-hud b{font-size:9.5px!important;white-space:nowrap}
+}
