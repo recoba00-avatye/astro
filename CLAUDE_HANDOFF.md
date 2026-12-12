@@ -64,6 +64,8 @@
 
 - v92: 층 지도는 입장마다 무작위(`floorSeed`, `buildDungeonTiles`에서 새로 뽑음, 테마는 층 번호 기준 유지). 상자는 가까이 가면 `#chestOpen` 버튼(G 키·상자 클릭)으로 `openChest` → '띠링'(`SFX ding`) + 아이템 포물선 등장(`popLoot`, loot의 `pop/z`). 장착보다 좋은 장비 드롭 시 중앙 알림 `upgradeAlert`(`#upAlert`), 드롭 효과음 `drop`/`drop_rare`/`upgrade`
 
+- v98: 길잡이 칩 `#nextGuide`(`guideNow`/`guideTick`, 0.5초마다 갱신): 사망 후 장비 교체·강화 권유 → 상향 장비 → 남은 포인트 → 현상금 수령 → (마을) 던전 이어하기 / (던전) 보스·계단·정화+퀘스트 진행. 성장 반응: `spendAttr`/`invest`/`openTree`/`closeTree`를 같은 블록에서 감싸 변화량 떠오르는 글자(`growFloat`)·하단 배너·능력치 ▲ 표시, 창 닫을 때 `say` 요약. QA `__game.grow`(pts/lv/death/guide)
+
 ## 현재 제약/미완료
 
 - 가방, 장비, 물약, 습득 스킬·슬롯, 레벨/XP/기본 공격력/최대 HP는 `localStorage` 키 `ashen-relic-save-v1`에 저장됩니다(변경 시·5초마다·페이지 숨김 시). “다시 시작”은 저장도 초기화합니다. 스킬 자동/수동 설정은 아직 저장하지 않습니다.
