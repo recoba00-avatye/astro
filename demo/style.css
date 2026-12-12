@@ -961,6 +961,7 @@ body.in-title #xpLine,body.title-open #xpLine{display:none}
  .mobile-stick{bottom:calc(74px + var(--sa-b))!important}
  .skill-mode-toggle{bottom:calc(72px + var(--sa-b))!important}
  .chest-open{bottom:calc(232px + var(--sa-b))!important}
- html.ios-portrait body::after{content:'';position:fixed;left:0;right:0;top:0;height:var(--sa-t);z-index:9;background:#11100f;pointer-events:none}
 }
 @media (orientation:portrait) and (max-width:390px){.hud-btns>button{font-size:9.5px!important;padding:4px 4px!important}.hud-btns .gi.hb{--gs:14px}}
+/* v111: 배경(게임 화면)은 기기 전체를, HUD는 안전 영역 안에 */
+@media(max-width:760px),(max-height:560px) and (pointer:coarse){.app-shell{position:fixed!important;inset:0!important;width:auto!important;height:auto!important}}
