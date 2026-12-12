@@ -187,3 +187,5 @@ git pull --ff-only origin main
 - 용병 장비 키 `'m:weapon'` 등: `gearAt(k)`/`gearSlot(k)`/`slotKo(k)`/`wornKeys()`. `upgradeGear`·`enchantGear`·`socketGem`과 제작(소켓 뚫기·보석 회수·룬워드 만들기)이 용병 장비도 대상으로 함
 - 용병 창: 장착 칸 `[data-mequip]` 클릭 → 아이템 팝업(`mq|슬롯`, `_full`=`mercForgeHtml`)에서 강화·재련·벗기기. 가방 장비 팝업에 '용병에게' 버튼(`data-merc-equip`). HUD 용병 이름 앞 `Lv`
 - QA `?debug` → `__game.v135`. SW 캐시 ashen-relic-v135
+
+- v136: 용병 4종 외형 교체(플레이어 직업과 겹치지 않게). 수녀가 강령술사와 같은 검은 두건이었던 문제 등 해결. 창병=청동 군단 투구·붉은 깃·청동 창, 수녀=붉은 로브·흰 두건·금 십자가, 궁수=붉은 깃털 모자·망토·리커브 활, 서리 마법사=흰 수염·청록 왕관·하늘색 옷. LPC 레이어를 `demo/tools/lpc_mercs/merc.py`(`specs.json`)로 다시 합성하고, 초상화 `assets/portraits/merc_*.jpg`는 `portrait.py`로 정면 스프라이트를 확대한 도트 초상화로 바꿈. 코드 변경 없음, 캐시 `ashen-relic-v136`

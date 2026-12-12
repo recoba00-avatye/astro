@@ -1,0 +1,25 @@
+{
+"merc_spear":{"body":"male","atk":"thrust","skill":"thrust","items":[
+ ["body","tawny"],["heads_human_male",{"color_1":"tawny","color_2":"brown"}],
+ ["legs_pants","maroon"],["feet_boots_basic","leather"],["torso_clothes_longsleeve","red"],
+ ["torso_armour_legion","bronze"],["shoulders_legion","bronze"],["legs_skirts_legion","red"],
+ ["hat_helmet_legion","bronze"],["hat_accessory_plumage_legion","red"],
+ ["weapon_polearm_spear","bronze"]]},
+"merc_nun":{"body":"female","atk":"thrust","skill":"spellcast","items":[
+ ["body","light"],["heads_human_female",{"color_1":"light","color_2":"blue"}],
+ ["feet_shoes_basic","maroon"],["torso_clothes_robe","red"],["belt_robe","white"],
+ ["hat_hood_hijab","white"],["neck_amulet_cross","gold_red"],
+ ["weapon_magic_simple","simple"]]},
+"merc_archer":{"body":"female","atk":"shoot","skill":"shoot","items":[
+ ["body","olive"],["heads_human_female",{"color_1":"olive","color_2":"hazel"}],
+ ["hair_ponytail","blonde"],["legs_pants","navy"],["feet_boots_basic","walnut"],
+ ["torso_clothes_longsleeve","white"],["torso_armour_leather",{"color_1":"maroon"}],
+ ["cape_solid","maroon"],["hat_cap_cavalier","maroon"],["hat_cap_cavalier_feather","white"],
+ ["quiver","quiver"],["weapon_ranged_bow_recurve","dark"]]},
+"merc_mage":{"body":"male","atk":"thrust","skill":"spellcast","items":[
+ ["body","porcelain"],["heads_human_male_elderly",{"color_1":"porcelain","color_2":"blue"}],
+ ["hair_long","white"],["beards_winter","white"],
+ ["legs_pants","navy"],["feet_shoes_basic","navy"],["torso_clothes_longsleeve","sky"],
+ ["belt_sash","white"],["cape_solid","white"],["hat_formal_crown","crown_blue"],
+ ["weapon_magic_simple","simple"]]}
+}
