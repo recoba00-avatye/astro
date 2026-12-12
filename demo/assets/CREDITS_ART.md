@@ -383,6 +383,53 @@ Universal LPC Spritesheet Character Generator(https://github.com/LiberatedPixelC
   - https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
   - https://opengameart.org/content/lpc-extended-weapon-animations
 
+## v136 용병 4종 새 외형 (`assets/merc_{spear,nun,archer,mage}`, `assets/portraits/merc_*.jpg`)
+같은 LPC 생성기 레이어를 `tools/lpc_mercs/merc.py`로 합성했습니다. 초상화는 스프라이트 정면 프레임을 확대해 만들었습니다.
+
+- `body/bodies/male` — bluecarrot16, JaidynReiman, Benjamin K. Smith (BenCreating), Evert, Eliza Wyatt (ElizaWy), TheraHedwig, MuffinElZangano, Durrani, Johannes Sjölund (wulax), Stephen Challener (Redshrike) · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+- `body/bodies/female` — Benjamin K. Smith (BenCreating), bluecarrot16, TheraHedwig, Evert, MuffinElZangano, Durrani, Pierre Vigier (pvigier), ElizaWy, Matthew Krohn (makrohn), Johannes Sjölund (wulax), Stephen Challener (Redshrike) · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+- `body/bodies/muscular` — bluecarrot16, JaidynReiman, Evert, TheraHedwig, MuffinElZangano, Durrani, Sander Frenken (castelonia), Benjamin K. Smith (BenCreating), Eliza Wyatt (ElizaWy), dalonedrau, Stephen Challener (Redshrike) · CC-BY-SA 3.0, GPL 3.0
+- `body/bodies/teen` — bluecarrot16, Evert, TheraHedwig, Benjamin K. Smith (BenCreating), MuffinElZangano, Durrani, Pierre Vigier (pvigier), Eliza Wyatt (ElizaWy), Matthew Krohn (makrohn), Johannes Sjölund (wulax), Stephen Challener (Redshrike) · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+- `body/bodies/pregnant` — bluecarrot16, JaidynReiman, Evert, TheraHedwig, MuffinElZangano, Durrani, Benjamin K. Smith (BenCreating), Pierre Vigier (pvigier), Eliza Wyatt (ElizaWy), Matthew Krohn (makrohn), Johannes Sjölund (wulax), Stephen Challener (Redshrike) · CC-BY-SA 3.0, GPL 3.0
+- `body/bodies/child` — bluecarrot16, Benjamin K. Smith (BenCreating), ElizaWy, MuffinElZangano, Durrani, Nila122, kheftel, Stephen Challener (Redshrike) · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+- `head/heads/human/male` — bluecarrot16, Benjamin K. Smith (BenCreating), Stephen Challener (Redshrike) · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+- `legs/pants/male` — bluecarrot16, JaidynReiman, ElizaWy, Matthew Krohn (makrohn), Johannes Sjölund (wulax), Stephen Challener (Redshrike) · OGA-BY 3.0, GPL 3.0, CC-BY-SA 3.0
+- `legs/pants/thin` — bluecarrot16, JaidynReiman, ElizaWy, Joe White, Matthew Krohn (makrohn), Johannes Sjölund (wulax), Stephen Challener (Redshrike) · OGA-BY 3.0, GPL 3.0, CC-BY-SA 3.0
+- `feet/boots/basic` — JaidynReiman, bluecarrot16, Nila122 · OGA-BY 3.0, CC-BY-SA 3.0, GPL 2.0, GPL 3.0
+- `feet/boots/basic/thin` — JaidynReiman, bluecarrot16, Nila122 · OGA-BY 3.0, CC-BY-SA 3.0, GPL 2.0, GPL 3.0
+- `torso/clothes/longsleeve/longsleeve/male` — JaidynReiman, Johannes Sjölund (wulax) · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+- `torso/clothes/longsleeve/longsleeve/female` — bluecarrot16, ElizaWy, JaidynReiman, Stephen Challener (Redshrike) · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+- `torso/clothes/longsleeve/longsleeve/teen` — bluecarrot16, ElizaWy, JaidynReiman, Stephen Challener (Redshrike), Johannes Sjölund (wulax) · OGA-BY 3.0, GPL 3.0
+- `torso/clothes/longsleeve/longsleeve/pregnant` — bluecarrot16, ElizaWy, Stephen Challener (Redshrike), Johannes Sjölund (wulax) · CC-BY-SA 3.0, GPL 3.0
+- `torso/armour/legion` — Napsio (Vitruvian Studio), JaidynReiman, bluecarrot16, Nila122 · OGA-BY 3.0, CC-BY-SA 3.0, GPL 2.0, GPL 3.0
+- `shoulders/legion` — Nila122 · OGA-BY 3.0, CC-BY-SA 3.0, GPL 2.0, GPL 3.0
+- `legs/skirts/legion` — bluecarrot16, Nila122, JaidynReiman · OGA-BY 3.0, CC-BY-SA 3.0, GPL 2.0, GPL 3.0
+- `hat/helmet/legion` — bluecarrot16, Nila122, JaidynReiman, Matthew Krohn (makrohn), Johannes Sjölund (wulax) · OGA-BY 3.0, CC-BY-SA 3.0, GPL 2.0, GPL 3.0
+- `hat/accessory/plumage_legion` — bluecarrot16, Nila122, JaidynReiman, Matthew Krohn (makrohn), Johannes Sjölund (wulax) · OGA-BY 3.0, CC-BY-SA 3.0, GPL 2.0, GPL 3.0
+- `weapon/polearm/spear` — Pierre Vigier (pvigier), Johannes Sjölund (wulax), Inboxninja · CC-BY-SA 3.0
+- `head/heads/human/female` — bluecarrot16, Benjamin K. Smith (BenCreating), Stephen Challener (Redshrike) · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+- `feet/shoes` — JaidynReiman, bluecarrot16, Johannes Sjölund (wulax) · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+- `feet/shoes/basic/thin` — JaidynReiman, Joe White, Johannes Sjölund (wulax) · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+- `torso/clothes/robe` — Luke Mehl · CC-BY-SA 3.0, GPL 3.0
+- `torso/waist/belt_robe` — Johannes Sjölund (wulax), Matthew Krohn (makrohn) · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+- `hat/cloth/hijab` — thecilekli · CC0
+- `neck/amulet/cross` — bluecarrot16 · CC0
+- `weapon/magic/simple` — bluecarrot16, Dr. Jamgo · CC0
+- `hair/ponytail` — JaidynReiman, Manuel Riecke (MrBeast) · CC-BY-SA 3.0, GPL 3.0
+- `torso/armour/leather` — Johannes Sjölund (wulax), bluecarrot16, JaidynReiman · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+- `torso/armour/leather/female` — Michael Whitlock (bigbeargames), Matthew Krohn (makrohn), Johannes Sjölund (wulax), bluecarrot16, JaidynReiman · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+- `torso/armour/leather/teen` — Michael Whitlock (bigbeargames), Matthew Krohn (makrohn), Johannes Sjölund (wulax), bluecarrot16, JaidynReiman · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+- `cape/solid/fg` — bluecarrot16, JaidynReiman · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+- `cape/solid/bg` — Nila122, JaidynReiman · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+- `hat/pirate/cavalier` — bluecarrot16, JaidynReiman · OGA-BY 3.0
+- `quiver` — Johannes Sjölund (wulax) · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+- `weapon/ranged/bow/recurve` — Daniel Eddeland (daneeklu), gr3yh47, Johannes Sjölund (wulax), Pierre Vigier (pvigier) · CC-BY-SA 3.0
+- `head/heads/human/male_elderly` — Benjamin K. Smith (BenCreating), Eliza Wyatt (ElizaWy), Stephen Challener (Redshrike) · OGA-BY 3.0, CC-BY 3.0
+- `hair/long` — JaidynReiman, Manuel Riecke (MrBeast) · CC-BY-SA 3.0, GPL 3.0
+- `beards/beard/winter` — bluecarrot16 · CC0
+- `torso/waist/sash` — bluecarrot16, Nila122 · OGA-BY 3.0, GPL 2.0, GPL 3.0, CC-BY-SA 3.0
+- `hat/formal/crown` — DarkwallLKE, Charles Sanchez (CharlesGabriel) · CC-BY-SA 3.0, GPL 3.0
+
 ## 장비·스킬·UI 아이콘 (`assets/ui/icons.png`, `assets/ui/gear.png`, v128)
 Dungeon Crawl Stone Soup(https://github.com/crawl/crawl) `crawl-ref/source/rltiles`의 `item/`(무기·방어구·투구·방패·지팡이·반지·목걸이·책·물약·금화·보석·부적), `gui/spells`·`gui/invocations`·`gui/abilities`(스킬·특성 문양), `UNUSED/armour`(두건·철 장화·건틀릿) 타일을 골라 2배(작은 그림은 3배) 최근접 확대했습니다. `icons.png`는 `tools/apply_dcss_items.py`, 장비 기본 유형별 `gear.png`는 `tools/build_gear_kinds.py`로 만듭니다. 서클릿·티아라·띠·허리띠·열쇠는 DCSS에 없어 같은 양식으로 코드에서 그렸습니다(CC0).
 - 라이선스: CC0 1.0 (RLTiles 퍼블릭 도메인, 출처 표기 의무 없음 — 감사의 뜻으로 표기)
