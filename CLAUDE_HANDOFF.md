@@ -167,3 +167,8 @@ git pull --ff-only origin main
 - species 아래 블록의 `REACH`(근접 사거리 px)·`RANGE`(원거리 px) 표가 `FOE[type].reach/range`를 덮어씁니다. 종마다 값이 모두 다르고, 근접은 몸 반경+영웅 11px에 4~8px만 더한 "닿는 거리"입니다. 원거리 상한은 MOB_R(208).
 - 적 투사체는 `p.maxR`(쏜 몹의 사거리)까지만 날아갑니다. 근접 공격 예고 부채꼴 크기도 `foeReach(e)+14`로 실제 사거리에 맞춤.
 - SW 캐시 ashen-relic-v110
+
+## v114 룬워드·장비 스킬, 룬 아이콘
+- 장비 스킬 4종 추가(`defs.g_meteor/g_chain/g_nova/g_cry`, gear:1, X칸): 별똥 심판(무기 잉걸·심연·핏빛), 폭풍 사슬(무기 서약·서리·성소), 서리 장막(갑옷 서리·무덤·재), 전쟁의 함성(무기·갑옷·투구·보조 핏빛·서약). 여러 개를 끼면 `gearSkill()`이 GEAR_SLOTS 순서로 첫 장비 스킬을 씀.
+- 룬 아이콘은 `stones.png` 24~33칸을 DCSS 룬 타일로 교체(`demo/tools/apply_dcss_runes.py`, 원본 `demo/tools/dcss_runes/`). `generate_stones.py`를 다시 돌리면 룬이 예전 그림으로 돌아가니 그 뒤에 apply 스크립트를 실행할 것.
+- SW 캐시 ashen-relic-v114
