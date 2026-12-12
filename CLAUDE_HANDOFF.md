@@ -179,3 +179,5 @@ git pull --ff-only origin main
 - 자원 물약 `state.manaPots`(저장 `manaPots`, 새 게임 1개): 직업 자원에 따라 `resPot()`이 마나 물약(최대치 45%, 최소 150)·분노 물약(60%)·집중 물약(50%)으로 바뀜. `useManaPotion()`, 쿨 `manaPotCd` 6초(생명 물약과 별개), 키 2/O, HUD `#manaQuick`(생명 물약 버튼 위, 위치는 JS `place()`가 맞춤). 바닥 드롭 `type:'mana'`는 이제 즉시 회복이 아니라 물약 1개. 상점 `mpot`/`mpot5`.
 - 물약 회복률 `potRec` 옵션(8~25%, 허리띠·유물·반지·장갑, 부적 작은 3~6/큰 5~10) → `state.potRec`(최대 100), `potMul()`로 생명·자원 물약 회복량에 곱함. 캐릭터 창 '물약 회복률'.
 - 아이콘: icons.png 174 분노 물약(DCSS potion/orange), 175 집중 물약(potion/emerald). 마나는 기존 3번.
+
+- v134: 재화·재료 부족 공용 토스트 `lackToast(list,why,hint)`/`lackGold(need,why)`/`gNeed`/`diaNeed`(항목 `{n,need,have,u}`) → `topToast`(body 직속 `#topToast`, 모든 창 위, setTimeout으로 스스로 사라짐) + `SFX deny`. 부족할 때 버튼은 `disabled` 대신 `lk(ok,hard)`로 `data-lack`(흐리게 보이지만 눌러 보면 무엇이 얼마나 부족한지 안내). 창이 열려 있을 때 `say()`도 같은 맨 위 토스트로 비춤. 새 부족 지점은 `say('…부족')` 대신 `lackToast`를 쓸 것
