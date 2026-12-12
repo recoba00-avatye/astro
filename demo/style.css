@@ -993,3 +993,4 @@ body.in-title #xpLine,body.title-open #xpLine{display:none}
 .tile .ts s.on.rn{--g:22px;background-position:calc(var(--sx) * var(--g) * -1 - 5.5px) calc(var(--sy) * var(--g) * -1 - 5.5px),0 0}
 .tile .ts b{font-size:10px;line-height:1;color:#f0d890;text-shadow:0 0 4px #f0d890;margin-left:1px}
 .char-slot .tile .ts s,.charm-cell .tile .ts s{width:11px;height:11px}
+.forge-btn .up-risk{display:block;font-size:.78em;color:#ff9a7a;font-weight:400;margin-top:1px}
