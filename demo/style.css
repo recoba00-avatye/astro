@@ -1017,3 +1017,14 @@ body.in-title #xpLine,body.title-open #xpLine{display:none}
 /* v127 장비 기본 유형·에픽 */
 .ic-base{display:flex;flex-wrap:wrap;gap:3px;align-items:center;margin:1px 0 2px}.ic-base .kind{font-size:10px;color:#cdb78a;background:#2a2218;border:1px solid #5a4a33;border-radius:3px;padding:0 5px}.chip.imp{background:#2a2418;color:#e6d3a0;border-color:#6a5636}.affix.imp{color:#d8c491!important}
 .inventory-item[style*="c77dff"],[data-equipped][style*="c77dff"]{box-shadow:inset 0 0 10px #c77dff28}
+
+/* v130 아이템 비교: 장착 장비 카드를 옆에 */
+.pop-pair{display:flex;gap:10px;align-items:stretch;justify-content:center;width:100%;max-height:100%;min-height:0}
+.pop-pair>.pop-card{flex:0 1 340px;min-width:0;width:auto;max-height:min(100%,calc(100dvh - var(--sa-t,0px) - var(--sa-b,0px) - 24px));min-height:0;overflow:hidden}
+.pop-pair>.pop-card>.pop-body{overflow-y:auto}
+.eq-card{opacity:.96;border-style:solid}
+.eq-tag{position:absolute;top:-1px;right:10px;padding:2px 8px;font-size:10.5px;color:#1a140c;background:var(--rarity,#7b9dc1);border-radius:0 0 4px 4px;font-weight:700;z-index:1}
+.pop-acts button.cmp-btn{flex:0 0 auto!important;background:#1d2530!important;border-color:#4f6d8f!important;color:#b9d4f2!important}
+.pop-acts button.cmp-btn.on{background:#2a3a4e!important;border-color:#8fb4e0!important;color:#e4f0ff!important}
+@media (orientation:portrait){.pop-pair{gap:5px}.pop-pair>.pop-card{flex:1 1 0}.pop-pair .pop-body *{overflow-wrap:anywhere}.pop-pair .eq-tag{right:4px}.pop-pair .pop-body{font-size:92%;padding:8px!important}.pop-pair .pop-acts button{padding:6px 4px!important;font-size:10.5px!important}}
+.item-pop.cmp-on{grid-template-columns:minmax(0,1fr)}
