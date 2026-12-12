@@ -168,7 +168,9 @@ git pull --ff-only origin main
 - 적 투사체는 `p.maxR`(쏜 몹의 사거리)까지만 날아갑니다. 근접 공격 예고 부채꼴 크기도 `foeReach(e)+14`로 실제 사거리에 맞춤.
 - SW 캐시 ashen-relic-v110
 
-## v114 룬워드·장비 스킬, 룬 아이콘
+- 평타 사거리(v115): 근접(기사·야만용사)은 `meleeReach(e)` = 영웅 몸 11 + 적 몸 `foeBody(e)` + 무기 길이 `meleeGap`(기사 14, 야만용사 18) → 몸이 닿아야 적중. 대상 찾기 `nearestMelee(extra)`, 멀면 걸어가서 침(순간 전진 삭제). `attackRange`는 기사 34/야만용사 38(표시·기준값), 원거리는 힐러 144(4.5칸)·강령술사/원소술사 160(5칸)·궁수 192(6칸). 용병 창병은 근접 판정, 궁수 6칸·수녀 4.5칸
+
+## v118 룬워드·장비 스킬, 룬 아이콘
 - 장비 스킬 4종 추가(`defs.g_meteor/g_chain/g_nova/g_cry`, gear:1, X칸): 별똥 심판(무기 잉걸·심연·핏빛), 폭풍 사슬(무기 서약·서리·성소), 서리 장막(갑옷 서리·무덤·재), 전쟁의 함성(무기·갑옷·투구·보조 핏빛·서약). 여러 개를 끼면 `gearSkill()`이 GEAR_SLOTS 순서로 첫 장비 스킬을 씀.
 - 룬 아이콘은 `stones.png` 24~33칸을 DCSS 룬 타일로 교체(`demo/tools/apply_dcss_runes.py`, 원본 `demo/tools/dcss_runes/`). `generate_stones.py`를 다시 돌리면 룬이 예전 그림으로 돌아가니 그 뒤에 apply 스크립트를 실행할 것.
-- SW 캐시 ashen-relic-v114
+- SW 캐시 ashen-relic-v118
