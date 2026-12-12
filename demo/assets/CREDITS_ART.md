@@ -383,10 +383,11 @@ Universal LPC Spritesheet Character Generator(https://github.com/LiberatedPixelC
   - https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
   - https://opengameart.org/content/lpc-extended-weapon-animations
 
-## 장비·스킬·UI 아이콘 (`assets/ui/icons.png`)
-Flare(https://github.com/flareteam/flare-game) `mods/fantasycore/images/icons/icons.png`에서 골라 재배열했습니다 (토파즈·자수정은 색상 변환).
-- 라이선스: CC-BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)
-- 작가: Flare 아트 팀 — Clint Bellanger, Justin Nichol, Blarumyrran, Brandon Morris, Holly Daniel, Justin Jacobs, Jessica "Zeldyn" Cox, remaxim, rubberduck, Sarah Benalene, Scrittl, Stefan Beller 외 (Flare CREDITS.txt 참고)
+## 장비·스킬·UI 아이콘 (`assets/ui/icons.png`, `assets/ui/gear.png`, v128)
+Dungeon Crawl Stone Soup(https://github.com/crawl/crawl) `crawl-ref/source/rltiles`의 `item/`(무기·방어구·투구·방패·지팡이·반지·목걸이·책·물약·금화·보석·부적), `gui/spells`·`gui/invocations`·`gui/abilities`(스킬·특성 문양), `UNUSED/armour`(두건·철 장화·건틀릿) 타일을 골라 2배(작은 그림은 3배) 최근접 확대했습니다. `icons.png`는 `tools/apply_dcss_items.py`, 장비 기본 유형별 `gear.png`는 `tools/build_gear_kinds.py`로 만듭니다. 서클릿·티아라·띠·허리띠·열쇠는 DCSS에 없어 같은 양식으로 코드에서 그렸습니다(CC0).
+- 라이선스: CC0 1.0 (RLTiles 퍼블릭 도메인, 출처 표기 의무 없음 — 감사의 뜻으로 표기)
+- 작가: Dungeon Crawl Stone Soup 팀과 기여자, RLTiles
+- 이전(v127까지)에 쓰던 Flare 아이콘(CC-BY-SA 3.0, Clint Bellanger 외)은 `icons.png`에서 모두 교체되어 더 이상 쓰지 않습니다.
 
 ## 던전 바닥·벽·소품 (`assets/tiles/floors.png`, `walls.png`, `props.png`)
 Dungeon Crawl Stone Soup(https://github.com/crawl/crawl) `crawl-ref/source/rltiles/dngn`의 타일을 골라 채도·밝기를 맞추고 벽 윗면 테두리·그림자를 덧그렸습니다.
