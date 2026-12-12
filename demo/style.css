@@ -1028,3 +1028,12 @@ body.in-title #xpLine,body.title-open #xpLine{display:none}
 .pop-acts button.cmp-btn.on{background:#2a3a4e!important;border-color:#8fb4e0!important;color:#e4f0ff!important}
 @media (orientation:portrait){.pop-pair{gap:5px}.pop-pair>.pop-card{flex:1 1 0}.pop-pair .pop-body *{overflow-wrap:anywhere}.pop-pair .eq-tag{right:4px}.pop-pair .pop-body{font-size:92%;padding:8px!important}.pop-pair .pop-acts button{padding:6px 4px!important;font-size:10.5px!important}}
 .item-pop.cmp-on{grid-template-columns:minmax(0,1fr)}
+/* v131: 자원 물약 버튼 (생명 물약 위, 위치·크기는 app.js가 생명 물약 버튼에 맞춤) */
+.potion-quick.mana-quick{border-color:#4b78c8;background:radial-gradient(circle at 35% 30%,#6f96e0,#1d2f72 62%,#111526);box-shadow:0 0 10px #3c6fd050}
+.potion-quick.mana-quick b{border-color:#4b78c8;color:#cfe0ff;min-width:18px;height:18px;line-height:16px;font-size:10px}
+.potion-quick.mana-quick>span{width:26px;height:26px;background-size:416px 286px;background-position:-78px 0}
+.bag-items .mana-slot b{border-color:#4b78c8}
+.potion-quick.mana-quick.res-rage{border-color:#c8783b;background:radial-gradient(circle at 35% 30%,#e0a06f,#72391d 62%,#261711);box-shadow:0 0 10px #d0803c50}
+.potion-quick.mana-quick.res-rage b{border-color:#c8783b;color:#ffe0c4}
+.potion-quick.mana-quick.res-focus{border-color:#4ba86a;background:radial-gradient(circle at 35% 30%,#7fd09a,#1d5a33 62%,#112116);box-shadow:0 0 10px #3cd07050}
+.potion-quick.mana-quick.res-focus b{border-color:#4ba86a;color:#d4ffe0}

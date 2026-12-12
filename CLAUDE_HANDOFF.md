@@ -174,3 +174,8 @@ git pull --ff-only origin main
 - 장비 스킬 4종 추가(`defs.g_meteor/g_chain/g_nova/g_cry`, gear:1, X칸): 별똥 심판(무기 잉걸·심연·핏빛), 폭풍 사슬(무기 서약·서리·성소), 서리 장막(갑옷 서리·무덤·재), 전쟁의 함성(무기·갑옷·투구·보조 핏빛·서약). 여러 개를 끼면 `gearSkill()`이 GEAR_SLOTS 순서로 첫 장비 스킬을 씀.
 - 룬 아이콘은 `stones.png` 24~33칸을 DCSS 룬 타일로 교체(`demo/tools/apply_dcss_runes.py`, 원본 `demo/tools/dcss_runes/`). `generate_stones.py`를 다시 돌리면 룬이 예전 그림으로 돌아가니 그 뒤에 apply 스크립트를 실행할 것.
 - SW 캐시 ashen-relic-v118
+
+## v131 자원 물약 · 물약 회복률
+- 자원 물약 `state.manaPots`(저장 `manaPots`, 새 게임 1개): 직업 자원에 따라 `resPot()`이 마나 물약(최대치 45%, 최소 150)·분노 물약(60%)·집중 물약(50%)으로 바뀜. `useManaPotion()`, 쿨 `manaPotCd` 6초(생명 물약과 별개), 키 2/O, HUD `#manaQuick`(생명 물약 버튼 위, 위치는 JS `place()`가 맞춤). 바닥 드롭 `type:'mana'`는 이제 즉시 회복이 아니라 물약 1개. 상점 `mpot`/`mpot5`.
+- 물약 회복률 `potRec` 옵션(8~25%, 허리띠·유물·반지·장갑, 부적 작은 3~6/큰 5~10) → `state.potRec`(최대 100), `potMul()`로 생명·자원 물약 회복량에 곱함. 캐릭터 창 '물약 회복률'.
+- 아이콘: icons.png 174 분노 물약(DCSS potion/orange), 175 집중 물약(potion/emerald). 마나는 기존 3번.
