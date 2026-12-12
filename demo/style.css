@@ -936,3 +936,11 @@ body.in-title #xpLine,body.title-open #xpLine{display:none}
  .merc-hud span{min-width:64px!important}
  .merc-hud b{font-size:9.5px!important;white-space:nowrap}
 }
+/* v106 장비 스킬 칸 (X) */
+.skill.gear-skill{margin-left:6px;border-color:#8a63b8;background:linear-gradient(145deg,#3a2a4c,#17131c);box-shadow:inset 0 1px #c9a2ff33,0 0 8px #9b6cd933}
+.skill.gear-skill>b{color:#d4b8ff}
+.skill.gear-empty{opacity:.55;filter:grayscale(.5)}
+.skill.gear-empty:hover{transform:none}
+.skill-icon.gear-none{font-size:20px!important;color:#9c86b8;font-family:serif}
+.skill-icon.warp,.learned-skill-icon.warp{color:#c9a2ff}
+.tag.gsk{color:#d9c2ff;border-color:#7a5aa6}
