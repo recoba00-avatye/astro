@@ -994,3 +994,8 @@ body.in-title #xpLine,body.title-open #xpLine{display:none}
 .tile .ts b{font-size:10px;line-height:1;color:#f0d890;text-shadow:0 0 4px #f0d890;margin-left:1px}
 .char-slot .tile .ts s,.charm-cell .tile .ts s{width:11px;height:11px}
 .forge-btn .up-risk{display:block;font-size:.78em;color:#ff9a7a;font-weight:400;margin-top:1px}
+/* v125 랜덤 스탯 범위·등급 색: 한 줄 유지(줄바꿈 금지, 넘치면 말줄임) */
+.t-g{color:#ffd34d!important}.t-n{color:#74e07f!important}.t-l{color:#a39a8a!important}
+.rv{font-weight:inherit}.rng{font-size:.78em;color:#8e826e;font-weight:400;letter-spacing:-.2px}
+.ic-main .rng{display:none}.pop-body .ic-main .rng,.expanded .ic-main .rng{display:inline}
+.ic-main,.ic-detail .affix,[data-equipped] .affix,.gamble-result .affix{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
