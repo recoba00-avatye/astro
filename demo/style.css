@@ -983,3 +983,8 @@ body.in-title #xpLine,body.title-open #xpLine{display:none}
 #victoryInfo .vc-verdict{text-align:center;font-size:11.5px}
 .victory-card .gameover-actions button small{display:block;font-size:9.5px;opacity:.75;margin-top:2px}
 .victory-card .gameover-actions button.rec{background:#4a3818!important;border-color:#e1bf64!important;color:#ffe6a3!important;box-shadow:0 0 10px #d4ae4c55}
+/* v124 랜덤 스탯 범위·등급 색: 한 줄 유지(줄바꿈 금지, 넘치면 말줄임) */
+.t-g{color:#ffd34d!important}.t-n{color:#74e07f!important}.t-l{color:#a39a8a!important}
+.rv{font-weight:inherit}.rng{font-size:.78em;color:#8e826e;font-weight:400;letter-spacing:-.2px}
+.ic-main .rng{display:none}.pop-body .ic-main .rng,.expanded .ic-main .rng{display:inline}
+.ic-main,.ic-detail .affix,[data-equipped] .affix,.gamble-result .affix{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
