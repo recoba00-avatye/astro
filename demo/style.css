@@ -886,6 +886,18 @@ body.in-title #xpLine,body.title-open #xpLine{display:none}
 .char-stats .cs span{font-size:10px;color:#93876f;white-space:nowrap}
 .char-stats .cs b{font-size:11.5px;color:#e9dcc0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .inv-pane.camp-body,.inv-col.camp-body{padding:0}
+/* v99 부적 전용 칸 · 가방 확장 */
+.charm-box{margin:0 0 10px;padding:8px;background:#14110e;border:1px solid #3e4a66;border-radius:4px}
+.charm-head{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}.charm-head b{color:#9fbcf5;font-size:12px}.charm-head span{color:#8a8070;font-size:10px}
+.charm-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+.charm-cell{position:relative;display:grid;place-items:center;aspect-ratio:1;min-height:38px;background:#171512;border:1px dashed #3a4560;border-top:2px solid var(--rarity,#3a4560)}
+.charm-cell.filled{border-style:solid;border-color:#4d5f88;border-top-color:var(--rarity);box-shadow:inset 0 0 10px #6f9ff033;cursor:pointer}
+.charm-cell .tile-empty{font-size:9px;color:#4f5a72}
+.charm-cell>*{max-width:100%}
+.inventory-item.charm-idle{opacity:.82}.inventory-item .charm-off{color:#d9a35a!important}
+.bag-expand{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 0;padding:8px 10px;background:#1d1812;border:1px solid #6b5532;border-radius:4px;color:#cdb98d;font-size:11px}
+.bag-expand b{color:#ffd77a}.bag-expand button{padding:6px 10px;background:#3a2c14;border:1px solid #b8913f;color:#ffe2a0;font-size:11px;cursor:pointer}.bag-expand button:disabled{opacity:.45;cursor:default}
+@media(max-width:760px),(max-height:560px) and (pointer:coarse){.charm-row{gap:3px}.charm-cell{min-height:30px}.charm-head span{font-size:9px}.bag-expand{font-size:10px;padding:6px 8px}}
 /* v98 길잡이 칩 · 성장 반응 */
 .next-guide{position:absolute;z-index:6;left:12px;top:72px;display:flex;align-items:center;gap:7px;max-width:290px;padding:4px 9px 4px 6px;background:#16110bd9;border:1px solid #6d5532;border-left:3px solid #e0b765;color:#ead49e;font:inherit;text-align:left;cursor:default;touch-action:manipulation;pointer-events:auto;box-shadow:0 2px 8px #0008}
 .next-guide.act{cursor:pointer}
