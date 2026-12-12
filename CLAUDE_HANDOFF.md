@@ -147,3 +147,5 @@ git pull --ff-only origin main
 - 그리기: 쌓인 조각은 바닥 층(`drawDebris(true)`, drawHazards 다음), 날아가는 조각은 불꽃과 같은 층(`drawDebris(false)`). 층 이동·마을 이동 때 비움. 디버그 `__game.dbg.chips`.
 - SW 캐시 ashen-relic-v86
 - v86b: 원거리 평타가 공격 속도보다 애니가 길면 타격 프레임 전에 다음 평타가 애니를 다시 시작해 피해가 통째로 사라지던 버그 수정. `PixelChar.play(name,{rate})`로 애니 재생 배속을 받고(원거리 평타는 공속에 맞춰 배속), 다른 동작으로 끊길 때 아직 안 나간 `onHit`은 즉시 발동(사망 제외). SW 캐시 ashen-relic-v86b
+
+- v99: 가방 칸 `BAG`(let, 기본 `BAG_BASE=50`, `BAG_STEP=5`씩 `BAG_MAX=100`까지) 확장 `buyBag`/`bagCost`(600G×1.5^단계, 10G 반올림), 가방 창 하단 `#bagExpand`와 야영지 상인 `SHOP`의 `bag`. 부적 전용 칸 `charms`(8칸, `CHARM_SLOTS`) `charmPut`/`charmTake`/`charmSell`/`renderCharmSlots`(`#charmSlots`), `recalcEquipment`는 `charms`만 합산. 저장 키 `bagCap`·`charms`, 이전 저장은 가방의 부적 중 판매가 높은 8개를 부적 칸으로 자동 이동
