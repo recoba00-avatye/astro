@@ -999,6 +999,20 @@ body.in-title #xpLine,body.title-open #xpLine{display:none}
 .rv{font-weight:inherit}.rng{font-size:.78em;color:#8e826e;font-weight:400;letter-spacing:-.2px}
 .ic-main .rng{display:none}.pop-body .ic-main .rng,.expanded .ic-main .rng{display:inline}
 .ic-main,.ic-detail .affix,[data-equipped] .affix,.gamble-result .affix{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+/* v128 이벤트 던전 5단계 · 다이아 */
+.sp-tier-legend{display:flex;flex-wrap:wrap;gap:4px 10px;margin:4px 0 8px;padding:6px 8px;border:1px solid #3a3226;background:rgba(20,16,12,.6);font-size:11px;color:#cbbfa6}
+.sp-tier-legend b{color:#e8c26a}.sp-tier-legend small{flex-basis:100%;color:#8f8472}
+.sp-row>span{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.sp-tiers{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.sp-tiers button{min-width:46px;padding:3px 6px;display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.sp-tiers button b{font-size:12px}.sp-tiers button small{font-size:10px}
+.sp-tiers button.clr{border-color:#7ee07e}
+.sp-buy{display:inline;padding:1px 6px;margin-left:4px;font-size:11px}
+.camp-row span.sp-tiers{flex-direction:row!important;flex-wrap:wrap;gap:4px!important}
+.camp-row .sp-tiers button{flex:1 1 0;min-width:34px!important;max-width:96px;padding:3px 4px!important;display:flex;flex-direction:column;align-items:center}
+.camp-row .sp-tiers button small{font-size:9.5px!important}
+.camp-row .sp-buy{padding:1px 6px!important;min-width:0}
 /* v127 장비 기본 유형·에픽 */
 .ic-base{display:flex;flex-wrap:wrap;gap:3px;align-items:center;margin:1px 0 2px}.ic-base .kind{font-size:10px;color:#cdb78a;background:#2a2218;border:1px solid #5a4a33;border-radius:3px;padding:0 5px}.chip.imp{background:#2a2418;color:#e6d3a0;border-color:#6a5636}.affix.imp{color:#d8c491!important}
 .inventory-item[style*="c77dff"],[data-equipped][style*="c77dff"]{box-shadow:inset 0 0 10px #c77dff28}
