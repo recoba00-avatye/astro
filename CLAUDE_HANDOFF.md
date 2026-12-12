@@ -162,3 +162,8 @@ git pull --ff-only origin main
 - 스프라이트 합성 스크립트: `demo/tools/lpc_monsters/`. 챕터별 등장 풀은 블록 안 `add` 배열.
 - QA: `?debug`에서 `__game.v109.spawnEnemy(type,false,{x,y})`
 - SW 캐시 ashen-relic-v109
+
+## v110 몬스터별 공격 거리
+- species 아래 블록의 `REACH`(근접 사거리 px)·`RANGE`(원거리 px) 표가 `FOE[type].reach/range`를 덮어씁니다. 종마다 값이 모두 다르고, 근접은 몸 반경+영웅 11px에 4~8px만 더한 "닿는 거리"입니다. 원거리 상한은 MOB_R(208).
+- 적 투사체는 `p.maxR`(쏜 몹의 사거리)까지만 날아갑니다. 근접 공격 예고 부채꼴 크기도 `foeReach(e)+14`로 실제 사거리에 맞춤.
+- SW 캐시 ashen-relic-v110
