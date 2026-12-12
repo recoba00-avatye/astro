@@ -54,6 +54,8 @@ MAP = {
     5: I + 'misc/misc_box_of_beasts.png',
     6: I + 'gem/tomb_found_whole.png', 7: I + 'gem/shoals_found_whole.png', 8: I + 'gem/snake_found_whole.png',
     9: I + 'gem/orc_found_whole.png', 10: I + 'gem/depths_found_whole.png',
+    # v131: 자원 물약 (분노 = 주황, 집중 = 초록; 마나는 3번 파란 물약)
+    174: I + 'potion/orange.png', 175: I + 'potion/emerald.png',
 }
 G = {
     54: [W + f for f in ('long_sword1', 'long_sword2', 'falchion1', 'mace1', 'mace2', 'hammer1', 'flail1', 'morningstar1',
