@@ -233,6 +233,156 @@ Universal LPC Spritesheet Character Generator(https://github.com/LiberatedPixelC
   - https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
   - https://opengameart.org/content/lpc-extended-weapon-animations
 
+## v109 신규 몬스터 12종 (`assets/monsters/{berserk,assassin,minotaur,frostwitch,storm,lich,shieldguard,brute,bulwark,shaman,warcrier,necro}`)
+같은 Universal LPC Spritesheet Character Generator 레이어를 `demo/tools/lpc_monsters/`의 스크립트로 합성하고 색을 바꿨습니다(CC-BY-SA 3.0 / GPL 3.0 등 원 라이선스 그대로, 수정본도 같은 조건으로 배포). 사용한 레이어:
+
+- `arms/armour/plate/male` — Michael Whitlock (bigbeargames), Matthew Krohn (makrohn), Johannes Sjölund (wulax), bluecarrot16, JaidynReiman · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  - https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+  - http://opengameart.org/content/lpc-clothing-updates
+- `body/bodies/female` — Benjamin K. Smith (BenCreating), bluecarrot16, TheraHedwig, Evert, MuffinElZangano, Durrani, Pierre Vigier (pvigier), ElizaWy, Matthew Krohn (makrohn), Johannes Sjölund (wulax), Stephen Challener (Redshrike) · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  - https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+  - https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+  - https://opengameart.org/content/lpc-ladies
+  - https://opengameart.org/content/lpc-7-womens-shirts
+  - https://opengameart.org/content/lpc-jump-expanded
+  - https://opengameart.org/content/lpc-be-seated
+  - https://opengameart.org/content/lpc-revised-character-basics
+  - https://gitlab.com/vagabondgame/lpc-characters
+  - https://opengameart.org/content/lpc-male-jumping-animation-by-durrani
+  - https://opengameart.org/content/lpc-runcycle-and-diagonal-walkcycle
+- `body/bodies/male` — bluecarrot16, JaidynReiman, Benjamin K. Smith (BenCreating), Evert, Eliza Wyatt (ElizaWy), TheraHedwig, MuffinElZangano, Durrani, Johannes Sjölund (wulax), Stephen Challener (Redshrike) · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  - https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+  - https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+  - https://opengameart.org/content/lpc-male-jumping-animation-by-durrani
+  - https://opengameart.org/content/lpc-runcycle-and-diagonal-walkcycle
+  - https://opengameart.org/content/lpc-revised-character-basics
+  - https://opengameart.org/content/lpc-be-seated
+  - https://opengameart.org/content/lpc-runcycle-for-male-muscular-and-pregnant-character-bases-with-modular-heads
+  - https://opengameart.org/content/lpc-jump-expanded
+  - https://opengameart.org/content/lpc-character-bases
+- `body/bodies/muscular` — bluecarrot16, JaidynReiman, Evert, TheraHedwig, MuffinElZangano, Durrani, Sander Frenken (castelonia), Benjamin K. Smith (BenCreating), Eliza Wyatt (ElizaWy), dalonedrau, Stephen Challener (Redshrike) · CC-BY-SA 3.0, GPL 3.0
+  - https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+  - https://opengameart.org/content/lpc-barbarian-sprite-base
+  - https://opengameart.org/content/lpc-muscular-swing-animation
+  - https://opengameart.org/content/lpc-muscular-hurt-animation
+  - https://opengameart.org/content/lpc-jump-expanded
+  - https://opengameart.org/content/lpc-revised-character-basics
+  - https://opengameart.org/content/lpc-be-seated
+  - https://opengameart.org/content/lpc-jump-expanded
+  - https://opengameart.org/content/lpc-character-bases
+  - https://opengameart.org/content/lpc-male-jumping-animation-by-durrani
+- `body/bodies/skeleton` — bluecarrot16, Napsio, JaidynReiman, Johannes Sjölund (wulax), Stephen Challener (Redshrike) · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  - https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+  - https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+  - https://opengameart.org/content/lpc-skeleton
+  - https://opengameart.org/content/lpc-character-bases
+- `cape/solid/bg` — Nila122, JaidynReiman · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  - https://opengameart.org/content/lpc-curly-hair-elven-ears-white-cape-with-blue-trim-and-more
+  - https://opengameart.org/content/lpc-roman-armor
+- `cape/solid/fg` — bluecarrot16, JaidynReiman · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  - https://opengameart.org/content/lpc-curly-hair-elven-ears-white-cape-with-blue-trim-and-more
+  - https://opengameart.org/content/lpc-roman-armor
+  - http://opengameart.org/content/lpc-clothing-updates
+- `cape/tattered/bg` — Nila122, JaidynReiman · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  - https://opengameart.org/content/lpc-curly-hair-elven-ears-white-cape-with-blue-trim-and-more
+  - https://opengameart.org/content/lpc-roman-armor
+- `cape/tattered/fg` — Nila122, JaidynReiman · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  - https://opengameart.org/content/lpc-curly-hair-elven-ears-white-cape-with-blue-trim-and-more
+  - https://opengameart.org/content/lpc-roman-armor
+- `feet/armour/plate` — Matthew Krohn (makrohn), Johannes Sjölund (wulax) · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  - https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+- `feet/boots/basic` — JaidynReiman, bluecarrot16, Nila122 · OGA-BY 3.0, CC-BY-SA 3.0, GPL 2.0, GPL 3.0
+  - https://opengameart.org/content/lpc-clothes-and-hair
+  - https://opengameart.org/content/lpc-expanded-socks-shoes
+- `hat/cloth/hood` — Johannes Sjölund (wulax), JaidynReiman · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  - https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+  - https://opengameart.org/content/lpc-expanded-hats-facial-helmets
+- `hat/helmet/greathelm` — bluecarrot16 · OGA-BY 3.0, CC-BY 3.0, CC-BY 4.0, GPL 2.0, GPL 3.0
+  - https://opengameart.org/content/lpc-helmets
+  - https://opengameart.org/content/lpc-expanded-hats-facial-helmets
+- `hat/helmet/horned` — bluecarrot16, Shaun Williams, Matthew Krohn (makrohn), Johannes Sjölund (wulax), Sander Frenken (castelonia) · CC-BY-SA 3.0, GPL 3.0
+  - https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+  - https://opengameart.org/content/lpc-full-plate-golden-armor
+  - https://opengameart.org/content/lpc-full-plate-golden-armor-0
+  - https://opengameart.org/content/lpc-helmets-mega-pack
+  - https://opengameart.org/content/lpc-expanded-hats-facial-helmets
+- `hat/magic/wizard` — Michael Whitlock (bigbeargames), Tuomo Untinen (reemax), JaidynReiman · CC-BY-SA 3.0, GPL 2.0, GPL 3.0
+  - https://opengameart.org/content/lpc-items-and-game-effects
+  - https://opengameart.org/content/lpc-pointed-hats
+  - https://opengameart.org/content/lpc-expanded-hats-facial-helmets
+- `head/heads/boarman` — Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu) · CC-BY 3.0, GPL 2.0
+  - https://opengameart.org/content/lpc-style-farm-animals
+  - https://opengameart.org/content/lpc-wild-boar
+  - https://opengameart.org/content/lpc-boarman
+- `head/heads/frankenstein` — Stephen Challener (Redshrike), bluecarrot16 · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  - https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+  - https://opengameart.org/content/lpc-folk
+- `head/heads/goblin/child` — bluecarrot16, Stephen Challener (Redshrike), William.Thomsponj · OGA-BY 3.0, CC-BY 4.0, GPL 2.0, GPL 3.0
+  - https://opengameart.org/content/lpc-goblin
+  - https://opengameart.org/content/lpc-folk
+- `head/heads/human/female` — bluecarrot16, Benjamin K. Smith (BenCreating), Stephen Challener (Redshrike) · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  - https://opengameart.org/content/
+  - https://opengameart.org/content/lpc-character-bases
+- `head/heads/human/male` — bluecarrot16, Benjamin K. Smith (BenCreating), Stephen Challener (Redshrike) · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  - https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+  - https://opengameart.org/content/lpc-character-bases
+- `head/heads/lizard/female` — bluecarrot16, Benjamin K. Smith (BenCreating), Nila122 · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  - https://opengameart.org/content/drakes-and-lizardfolk
+  - https://opengameart.org/content/lpc-character-bases
+- `head/heads/minotaur` — Evert, Nila122, Daniel Eddeland (daneeklu) · CC-BY-SA 3.0, GPL 3.0
+  - https://opengameart.org/content/lpc-style-farm-animals
+  - https://opengameart.org/content/lpc-lizard-headgear
+  - https://opengameart.org/content/lpc-faun-and-minotaur
+- `head/heads/troll/child` — bluecarrot16, AntumDeluge, Tuomo Untinen (reemax) · CC-BY 3.0
+  - https://opengameart.org/content/musclemanogreminotaur
+  - https://opengameart.org/content/trolls-0
+  - https://opengameart.org/content/lpc-folk
+- `head/heads/vampire` — Stephen Challener (Redshrike), bluecarrot16 · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  - https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+  - https://opengameart.org/content/lpc-folk
+- `legs/armour/plate` — bluecarrot16, JaidynReiman, Michael Whitlock (bigbeargames), Matthew Krohn (makrohn), Johannes Sjölund (wulax) · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  - https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+- `legs/pants/pregnant` — bluecarrot16, ElizaWy, JaidynReiman, Joe White, Matthew Krohn (makrohn), Johannes Sjölund (wulax), Stephen Challener (Redshrike) · CC-BY-SA 3.0, GPL 3.0
+  - https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+  - https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+  - https://opengameart.org/content/lpc-pregnancy-bases-maternity-wear
+  - http://opengameart.org/content/lpc-clothing-updates
+- `legs/skirts/plain` — bluecarrot16, Pierre Vigier (pvigier), Johannes Sjölund (wulax), Ahmad3366, JaidynReiman · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  - https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+- `shield/kite` — DarkwallLKE, Tuomo Untinen (reemax), Michael Whitlock (bigbeargames) · CC-BY-SA 3.0, GPL 2.0, GPL 3.0
+  - https://opengameart.org/content/lpc-kite-shield
+  - https://opengameart.org/content/lpc-shields-pack
+- `shield/scutum` — bluecarrot16, Sander Frenken (castelonia) · OGA-BY 3.0
+  - https://opengameart.org/content/lpc-shields
+- `torso/armour/leather` — Johannes Sjölund (wulax), bluecarrot16, JaidynReiman · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  - https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+  - https://opengameart.org/content/lpc-clothing-updates
+  - https://opengameart.org/content/lpc-expanded-armor
+- `torso/armour/plate/male` — Napsio (Vitruvian Studio), JaidynReiman, bluecarrot16, Michael Whitlock (bigbeargames), Johannes Sjölund (wulax) · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  - https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+  - https://opengameart.org/content/lpc-combat-armor-for-women
+- `torso/clothes/longsleeve/longsleeve/male` — JaidynReiman, Johannes Sjölund (wulax) · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  - https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+  - http://opengameart.org/content/lpc-clothing-updates
+  - https://opengameart.org/content/lpc-revised-character-basics
+  - https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing
+  - https://opengameart.org/content/lpc-expanded-sit-run-jump-more
+  - https://opengameart.org/content/lpc-expanded-simple-shirts
+- `torso/clothes/robe` — Luke Mehl · CC-BY-SA 3.0, GPL 3.0
+  - https://opengameart.org/content/female-mage-clothing-set
+- `weapon/blunt/mace` — Johannes Sjölund (wulax), bluecarrot16 · OGA-BY 3.0, CC-BY-SA 3.0
+  - https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+  - https://opengameart.org/content/lpc-extended-weapon-animations
+- `weapon/blunt/waraxe` — Benjamin K. Smith (BenCreating), bluecarrot16, Sander Frenken (castelonia) · CC-BY-SA 3.0, GPL 3.0
+  - https://opengameart.org/content/lpc-medieval-weapons
+- `weapon/magic/simple` — bluecarrot16, Dr. Jamgo · CC0
+  - https://opengameart.org/content/lpc-simple-staff
+- `weapon/polearm/halberd` — Benjamin K. Smith (BenCreating), bluecarrot16, Sander Frenken (castelonia) · CC-BY-SA 3.0, GPL 3.0
+  - https://opengameart.org/content/lpc-medieval-weapons
+- `weapon/sword/dagger` — bluecarrot16, Johannes Sjölund (wulax), Matthew Krohn (makrohn) · OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  - https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+  - https://opengameart.org/content/lpc-extended-weapon-animations
+
 ## 장비·스킬·UI 아이콘 (`assets/ui/icons.png`)
 Flare(https://github.com/flareteam/flare-game) `mods/fantasycore/images/icons/icons.png`에서 골라 재배열했습니다 (토파즈·자수정은 색상 변환).
 - 라이선스: CC-BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)

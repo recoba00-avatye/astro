@@ -151,3 +151,14 @@ git pull --ff-only origin main
 - v86b: 원거리 평타가 공격 속도보다 애니가 길면 타격 프레임 전에 다음 평타가 애니를 다시 시작해 피해가 통째로 사라지던 버그 수정. `PixelChar.play(name,{rate})`로 애니 재생 배속을 받고(원거리 평타는 공속에 맞춰 배속), 다른 동작으로 끊길 때 아직 안 나간 `onHit`은 즉시 발동(사망 제외). SW 캐시 ashen-relic-v86b
 
 - v99: 가방 칸 `BAG`(let, 기본 `BAG_BASE=50`, `BAG_STEP=5`씩 `BAG_MAX=100`까지) 확장 `buyBag`/`bagCost`(600G×1.5^단계, 10G 반올림), 가방 창 하단 `#bagExpand`와 야영지 상인 `SHOP`의 `bag`. 부적 전용 칸 `charms`(8칸, `CHARM_SLOTS`) `charmPut`/`charmTake`/`charmSell`/`renderCharmSlots`(`#charmSlots`), `recalcEquipment`는 `charms`만 합산. 저장 키 `bagCap`·`charms`, 이전 저장은 가방의 부적 중 판매가 높은 8개를 부적 칸으로 자동 이동
+
+## v109 역할별 신규 몬스터 12종
+- `app.js` species 정의 바로 아래 블록. `FOE[type].cls`(assault/magic/tank/support)가 체력바 아이콘(`roleUi(e)`)과 새 AI(`foeAI`)를 켭니다. 기본 근접 로직은 role:'melee', 마법형은 role:'magic', 지원형은 role:'support'.
+- 공격형: 트롤 광전사 berserk(도약 강타·체력 50% 광폭), 그림자 암살자 assassin(은신·뒤로 순간이동), 미노타우로스 돌격병 minotaur(예고선 뒤 돌진·넉백)
+- 마법형: 서리 마녀 frostwitch(얼음 3갈래·둔화), 뇌전 도마뱀 술사 storm(예고선 번개), 운석 리치 lich(원형 예고 운석)
+- 방어형: 방패 수호병 shieldguard(공격 직전·직후 외에는 피해 70% 막음), 시체 거인 brute(경직·밀림 면역, 근접 가시 반사), 철벽 기사 bulwark(자신·주변 아군 3초 결계 75% 감소)
+- 지원형: 고블린 치유사 shaman(가장 다친 아군 22% 회복), 멧돼지 고함꾼 warcrier(아군 5초 이속·공속·피해 증가), 흡혈 강령술사 necro(해골 2기 소환, 최대 4)
+- 몹 공격 사거리는 모두 MOB_R(6.5칸=208px) 이하. 받는 피해 조정은 `harm`의 `foeGuard`, 지속 효과는 `foeTick`, 오라는 `drawFoeAura`, 반투명은 `e.veil`.
+- 스프라이트 합성 스크립트: `demo/tools/lpc_monsters/`. 챕터별 등장 풀은 블록 안 `add` 배열.
+- QA: `?debug`에서 `__game.v109.spawnEnemy(type,false,{x,y})`
+- SW 캐시 ashen-relic-v109
