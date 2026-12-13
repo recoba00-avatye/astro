@@ -66,6 +66,8 @@
 
 - v98: 길잡이 칩 `#nextGuide`(`guideNow`/`guideTick`, 0.5초마다 갱신): 사망 후 장비 교체·강화 권유 → 상향 장비 → 남은 포인트 → 현상금 수령 → (마을) 던전 이어하기 / (던전) 보스·계단·정화+퀘스트 진행. 성장 반응: `spendAttr`/`invest`/`openTree`/`closeTree`를 같은 블록에서 감싸 변화량 떠오르는 글자(`growFloat`)·하단 배너·능력치 ▲ 표시, 창 닫을 때 `say` 요약. QA `__game.grow`(pts/lv/death/guide)
 
+- v138 거너(`gunner`, 은빛 총잡이): `CLASSES.gunner.gun`이면 평타가 `gunBasic`(히트스캔). 총은 스프라이트에 없고 `drawHeroGun`이 손 위치표 `GUN_HAND`(LPC 석궁 레이어 중심, `tools/lpc_mercs/gunner.py`로 재생성)에 `GUN_ART` 도트 권총을 그림. 반동 `gun.kick`·`withGunRecoil`, 탄피 `gunShells`(바닥 튕김·'shell' 효과음), 예광탄 `gunTr`, 연기 `gunSmoke`, 수류탄 `gunNades`. 스킬 kind `shot/nade/tumble/burst`는 `gunKinds`, 룬은 `GUN_RUNE`. 초상화는 사용자가 준 그림(`assets/portraits/gunner.jpg`)
+
 ## 현재 제약/미완료
 
 - 가방, 장비, 물약, 습득 스킬·슬롯, 레벨/XP/기본 공격력/최대 HP는 `localStorage` 키 `ashen-relic-save-v1`에 저장됩니다(변경 시·5초마다·페이지 숨김 시). “다시 시작”은 저장도 초기화합니다. 스킬 자동/수동 설정은 아직 저장하지 않습니다.
@@ -196,3 +198,11 @@ git pull --ff-only origin main
 - app.js 끝 IIFE가 `#hudDock`을 만들고 `#treeOpen #campOpen #soundBtn #pauseBtn #settingsBtn #installBtn`을 메뉴로 옮김(이벤트는 id에 붙어 있어 그대로 동작). 0.5초마다 특성 포인트 → ☰ 빨간 숫자, `.floor-label` 앞 두 토막 → 미니맵 캡션
 - 측정: PC 1280 69.7→8.0%, 1920 48.2→4.5%, 세로 28.0→21.7%, 가로 33.9→24.2% (조사·전후 그림은 project-files/v137)
 - SW 캐시 ashen-relic-v137
+
+## v138 UI 개선 (가방·미니맵·직업 선택·보스층)
+- 모두 app.js 메인 IIFE 끝 `v138 UI` 블록에서 기존 함수를 감싸는 방식(`renderInventory`/`renderMinimap`/`floorBanner`/`SFX.play` 래핑, `openClassSelect` 교체). CSS는 style.css 끝 `v138` 블록
+- 가방: `#bagFloat`(.inv-col 안 sticky bottom)에 `#equipBestBtn`(일괄 장착)·`#sellWorseBtn`(일괄 분해 = 장착보다 나쁜 장비 금화 처리, 두 번 눌러 확정)을 옮김
+- 미니맵: 계단 뱃지(열림 파랑 ▼ 맥동 / 잠김 🔒), 보스·수호자 뱃지(빨강 ☠ 맥동). 캡션 `.map-cap` 대신 `.map-info`(난이도 칩 · 일반 던전 n/4 / 보스 던전 / 특수 던전 · 위치 · 퀘스트 진행)
+- 직업 선택: 왼쪽 초상 명단 + 오른쪽 상세(큰 초상·태그·설명·생명/공격/방어 막대·시작 스킬) → '…(으)로 시작'. `CLASSES`에서 자동 생성되므로 새 직업도 그대로 나옴
+- 보스층 진입: `#bossFloorAlert` 딤드 + 경고 테이프 + "⚠ 보스 던전 ⚠" 3.2초(누르면 닫힘, `bannerHold`로 정지) + Web Audio 사이렌 `siren()`(음악 잠시 낮춤). 보스 출현('boss' 효과음) 때 짧은 사이렌 한 번 더
+- QA `?debug` → `__game.v138`. SW 캐시 ashen-relic-v138
