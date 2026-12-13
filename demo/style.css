@@ -1215,3 +1215,102 @@ button[data-lack]{opacity:.5;cursor:not-allowed}
 .cine.lore .cine-skip,.cine.talking .cine-skip{display:block}
 .cine.done .cine-skip,.cine.done .cine-hint{display:none}
 @media(max-height:500px),(max-width:520px){.cine-lines p{font-size:13px;line-height:1.65}.cine-stage{min-height:110px}}
+/* ===== v138: 가방 하단 플로팅 버튼, 미니맵 정보줄, 직업 선택창, 보스층 경고 ===== */
+/* 가방: 목록 하단에 떠 있는 일괄 장착 · 일괄 분해 */
+.bag-float{position:sticky;bottom:0;z-index:5;display:flex;gap:8px;justify-content:flex-end;margin:10px -2px 0;padding:10px 4px calc(6px + var(--sa-b,0px));background:linear-gradient(180deg,#0e0c0a00,#0e0c0ae6 34%,#0e0c0a);pointer-events:none}
+.bag-float>button{pointer-events:auto;position:static!important;flex:1 1 0;max-width:220px;min-height:42px;margin:0!important;display:flex!important;align-items:center;justify-content:center;gap:8px;padding:0 14px!important;border-radius:8px!important;font-weight:700!important;font-size:13px!important;line-height:1!important;letter-spacing:.02em;cursor:pointer;touch-action:manipulation;box-shadow:0 4px 14px #000c,inset 0 1px 0 #ffffff1c!important;transition:transform .08s,filter .15s}
+.bag-float>button:active{transform:translateY(1px) scale(.98)}
+.bag-float>button i{font-style:normal;min-width:22px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:10px;font:700 11px/20px 'DM Mono',monospace;text-align:center;background:#0006}
+.bag-float>#equipBestBtn{background:linear-gradient(180deg,#3f7d3a,#28552a)!important;border:1px solid #8fd37f!important;color:#f0ffe6!important}
+.bag-float>#sellWorseBtn{background:linear-gradient(180deg,#7a3a26,#4e2418)!important;border:1px solid #e08a5c!important;color:#ffe9dc!important}
+.bag-float>#sellWorseBtn[data-armed]{background:linear-gradient(180deg,#b5452a,#7a2616)!important;border-color:#ffc08a!important;animation:bfArm .5s ease-in-out infinite alternate}
+.bag-float>button:disabled{filter:grayscale(.85) brightness(.6);box-shadow:none!important;cursor:default}
+@keyframes bfArm{to{filter:brightness(1.25)}}
+@media (max-width:760px){.bag-float{gap:6px}.bag-float>button{min-height:46px;font-size:13.5px!important;max-width:none}}
+
+/* 미니맵 정보줄: 난이도 · 던전 종류 · 위치 · 퀘스트 */
+.game-frame>.map-panel .map-cap{display:none!important}
+.map-info{padding:3px 1px 1px;display:grid;gap:2px;text-align:center}
+.map-info .mi-row{display:flex;gap:3px;justify-content:center;flex-wrap:wrap}
+.mi-chip{display:inline-block;padding:1px 5px;border-radius:3px;font-weight:700;font-size:9px;line-height:1.45;white-space:nowrap;border:1px solid #0000}
+.mi-chip.diff{background:#3a3226;color:#ead49e;border-color:#6b5636}
+.mi-chip.diff.d1{background:#2f2a4a;color:#c9c2ff;border-color:#6a62b0}
+.mi-chip.diff.d2{background:#4a1f1b;color:#ffb3a3;border-color:#a8443a}
+.mi-chip.diff.d3{background:#3a1240;color:#f0a8ff;border-color:#9a3ab0}
+.mi-chip.norm{background:#1d2c3e;color:#a9cdff;border-color:#3d6596}
+.mi-chip.boss{background:#5a1712;color:#ffd6a0;border-color:#d0493a;animation:miBoss 1s ease-in-out infinite alternate}
+.mi-chip.sp{background:#2b3a1d;color:#cbeea0;border-color:#6f9a45}
+.mi-chip.town{background:#2f2616;color:#f3d48a;border-color:#7d6436}.mi-chip.safe{background:#1d3324;color:#a9e6b5;border-color:#3f7d50}
+@keyframes miBoss{to{box-shadow:0 0 6px #ff5a3a99}}
+.map-info .mi-loc{font-size:9px;line-height:1.3;color:#cdb98d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.map-info .mi-quest{font-size:9px;line-height:1.3;color:#e8c26a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.map-info .mi-quest.done{color:#9fe3a0}
+
+/* 직업 선택창 */
+.class-modal.cs2{place-items:center;padding:calc(10px + var(--sa-t,0px)) 10px calc(10px + var(--sa-b,0px))}
+.cs-card{width:min(880px,96vw)!important;max-width:none!important;max-height:94vh;display:flex;flex-direction:column;gap:10px;padding:16px 18px!important;box-sizing:border-box;overflow:hidden;text-align:left}
+.cs-head{text-align:center}.cs-head h2{margin:4px 0 0;font-size:18px}
+.cs-body{display:grid;grid-template-columns:repeat(var(--n,1),1fr);gap:12px;min-height:0;grid-template-columns:200px 1fr}
+.cs-roster{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start;overflow:auto}
+.cs-pick{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px;background:#17130f;border:1px solid #4a3c28;border-radius:8px;color:#cdb98d;cursor:pointer;touch-action:manipulation;transition:border-color .15s,background .15s}
+.cs-pick .cs-face{width:100%;aspect-ratio:1;border-radius:6px;background:#000 center/cover;filter:grayscale(.55) brightness(.75);transition:filter .15s}
+.cs-pick b{font-size:11px;font-weight:700}
+.cs-pick:hover .cs-face{filter:none}
+.cs-pick.on{background:#2a2014;border-color:#e8c66a;color:#f4dc9c;box-shadow:0 0 0 1px #000,0 0 12px #e8c66a44}
+.cs-pick.on .cs-face{filter:none}
+.cs-detail{display:grid;grid-template-columns:minmax(0,42%) 1fr;gap:14px;background:#14110d;border:1px solid #4a3c28;border-radius:10px;padding:12px;min-height:0;animation:csIn .22s ease-out}
+@keyframes csIn{from{opacity:.4;transform:translateY(4px)}}
+.cs-art{border-radius:8px;background:#000 center/cover;border:1px solid #6b5636;min-height:240px;box-shadow:inset 0 -60px 50px -30px #000c}
+.cs-info{display:flex;flex-direction:column;gap:9px;min-width:0}
+.cs-info h3{margin:0;font-size:20px;color:#f4dc9c;letter-spacing:.03em}
+.cs-tags{display:flex;gap:5px;flex-wrap:wrap}
+.cs-tags span{font-size:10.5px;padding:2px 7px;border-radius:10px;background:#2a2116;border:1px solid #5d4c33;color:#d9c49a}
+.cs-blurb{margin:0;font-size:12px;line-height:1.55;color:#b9a888}
+.cs-stats{display:grid;gap:5px}
+.cs-stat{display:grid;grid-template-columns:44px 1fr 38px;align-items:center;gap:7px;font-size:10.5px;color:#a99a80}
+.cs-stat i{height:7px;border-radius:4px;background:#2a241b;overflow:hidden}.cs-stat em{display:block;height:100%;background:linear-gradient(90deg,#9c7a34,#e8c66a)}
+.cs-stat b{font:600 10.5px 'DM Mono',monospace;color:#e6d2a2;text-align:right}
+.cs-skills small{font-size:10px;color:#8f826c}
+.cs-skills>div{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.cs-sk{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:3px 8px 3px 4px;border-radius:6px;background:#1e1912;border:1px solid #4a3c28;color:#e0cc9f}
+.cs-sk i{font-style:normal;width:18px;height:18px;border-radius:4px;display:grid;place-items:center;background:#3a2c1a;color:#ffd98a;font-size:11px}
+.cs-go{margin-top:auto;min-height:44px;border-radius:8px;border:1px solid #f0cf74;background:linear-gradient(180deg,#c99a3a,#8a6420);color:#1a1208;font-weight:800;font-size:15px;line-height:1;font-family:inherit;cursor:pointer;touch-action:manipulation;box-shadow:0 4px 14px #000a}
+.cs-go:hover{filter:brightness(1.1)}
+@media (max-width:760px){
+ .cs-card{padding:12px!important;max-height:calc(100vh - 20px - var(--sa-t,0px) - var(--sa-b,0px));overflow:auto}
+ .cs-head h2{font-size:15px}
+ .cs-body{grid-template-columns:1fr;gap:10px}
+ .cs-roster{grid-template-columns:repeat(auto-fill,minmax(68px,1fr));overflow:visible}
+ .cs-pick b{font-size:10.5px}
+ .cs-detail{grid-template-columns:1fr;padding:10px}
+ .cs-art{min-height:0;aspect-ratio:16/10;background-position:center 22%}
+ .cs-info h3{font-size:18px}
+}
+@media (max-height:560px) and (min-width:561px){
+ .cs-card{padding:10px 14px!important;gap:6px}.cs-head h2{font-size:14px}
+ .cs-body{grid-template-columns:170px 1fr}.cs-art{min-height:0}
+ .cs-pick b{font-size:10px}.cs-blurb{font-size:11px}.cs-info{gap:6px}.cs-go{min-height:38px}
+}
+
+/* 보스층: 딤드 + 경고 문구 */
+#bossFloorAlert{position:fixed;inset:0;z-index:60;display:grid;place-items:center;pointer-events:auto}
+#bossFloorAlert[hidden]{display:none}
+#bossFloorAlert .bfa-dim{position:absolute;inset:0;background:radial-gradient(ellipse at center,#2a0606b3 0%,#000000d9 70%);opacity:0;transition:opacity .35s}
+#bossFloorAlert.show .bfa-dim{opacity:1;animation:bfaPulse .6s ease-in-out infinite alternate}
+#bossFloorAlert.out .bfa-dim{opacity:0}
+@keyframes bfaPulse{from{box-shadow:inset 0 0 60px #c0180f55}to{box-shadow:inset 0 0 140px #ff2a1aaa}}
+#bossFloorAlert .bfa-card{position:relative;width:100%;display:grid;justify-items:center;gap:6px;padding:0 16px;text-align:center;transform:scale(1.25);opacity:0;transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .3s}
+#bossFloorAlert.show .bfa-card{transform:none;opacity:1}
+#bossFloorAlert.out .bfa-card{opacity:0;transform:scale(.96)}
+.bfa-tape{width:min(560px,92vw);height:12px;background:repeating-linear-gradient(-45deg,#e8b23a 0 12px,#1a1208 12px 24px);box-shadow:0 0 12px #000;animation:bfaTape 1s linear infinite;background-size:34px 12px}
+@keyframes bfaTape{to{background-position:34px 0}}
+#bossFloorAlert small{font-size:11px;letter-spacing:.12em;color:#d8b47a;margin-top:6px}
+.bfa-title{font-size:clamp(28px,7vw,52px);letter-spacing:.08em;color:#ff5a45;text-shadow:0 0 18px #ff2a1a,0 3px 0 #3a0806;animation:bfaBlink .6s steps(2) infinite}
+@keyframes bfaBlink{50%{color:#ffd0a0;text-shadow:0 0 26px #ff7a3a,0 3px 0 #3a0806}}
+.bfa-boss{font-size:clamp(14px,3.6vw,19px);color:#f4dc9c;font-weight:700}
+#bossFloorAlert em{font-style:normal;font-size:12px;color:#c9b48a;margin-bottom:6px}
+.bag-float>button{white-space:nowrap}
+#bossFloorAlert .bfa-dim{background:radial-gradient(ellipse at center,#1a0404d0 0%,#000000e0 72%)}
+@media (max-width:760px){.mi-chip{font-size:8px;padding:0 3px}.map-info .mi-row{gap:2px}.map-info .mi-loc,.map-info .mi-quest{font-size:8px}.bag-float>button{padding:0 8px!important;gap:6px}}
+.bag-float>button{min-width:0}
+.bag-float>#sellWorseBtn[data-armed]{white-space:normal;font-size:11.5px!important;line-height:1.25!important;text-align:center}
