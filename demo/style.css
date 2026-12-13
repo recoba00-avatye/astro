@@ -9,7 +9,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}:root{--bg:#11100f;--pa
 
 /* Game world stays full screen; HUD and controls float over the map. */
 .game-frame>.map-panel{position:absolute;z-index:4;top:42px;right:12px;width:176px;opacity:.9}
-@media(max-width:760px),(max-height:560px) and (pointer:coarse){
+/*fs*/@media all{
  html,body{width:100%;height:100%;min-height:0;overflow:hidden;overscroll-behavior:none;touch-action:pan-x pan-y;background:#100f0e}
  .app-shell{position:relative;width:100%;height:100dvh;min-height:0;padding:0}
  .topbar{position:absolute;z-index:8;top:var(--sa-t);left:var(--sa-l);right:var(--sa-r);height:36px;min-height:36px;padding:0 10px;grid-template-columns:1fr auto;border:0;background:#171411c9;pointer-events:none}
@@ -37,21 +37,20 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}:root{--bg:#11100f;--pa
  .mobile-jump{display:grid;place-items:center;position:absolute;z-index:6;right:max(32px,var(--sa-r));bottom:108px;width:48px;height:48px;border:1px solid #d6b268;border-radius:50%;background:#33271de8;color:#f1db9a;font-size:21px;touch-action:manipulation}
  .game-frame>.map-panel{display:block!important;position:absolute;z-index:7;top:40px;right:max(8px,var(--sa-r));width:122px;padding:5px;background:#171512c9;border:1px solid #544431;box-shadow:0 3px 12px #0009;pointer-events:none}
  .map-panel .panel-heading{font-size:7px;padding-bottom:3px;margin-bottom:3px}#minimap{width:100%;height:auto;display:block;border:1px solid #494035}
- .map-legend{font-size:6px;margin-top:3px}.map-legend i{width:5px;height:5px}
- .modal{padding:12px}.modal-card{width:min(380px,94vw);padding:18px 14px;border-radius:8px}.modal-card h2{font-size:17px;margin:5px 0}.upgrade-list{gap:5px;margin-top:10px}.upgrade-list button{padding:9px}
-}
+ .map-legend{font-size:6px;margin-top:3px}.map-legend i{width:5px;height:5px}}@media(max-width:760px),(max-height:560px) and (pointer:coarse){
+ .modal{padding:12px}.modal-card{width:min(380px,94vw);padding:18px 14px;border-radius:8px}.modal-card h2{font-size:17px;margin:5px 0}.upgrade-list{gap:5px;margin-top:10px}.upgrade-list button{padding:9px}}
 
 .update-banner{position:fixed;z-index:20;top:max(12px,var(--sa-t));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:10px 12px;background:#211a12f5;border:1px solid #b9914c;box-shadow:0 6px 24px #000b;color:#f0dfb9;font-size:11px;white-space:nowrap}.update-banner[hidden]{display:none}.update-banner button{padding:7px 10px;border:1px solid #d3ae63;background:#4b3820;color:#ffe5a1;font-size:10px;cursor:pointer;border-radius:3px}.update-banner button:active{filter:brightness(1.2)}@media(max-width:600px){.update-banner{top:max(42px,var(--sa-t));max-width:calc(100vw - 24px);font-size:9px;gap:8px}.update-banner button{font-size:9px;padding:6px 8px}}
 
 .bag{cursor:pointer}.bag:hover{border-color:#8e7141}.inventory-modal{z-index:12}.inventory-card{width:min(650px,94vw);max-height:min(86dvh,720px);overflow:auto;padding:20px;background:linear-gradient(145deg,#292219,#171411);border:1px solid #b18a4e;box-shadow:0 0 0 5px #171411,0 12px 50px #000;color:var(--cream)}.inventory-card>header{display:flex;justify-content:space-between;align-items:center}.inventory-card h2{margin:4px 0;color:#f1d99d}.inventory-card header p{margin:4px 0;color:#b8a887;font-size:10px}.inventory-card header button{width:34px;height:34px;border:1px solid #594934;background:#211d17;color:#e4d2aa;font-size:22px}.equipment-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.equipment-slot{min-height:66px;padding:8px;background:#171512;border:1px solid #665236;display:flex;flex-direction:column;gap:5px}.equipment-slot>b{font-size:10px;color:#e2c77f}.equipment-slot>small{font-size:8px;color:#938674}.equipment-slot.filled{border-color:#a78a55}.gear-icon{display:block;width:24px;height:24px;flex:none;background-size:192px 192px;image-rendering:pixelated;filter:drop-shadow(0 0 4px #b88b3880)}.equipment-slot button,.inventory-item button{align-self:flex-start;padding:4px 7px;background:#30271c;border:1px solid #735b32;color:#ead298;font-size:8px}.inventory-heading{display:flex;align-items:center;gap:8px;margin:14px 0 8px;padding-bottom:6px;border-bottom:1px solid #494035;color:#ddc99f;font-size:10px}.inventory-heading span{color:#96866c}.inventory-heading button{margin-left:auto;padding:5px 8px;background:#2b1b19;border:1px solid #74413b;color:#f0c0a3;font-size:9px}.inventory-heading button i{font-style:normal}.inventory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.inventory-item{min-height:72px;padding:7px;background:#171512;border:1px solid #443a2e;border-top:2px solid var(--rarity,#443a2e);display:flex;flex-direction:column;align-items:flex-start;gap:4px}.inventory-item.empty{min-height:48px;align-items:center;justify-content:center;color:#4b4236;border-style:dashed}.inventory-item .gear-icon{font-size:14px}.inventory-item>b{color:#e2d2b5;font-size:8px}.inventory-item small{color:#9b8c76;font-size:7px}.inventory-tip{margin:10px 0 0;color:#877b6b;font-size:8px}.bag-open{display:none}
-@media(max-width:760px),(max-height:560px) and (pointer:coarse){.bag-open{display:flex;position:absolute;z-index:6;left:max(10px,var(--sa-l));top:116px;gap:7px;align-items:center;padding:5px 8px;background:#211a12e8;border:1px solid #9b7945;color:#ead49e;font-size:9px;pointer-events:auto}.bag-open b{font-size:8px;color:#b7a47c}.inventory-card{width:min(620px,96vw);max-height:92dvh;padding:12px}.inventory-card h2{font-size:16px}.equipment-row{gap:5px;margin:8px 0}.equipment-slot{min-height:54px;padding:5px}.inventory-heading{margin:8px 0 6px}.inventory-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.inventory-item{min-height:60px;padding:5px}.inventory-item b{font-size:7px}.inventory-item small{font-size:6px}.inventory-item button{padding:3px 6px}.inventory-tip{margin-top:6px;font-size:7px}}
+/*fs*/@media all{.bag-open{display:flex;position:absolute;z-index:6;left:max(10px,var(--sa-l));top:116px;gap:7px;align-items:center;padding:5px 8px;background:#211a12e8;border:1px solid #9b7945;color:#ead49e;font-size:9px;pointer-events:auto}.bag-open b{font-size:8px;color:#b7a47c}}@media(max-width:760px),(max-height:560px) and (pointer:coarse){.inventory-card{width:min(620px,96vw);max-height:92dvh;padding:12px}.inventory-card h2{font-size:16px}.equipment-row{gap:5px;margin:8px 0}.equipment-slot{min-height:54px;padding:5px}.inventory-heading{margin:8px 0 6px}.inventory-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.inventory-item{min-height:60px;padding:5px}.inventory-item b{font-size:7px}.inventory-item small{font-size:6px}.inventory-item button{padding:3px 6px}.inventory-tip{margin-top:6px;font-size:7px}}
 
 .gameover-modal{z-index:14}.gameover-card .modal-mark{color:#df7967}.gameover-actions{display:grid;gap:8px;margin-top:18px}.gameover-actions button{width:100%;padding:12px;background:#30251a;border:1px solid #9a7741;color:#f0d89e;font-size:11px;touch-action:manipulation}.gameover-actions button+button{background:#191715;border-color:#51473b;color:#c4b99f}.gameover-actions button[hidden]{display:none}.gameover-note{display:block;margin-top:10px;color:#918674;font-size:8px}
 
 .skill-range{position:absolute;z-index:2;top:2px;right:2px;padding:1px 3px;background:#17120de8;border:1px solid #826538;color:#f1d48e;font:6px 'DM Mono',monospace;line-height:1.2;pointer-events:none}.skill-icon{inset:8px 3px 10px!important}.inventory-item.upgrade{border-color:#d8b45e;box-shadow:inset 0 0 12px #c39c3d25,0 0 8px #d4ae4c48}.upgrade-badge{position:absolute;top:3px;right:3px;padding:2px 4px;background:#806222;color:#ffe6a3;border:1px solid #e1bf64;font-size:7px;line-height:1}.inventory-item.upgrade .gear-icon{margin-top:7px}.victory-modal{z-index:13}.victory-card .modal-mark{color:#f0d17c}
 
 .skill-icon.fireball{color:#ff9b55}.skill-icon.ward{color:#9bd4d2}.skillbook-panel{margin:10px 0}.learned-skills{display:grid;gap:5px}.learned-skill{display:grid;grid-template-columns:26px minmax(90px,1fr) 82px 48px;align-items:center;gap:6px;padding:5px;background:#171512;border:1px solid #443a2e}.learned-skill-icon{font-size:16px;text-align:center}.learned-skill-icon.fireball{color:#ff9b55}.learned-skill-icon.ward{color:#9bd4d2}.learned-skill-info{display:grid;gap:2px}.learned-skill-info b{font-size:8px;color:#e2d2b5}.learned-skill-info small{font-size:7px;color:#9b8c76}.learned-skill select,.learned-skill button{padding:4px 3px;background:#211d17;border:1px solid #665236;color:#ead298;font-size:8px}.learned-skill button{background:#30271c}.skillbook-item{border-color:#6c9baa}.skillbook-item .book-icon{font-size:19px;color:#8ec6d4}.inventory-card{width:min(720px,94vw)}.inventory-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:760px),(max-height:560px) and (pointer:coarse){.game-frame{top:0;right:max(7px,var(--sa-r));bottom:0;left:max(7px,var(--sa-l));border:1px solid #3b332c;border-radius:7px;box-shadow:0 0 12px #0008}.topbar{left:max(7px,var(--sa-l));right:max(7px,var(--sa-r))}.mobile-stick{left:18px;bottom:calc(18px + var(--sa-b))}.mobile-attack{right:18px;bottom:calc(18px + var(--sa-b))}.mobile-jump{right:27px;bottom:calc(100px + var(--sa-b))}.skill-row{bottom:calc(20px + var(--sa-b))}.skill-mode-toggle{bottom:calc(81px + var(--sa-b))}.bag-open{left:12px;top:116px}.game-frame>.map-panel{right:8px}.inventory-card{max-height:92dvh;padding:10px}.learned-skill{grid-template-columns:22px minmax(74px,1fr) 68px 44px;gap:4px;padding:4px}.learned-skill select,.learned-skill button{font-size:7px}.learned-skill-info b{font-size:7px}.learned-skill-info small{font-size:6px}.inventory-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/*fs*/@media all{.game-frame{top:0;right:max(7px,var(--sa-r));bottom:0;left:max(7px,var(--sa-l));border:1px solid #3b332c;border-radius:7px;box-shadow:0 0 12px #0008}.topbar{left:max(7px,var(--sa-l));right:max(7px,var(--sa-r))}.mobile-stick{left:18px;bottom:calc(18px + var(--sa-b))}.mobile-attack{right:18px;bottom:calc(18px + var(--sa-b))}.mobile-jump{right:27px;bottom:calc(100px + var(--sa-b))}.skill-row{bottom:calc(20px + var(--sa-b))}.skill-mode-toggle{bottom:calc(81px + var(--sa-b))}.bag-open{left:12px;top:116px}.game-frame>.map-panel{right:8px}}@media(max-width:760px),(max-height:560px) and (pointer:coarse){.inventory-card{max-height:92dvh;padding:10px}.learned-skill{grid-template-columns:22px minmax(74px,1fr) 68px 44px;gap:4px;padding:4px}.learned-skill select,.learned-skill button{font-size:7px}.learned-skill-info b{font-size:7px}.learned-skill-info small{font-size:6px}.inventory-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .inventory-item{position:relative}.inventory-item .gear-diff{display:flex;gap:4px;flex-wrap:wrap;color:#8d7f6a}.gear-diff .up{color:#8fd58a}.gear-diff .down{color:#e0806f}.gear-diff .same{color:#7d705f}
 .inventory-item .affix{color:#8fb0e8}.inventory-item .legend-power,[data-equipped] .legend-power{color:#ff9a3c}[data-equipped] .affix{color:#8fb0e8;font-size:7px}.item-actions{display:flex;gap:4px;flex-wrap:wrap}.inventory-item .sell-btn{background:#211c16;border-color:#5a4a33;color:#bfa77c}.inventory-item.legendary{box-shadow:inset 0 0 14px #ff8a2a30,0 0 10px #ff8a2a40}[data-equipped].filled{border-top:2px solid var(--rarity,#443a2e)}#equipBestBtn{background:#1c2a1a;border-color:#4f8a45;color:#bfe8a8}#equipBestBtn:not(:disabled){box-shadow:0 0 6px #6fd05a55}#equipBestBtn:disabled{opacity:.45}#sellJunkBtn{background:#2a2316;border-color:#7a6236;color:#e6cf93}#sellJunkBtn:disabled{opacity:.45}#sellJunkBtn+button{margin-left:6px}
 #riftMini{font-style:normal;color:#e9c46a}#riftMini.full{color:#ff7a5a}
@@ -63,7 +62,7 @@ body.class-knight .resource.mana .orb{filter:hue-rotate(160deg) saturate(1.3)}
 .rune-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.rune-row .rune{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:4px 6px;background:#14110e;border:1px solid #3e3427;color:#cdbb95;text-align:left;cursor:pointer}.rune-row .rune b{font-size:8px;color:#e6d3a6}.rune-row .rune small{font-size:7px;color:#8e826e;line-height:1.35}.rune-row .rune.active{border-color:#d8b45e;background:#2a2216;box-shadow:inset 0 0 8px #d4ae4c30}.rune-row .rune.active b{color:#ffd77a}.rune-row .rune.locked{opacity:.45;cursor:not-allowed}
 .forge-btn{background:#2c2214!important;border-color:#8a6a34!important;color:#f0d28c!important}.forge-btn:disabled{opacity:.5}.affix.enchanted{color:#d9a7ff!important}.affix.enchanted::before{content:'◆ '}
 .camp-open{position:absolute;z-index:6;left:12px;top:40px;display:flex;gap:6px;align-items:center;padding:5px 9px;background:#211a12e8;border:1px solid #9b7945;color:#ead49e;font-size:10px;cursor:pointer;touch-action:manipulation}.camp-open b{font-size:9px;color:#e6cf93}
-@media(max-width:760px),(max-height:560px) and (pointer:coarse){.camp-open{top:150px;left:max(12px,var(--sa-l));font-size:9px;padding:5px 8px}}
+/*fs*/@media all{.camp-open{top:150px;left:max(12px,var(--sa-l));font-size:9px;padding:5px 8px}}
 .camp-card{width:min(520px,94vw);max-height:92vh;overflow:auto;text-align:left}.camp-card h2,.camp-card .eyebrow{text-align:center;display:block}.camp-status{text-align:center;font-size:10px!important;color:#bfae88!important}.camp-status b{color:#ffd77a}.camp-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:10px 0}.camp-tabs button{padding:7px;background:#191511;border:1px solid #4d4130;color:#bba985;font-size:10px}.camp-tabs button.active{background:#30251a;border-color:#d8b45e;color:#ffe2a0}.camp-npc{font-size:9px!important;color:#a6997f!important;margin:0 0 8px;line-height:1.5}.camp-npc small{display:block;color:#8a7d66}.camp-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px;margin-bottom:5px;background:#171512;border:1px solid #3e3427}.camp-row span{display:flex;flex-direction:column;gap:2px}.camp-row b{font-size:10px;color:#e6d3a6}.camp-row small{font-size:8px;color:#8e826e}.camp-row button,.gamble-grid button{min-width:62px;padding:6px 8px;background:#2c2214;border:1px solid #8a6a34;color:#f0d28c;font-size:10px}.camp-row button:disabled,.gamble-grid button:disabled{opacity:.4}.gamble-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.gamble-grid button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px}.gamble-grid small{font-size:8px;color:#bfa77c}.gamble-result{display:flex;flex-direction:column;gap:3px;margin-top:8px;padding:8px;background:#14110e;border:1px solid #3e3427;border-top:2px solid var(--rarity)}.gamble-result b{font-size:10px}.gamble-result small{font-size:8px;color:#9b8c76}.gamble-result .affix{color:#8fb0e8}.gamble-result .legend-power{color:#ff9a3c}.camp-leave{width:100%;margin-top:10px;padding:10px;background:#30251a;border:1px solid #9a7741;color:#f0d89e;font-size:11px}
 .set-name{color:#4fd06b!important}.set-bonus{color:#5d6a5d!important}.set-bonus.on{color:#8fe39f!important}.inventory-item.set-item{box-shadow:inset 0 0 14px #4fd06b26,0 0 10px #4fd06b38}.camp-tabs{grid-template-columns:repeat(4,1fr)}.camp-row.current{border-color:#d8b45e}
 .camp-sound{width:100%;margin-top:10px;padding:7px;background:#191511;border:1px solid #4d4130;color:#bba985;font-size:10px}
@@ -111,7 +110,7 @@ body.class-knight .resource.mana .orb{filter:hue-rotate(160deg) saturate(1.3)}
 .class-option b{font-size:15px}.class-option small{font-size:11px}.class-option p{font-size:11px}
 /* 챕터 배너 */
 /* 모바일: 화면 꽉 채움 + 좌측 정렬 HUD + 큰 글자 */
-@media(max-width:760px),(max-height:560px) and (pointer:coarse){
+/*fs*/@media all{
  :root{--gl:max(10px,var(--sa-l));--gr:max(10px,var(--sa-r))}
  .game-frame{inset:0!important;top:0!important;left:0!important;right:0!important;bottom:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
  .topbar{left:0!important;right:0!important;padding-left:var(--gl);padding-right:var(--gr)}
@@ -131,7 +130,7 @@ body.class-knight .resource.mana .orb{filter:hue-rotate(160deg) saturate(1.3)}
  .map-panel .panel-heading{font-size:10px}.map-legend{font-size:9px}
  .skill>b{font-size:10px}.skill small{font-size:8px}
  .skill-mode-toggle{font-size:11px;height:28px}
- .toast{font-size:12px;top:78px}
+ .toast{font-size:12px;top:78px}}@media(max-width:760px),(max-height:560px) and (pointer:coarse){
  .inventory-card{padding:10px;height:94dvh;width:min(980px,98vw)}
  .inventory-card h2{font-size:17px}
  .inv-gear{grid-template-columns:minmax(190px,36%) 1fr;gap:8px}
@@ -142,8 +141,7 @@ body.class-knight .resource.mana .orb{filter:hue-rotate(160deg) saturate(1.3)}
  .learned-skill-info b{font-size:12px}.learned-skill-info small{font-size:10px}
  .learned-skill select,.learned-skill button{font-size:11px}
  .camp-card{height:94dvh;padding:12px}
- .modal-card h2{font-size:18px}
-}
+ .modal-card h2{font-size:18px}}
 
 /* v41: 물약 버튼, 창고, 스토리, 지도 */
 .potion-quick{position:absolute;z-index:6;right:16px;bottom:16px;width:56px;height:56px;border-radius:50%;border:2px solid #b3473b;background:radial-gradient(circle at 35% 30%,#d4755d,#721d28 62%,#251313);color:#ffe2c5;display:grid;place-items:center;font-size:20px;touch-action:manipulation;cursor:pointer;box-shadow:0 0 12px #c4433550}
@@ -165,11 +163,10 @@ body.class-knight .resource.mana .orb{filter:hue-rotate(160deg) saturate(1.3)}
 .story-text{font-size:14px!important;line-height:1.7;color:#e6d8bb!important;margin:8px 0}
 .story-goal{font-size:12px!important;color:#b8a27a!important}.story-goal b{color:#ffd77a}
 .story-card button{width:100%;margin-top:12px;padding:11px;background:#30251a;border:1px solid #9a7741;color:#f0d89e;font-size:14px}
-@media(max-width:760px),(max-height:560px) and (pointer:coarse){
+/*fs*/@media all{
  .potion-quick{right:calc(var(--gr) + 96px);bottom:26px;width:50px;height:50px;font-size:18px}
- .game-frame>.map-panel{pointer-events:auto!important}
- .story-text{font-size:13px!important}
-}
+ .game-frame>.map-panel{pointer-events:auto!important}}@media(max-width:760px),(max-height:560px) and (pointer:coarse){
+ .story-text{font-size:13px!important}}
 /* v44: 모바일 가로 야영지 - 왼쪽 탭 세로 배치, 내용 영역 최대화 */
 @media (max-height:560px){
  .camp-card{display:grid!important;grid-template-columns:150px minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto;grid-template-areas:"title status" "tabs body" "tabs body" "sound body" "leave body";column-gap:12px;row-gap:6px;width:min(980px,98vw)!important;height:94dvh!important;padding:10px 12px!important}
@@ -210,22 +207,20 @@ body.class-knight .resource.mana .orb{filter:hue-rotate(160deg) saturate(1.3)}
  .inventory-card,.camp-card{width:min(1000px,calc(100vw - var(--sa-l) - var(--sa-r) - 20px))!important;height:calc(100dvh - var(--sa-t) - var(--sa-b) - 16px)!important}
  .story-card,.class-card{width:min(600px,calc(100vw - var(--sa-l) - var(--sa-r) - 20px))!important}
 }
-@media(max-width:760px),(max-height:560px) and (pointer:coarse){
+/*fs*/@media all{
  .frame-top{top:calc(40px + var(--sa-t))}
  .game-frame>.map-panel{top:calc(40px + var(--sa-t))!important}
  .resource.hp{top:calc(72px + var(--sa-t))}.resource.mana{top:calc(118px + var(--sa-t))}
  .bag-open{top:calc(166px + var(--sa-t))!important}.camp-open{top:calc(204px + var(--sa-t))!important}
  .potion-quick{bottom:calc(26px + var(--sa-b))!important}
- .toast{max-width:calc(100vw - var(--sa-l) - var(--sa-r) - 280px);white-space:normal;text-align:center}
-}
+ .toast{max-width:calc(100vw - var(--sa-l) - var(--sa-r) - 280px);white-space:normal;text-align:center}}
 /* v48: 큰 조이스틱, 하위 장비 판매 버튼 */
 #sellWorseBtn{background:#2a1a16;border-color:#8a4a36;color:#f0b898}#sellWorseBtn:disabled{opacity:.45}#sellWorseBtn[data-armed]{background:#5a2218;color:#ffd8c8}
 #sellJunkBtn+#sellWorseBtn{margin-left:6px}#sellWorseBtn+button{margin-left:6px}
-@media(max-width:760px),(max-height:560px) and (pointer:coarse){
+/*fs*/@media all{
  .mobile-stick{width:128px!important;height:128px!important;bottom:calc(14px + var(--sa-b))!important;left:calc(var(--gl) + 6px)!important}
- .stick-knob{left:37px!important;top:37px!important;width:54px!important;height:54px!important}
- .inv-col>.inventory-heading{flex-wrap:wrap;gap:6px}
-}
+ .stick-knob{left:37px!important;top:37px!important;width:54px!important;height:54px!important}}@media(max-width:760px),(max-height:560px) and (pointer:coarse){
+ .inv-col>.inventory-heading{flex-wrap:wrap;gap:6px}}
 /* v49: 장비 카드 간결화 */
 .ic-head{display:flex;align-items:center;gap:5px;width:100%}
 .slot-badge{font-size:10px;padding:1px 6px;border-radius:3px;font-weight:700;letter-spacing:.5px}
@@ -303,7 +298,7 @@ body.class-knight .resource.mana .orb{filter:hue-rotate(160deg) saturate(1.3)}
 .tree-open.has b{background:#d9a441;color:#1a1208}
 .tree-open.pulse{animation:tpulse 1.2s ease-out 2}
 @keyframes tpulse{30%{transform:scale(1.12);box-shadow:0 0 20px #ffd36acc}}
-@media(max-width:760px),(max-height:560px) and (pointer:coarse){.tree-open{left:calc(var(--gl) + 100px)!important;top:calc(204px + var(--sa-t))!important;font-size:12px;padding:7px 10px}.tree-open b{font-size:12px}}
+/*fs*/@media all{.tree-open{left:calc(var(--gl) + 100px)!important;top:calc(204px + var(--sa-t))!important;font-size:12px;padding:7px 10px}.tree-open b{font-size:12px}}
 .mobile-attack{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .mobile-attack.held{transform:scale(.92);box-shadow:0 0 24px #ffb84aaa;border-color:#ffd36a}
 .tree-modal>.modal-card.tree-card{box-sizing:border-box;width:min(920px,calc(100vw - var(--sa-l,0px) - var(--sa-r,0px) - 20px));max-width:none;height:min(560px,calc(100dvh - var(--sa-t,0px) - var(--sa-b,0px) - 16px));max-height:none;padding:10px 12px;display:flex;flex-direction:column;gap:8px;overflow:hidden;text-align:left;border-radius:6px}
@@ -368,7 +363,7 @@ body.class-knight .resource.mana .orb{filter:hue-rotate(160deg) saturate(1.3)}
 .sockets .sock{font-size:13px;color:#7d6c50;line-height:1}
 .sockets .sock.full{text-shadow:0 0 6px currentColor}
 .sockets small{margin-left:4px;color:#bda57a;font-size:10px;white-space:normal}
-@media(max-width:760px),(max-height:560px) and (pointer:coarse){#buffBar{top:calc(var(--sa-t,0px) + 40px)}}
+/*fs*/@media all{#buffBar{top:calc(var(--sa-t,0px) + 40px)}}
 
 /* v55 mercenary hud */
 .merc-hud{position:absolute;z-index:6;left:12px;top:72px;display:flex;align-items:center;gap:6px;padding:4px 8px;background:#151c14e6;border:1px solid #5f8a5a;color:#cfe8c8;font-size:10px;pointer-events:none}
@@ -379,7 +374,7 @@ body.class-knight .resource.mana .orb{filter:hue-rotate(160deg) saturate(1.3)}
 .merc-hud em{display:block;height:4px;background:linear-gradient(90deg,#5fd36f var(--p),#2a2a22 var(--p));border:1px solid #0006}
 .merc-hud small{color:#ff8a7a;font-size:9px}
 .merc-hud.dead{border-color:#8a4a44;opacity:.8}
-@media(max-width:760px),(max-height:560px) and (pointer:coarse){.merc-hud{left:calc(var(--gl) + 104px)!important;top:calc(166px + var(--sa-t))!important;font-size:11px;padding:5px 9px}.merc-hud b{font-size:11px}}
+/*fs*/@media all{.merc-hud{left:calc(var(--gl) + 104px)!important;top:calc(166px + var(--sa-t))!important;font-size:11px;padding:5px 9px}.merc-hud b{font-size:11px}}
 
 /* v56 attributes / runes */
 .attr-board{min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:8px;background:radial-gradient(#1d150e,#0e0a06);border:1px solid #3d2f1e}
@@ -425,7 +420,7 @@ body.class-knight .resource.mana .orb{filter:hue-rotate(160deg) saturate(1.3)}
 #spTimer[hidden]{display:none}
 #spTimer.low{border-color:#ff5a4a;color:#ffb0a0;animation:spLow 1s ease-in-out infinite}
 @keyframes spLow{50%{box-shadow:0 0 18px #ff5a4aaa}}
-@media(max-width:760px),(max-height:560px) and (pointer:coarse){#spTimer{top:calc(var(--sa-t,0px) + 66px);font-size:13px}}
+/*fs*/@media all{#spTimer{top:calc(var(--sa-t,0px) + 66px);font-size:13px}}
 
 /* v61 ten equipment slots */
 .slot-badge.s-offhand{background:#2f3a24;color:#d8f0b8}
@@ -545,11 +540,10 @@ body.class-knight .resource.mana .orb{filter:hue-rotate(160deg) saturate(1.3)}
 /* 레벨·승리·패배 등 일반 모달 버튼도 한 단계 작게 */
 .modal-card .gameover-actions button,.upgrade-list button,.skip-upgrade{padding:7px 10px!important;font-size:11.5px!important}
 /* 전투 HUD 버튼 */
-@media(max-width:760px),(max-height:560px) and (pointer:coarse){
+/*fs*/@media all{
  .bag-open,.camp-open,.tree-open{font-size:11px!important;padding:5px 8px!important}
  .bag-open b,.camp-open b,.tree-open b{font-size:10.5px!important}
- .skill-mode-toggle{font-size:10px!important;height:24px!important}
-}
+ .skill-mode-toggle{font-size:10px!important;height:24px!important}}
 .inventory-item.filled::after{display:none!important}
 .inventory-card>header .eyebrow,.camp-card>.eyebrow{display:none!important}
 .inventory-card>header>div{display:flex!important;align-items:baseline!important;min-width:0}
@@ -612,7 +606,7 @@ body:not(.class-knight) .mobile-attack::after{background:url('assets/ui/icons.pn
 .mobile-jump::after{content:'';position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;background:url('assets/ui/icons.png') no-repeat;background-size:448px 308px;background-position:-168px -28px;border-radius:50%;opacity:.85;pointer-events:none}
 .potion-quick>span{font-size:0!important;width:30px;height:30px;display:block;background:url('assets/ui/icons.png') no-repeat;background-size:480px 330px;background-position:-60px -0px}
 .class-art{background-size:contain!important;background-position:center bottom!important;background-repeat:no-repeat!important}
-@media(max-width:760px),(max-height:560px) and (pointer:coarse){.merc-hud{left:calc(var(--gl) + 124px)!important}}
+/*fs*/@media all{.merc-hud{left:calc(var(--gl) + 124px)!important}}
 .merc-hud>i{font-size:0!important}
 /* ---- v64 가방 아이콘 칸 + 상세 팝업 ---- */
 .inv-bag .inventory-grid{grid-template-columns:repeat(auto-fill,minmax(52px,1fr))!important;gap:4px!important}
@@ -670,7 +664,7 @@ body:not(.class-knight) .mobile-attack::after{background:url('assets/ui/icons.pn
 .hud-btns{position:absolute;z-index:6;left:12px;top:40px;display:flex;gap:6px;align-items:center;pointer-events:none}
 .hud-btns>button{position:static!important;left:auto!important;top:auto!important;pointer-events:auto}
 .hud-portrait{display:none}
-@media(max-width:760px),(max-height:560px) and (pointer:coarse){
+/*fs*/@media all{
  .frame-top{z-index:9!important;top:var(--sa-t)!important;height:36px!important;left:calc(var(--gl) + 128px)!important;right:calc(var(--gr) + 64px)!important;padding:0 6px!important;background:none!important;border:0!important;justify-content:center!important;gap:12px;font-size:10px!important;white-space:nowrap;overflow:hidden;pointer-events:none}
  .frame-top>span:first-child{display:none}
  .frame-top .floor-label{overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -691,9 +685,8 @@ body:not(.class-knight) .mobile-attack::after{background:url('assets/ui/icons.pn
  .hud-btns .gi.hb{--gs:16px}
  .bag-open::before{width:16px!important;height:16px!important;background-size:256px 176px!important}
  .merc-hud{left:var(--gl)!important;top:calc(120px + var(--sa-t))!important}
- .game-frame>.map-panel{top:calc(40px + var(--sa-t))!important}
-}
-@media(max-width:760px),(max-height:560px) and (pointer:coarse){.bag-open::before{background-position:-80px -0px!important}}
+ .game-frame>.map-panel{top:calc(40px + var(--sa-t))!important}}
+/*fs*/@media all{.bag-open::before{background-position:-80px -0px!important}}
 .inventory-card{position:relative}
 /* ---- v66 창고 아이콘 칸, 자동 획득 설정 ---- */
 .stash-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:4px}
@@ -774,7 +767,7 @@ body.in-title #xpLine,body.title-open #xpLine{display:none}
 .sprint-btn.cooling .gi,.sprint-btn.cooling b{opacity:.35}
 .sprint-btn.on{border-color:#bfe2ff;box-shadow:0 0 12px #7fc4ff,0 0 0 2px #0a0d12 inset;animation:sprintPulse .5s ease-in-out infinite alternate}
 @keyframes sprintPulse{to{box-shadow:0 0 20px #a9d8ff,0 0 0 2px #0a0d12 inset}}
-@media(max-width:760px),(max-height:560px) and (pointer:coarse){.sprint-btn{right:calc(var(--gr,27px) + 20px);bottom:calc(104px + var(--sa-b,0px));width:48px;height:48px}.sprint-btn kbd{display:none}}
+/*fs*/@media all{.sprint-btn{right:calc(var(--gr,27px) + 20px);bottom:calc(104px + var(--sa-b,0px));width:48px;height:48px}.sprint-btn kbd{display:none}}
 .slot-pick{margin-top:10px;padding:10px;border:1px solid #d5ad63;background:#2a1f12;border-radius:6px;animation:slotPick 1s ease-in-out infinite alternate}
 .slot-pick p{margin:0 0 8px;font-size:11px;color:#f3dca0}
 .slot-pick .td-slots{margin:0}
@@ -902,7 +895,7 @@ body.in-title #xpLine,body.title-open #xpLine{display:none}
 .next-guide.warn i{color:#ff9a7a}
 .next-guide.pop{animation:ngpop .9s ease-out}
 @keyframes ngpop{0%{transform:translateX(-14px);opacity:0}35%{transform:translateX(3px);opacity:1;box-shadow:0 0 16px #ffd36acc}100%{transform:none}}
-@media(max-width:760px),(max-height:560px) and (pointer:coarse){.next-guide{left:var(--gl)!important;top:calc(122px + var(--sa-t))!important;max-width:250px;padding:3px 8px 3px 5px}.next-guide b{font-size:10.5px}.next-guide small{font-size:9px}}
+/*fs*/@media all{.next-guide{left:var(--gl)!important;top:calc(122px + var(--sa-t))!important;max-width:250px;padding:3px 8px 3px 5px}.next-guide b{font-size:10.5px}.next-guide small{font-size:9px}}
 .grow-float{position:fixed;z-index:200;transform:translate(-50%,-100%);pointer-events:none;text-align:center;white-space:nowrap;animation:gfloat 1.3s ease-out forwards;text-shadow:0 1px 2px #000,0 0 6px #000}
 .grow-float b{display:block;font-size:15px;color:#ffe28a}
 .grow-float small{display:block;font-size:11px;color:#9fe07a}
@@ -921,12 +914,11 @@ body.in-title #xpLine,body.title-open #xpLine{display:none}
 /* ---- v102 용병 초상화 HUD ---- */
 .merc-hud .mh-face{flex:none;width:28px;height:28px;border:1px solid #5f8a5a;border-radius:4px;background:#14110f center/cover no-repeat;background-position:50% 22%;font-size:0}
 .merc-hud.dead .mh-face{filter:grayscale(1) brightness(.6)}
-@media(max-width:760px),(max-height:560px) and (pointer:coarse){
+/*fs*/@media all{
  .merc-hud{left:calc(var(--gl) + 44px + clamp(150px,24vw,200px) + 6px)!important;top:calc(40px + var(--sa-t))!important;height:44px;box-sizing:border-box;padding:3px 7px 3px 3px!important;gap:6px!important;border-radius:6px;background:#14110fd9!important;border-color:#4f6e4a!important}
  .merc-hud .mh-face{width:36px;height:36px}
  .merc-hud span{min-width:64px!important}
- .merc-hud b{font-size:9.5px!important;white-space:nowrap}
-}
+ .merc-hud b{font-size:9.5px!important;white-space:nowrap}}
 /* v106 장비 스킬 칸 (X) */
 .skill.gear-skill{margin-left:6px;border-color:#8a63b8;background:linear-gradient(145deg,#3a2a4c,#17131c);box-shadow:inset 0 1px #c9a2ff33,0 0 8px #9b6cd933}
 .skill.gear-skill>b{color:#d4b8ff}
@@ -955,7 +947,7 @@ body.in-title #xpLine,body.title-open #xpLine{display:none}
 }
 @media (orientation:portrait) and (max-width:390px){.hud-btns>button{font-size:9.5px!important;padding:4px 4px!important}.hud-btns .gi.hb{--gs:14px}}
 /* v111: 배경(게임 화면)은 기기 전체를, HUD는 안전 영역 안에 */
-@media(max-width:760px),(max-height:560px) and (pointer:coarse){.app-shell{position:fixed!important;inset:0!important;width:auto!important;height:auto!important}}
+/*fs*/@media all{.app-shell{position:fixed!important;inset:0!important;width:auto!important;height:auto!important}}
 /* v113: 층 이동 제목 — 전체 화면 딤드, 2초 후 자동 닫힘 */
 #chapterBanner{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:calc(20px + var(--sa-t,0px)) calc(20px + var(--sa-r,0px)) calc(20px + var(--sa-b,0px)) calc(20px + var(--sa-l,0px));background:radial-gradient(ellipse at center,#0a0806b8 0%,#050403e0 70%,#030202f0 100%);color:#f1d99d;text-align:center;opacity:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #chapterBanner[hidden]{display:none}
@@ -1137,3 +1129,64 @@ button[data-lack]{opacity:.5;cursor:not-allowed}
 .inv-merc .merc-note{font-size:10px;color:#9d917e;margin:6px 0 0;line-height:1.45}
 .merc-hud .mh-lv{text-decoration:none;color:#ffe2a0;font:700 9px 'DM Mono',monospace;margin-right:2px}
 @media(max-width:640px){.inv-merc{grid-template-columns:1fr!important}.inv-merc .merc-right{border-top:1px solid #3a3128;padding-top:6px}}
+
+/* ===== v137 HUD 다이어트: 상단바·위치줄 삭제, 메뉴 묶음, 미니맵·용병·스킬 축소, PC도 전체 화면 ===== */
+:root{--hudT:calc(6px + var(--sa-t,0px))}
+.topbar,.frame-top,.hud-btns,.hint-row,.footer,.game-controls{display:none!important}
+#hudPortrait{top:var(--hudT)!important}
+.resource{width:clamp(118px,30vw,170px)!important;height:20px!important}
+.resource.hp{top:var(--hudT)!important}.resource.mana{top:calc(var(--hudT) + 20px)!important;height:24px!important}
+.resource-head b{display:none!important}
+.resource-body small,.resource-head span{font-size:9px!important}
+/* 용병: 이름 대신 Lv만, 초상화+체력줄+물약으로 압축해 내 체력 아래 */
+.merc-hud{left:var(--gl)!important;top:calc(var(--hudT) + 48px)!important;height:32px!important;padding:2px 4px 2px 2px!important;gap:4px!important}
+.merc-hud .mh-face{width:26px!important;height:26px!important}
+.merc-hud .mh-body>span{min-width:40px!important;width:40px}
+.merc-hud b{font-size:0!important}.merc-hud b .mh-lv{font-size:9px!important;margin:0}
+.merc-hud .mh-pot{width:22px!important;height:22px!important}
+.merc-hud .mh-pot>span{min-width:0!important;width:16px!important;transform:scale(.85)}
+/* 길잡이: 용병 아래, 폭 제한 */
+.next-guide{left:var(--gl)!important;top:calc(var(--hudT) + 84px)!important;max-width:min(230px,calc(100vw - var(--gl) - var(--gr) - 130px))!important}
+/* 오른쪽 위: 가방 + ☰ 메뉴 묶음 */
+#hudDock{position:absolute;z-index:12;top:var(--hudT);right:var(--gr,10px);display:flex;gap:4px;align-items:flex-start;pointer-events:auto}
+#hudDock>button{position:relative!important;inset:auto!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;height:32px!important;min-width:32px;margin:0!important;padding:0 7px!important;display:flex!important;align-items:center;justify-content:center;gap:4px;background:#14110fd9!important;border:1px solid #6b5636!important;border-radius:6px!important;color:#ead49e!important;font-size:0!important;cursor:pointer;touch-action:manipulation;box-shadow:none!important}
+#hudDock>#bagOpen b{font-size:10px!important;color:#c9b48a}
+#hudDock>#bagOpen.full{border-color:#c4433b!important}#hudDock>#bagOpen.full b{color:#ff9a7a}
+#hudMenuBtn span{font-size:16px;line-height:1;color:#ead49e}
+#hudMenuBtn.on{background:#3a2c1a!important;border-color:#d9b26a!important}
+#hudMenuBtn .hm-dot{position:absolute;right:-5px;top:-5px;min-width:15px;height:15px;padding:0 3px;box-sizing:border-box;border-radius:8px;background:#c4433b;color:#fff;font:700 9px/15px 'DM Mono',monospace;font-style:normal;text-align:center}
+#hudMenuBtn .hm-dot[hidden]{display:none}
+#hudMenu{position:absolute;top:38px;right:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;width:186px;padding:7px;background:#14110ff2;border:1px solid #6b5636;border-radius:8px;box-shadow:0 6px 18px #000c}
+#hudMenu[hidden]{display:none!important}
+#hudMenu>button{position:static!important;inset:auto!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;transform:none!important;margin:0!important;width:auto!important;height:auto!important;min-height:40px;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 2px!important;font-size:10px!important;background:#211a12!important;border:1px solid #5a4630!important;border-radius:6px!important;color:#ead49e;box-shadow:none!important}
+#hudMenu>#treeOpen,#hudMenu>#campOpen{grid-column:span 3;flex-direction:row;gap:7px;font-size:12px!important;justify-content:flex-start;padding:6px 9px!important}
+#hudMenu>#treeOpen b,#hudMenu>#campOpen b{font-size:12px!important}
+#hudMenu>.icon-btn{font-size:15px!important}
+#hudMenu>.icon-btn::after{content:attr(data-lab);font-size:9px;color:#b9a47c}
+#hudMenu>#installBtn[hidden]{display:none!important}
+/* 미니맵: 제목·범례 삭제, 위치 캡션만 */
+.game-frame>.map-panel{top:calc(var(--hudT) + 38px)!important;right:var(--gr)!important;width:clamp(92px,min(26vw,30vh),170px)!important;padding:3px!important;box-sizing:border-box}
+.game-frame>.map-panel .panel-heading,.game-frame>.map-panel .map-legend{display:none!important}
+.game-frame>.map-panel #minimap{display:block;width:100%!important;height:auto!important;aspect-ratio:184/150;margin:0!important}
+.map-cap{font-size:9px;line-height:1.3;color:#cdb98d;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px 2px 0}
+/* 스킬: 이름·사거리 글자 삭제, 빈 장비 칸 숨김, 자동 전환은 작은 알약 */
+.skill-row .skill>small,.skill-row .skill .skill-range{display:none!important}
+.skill-row .skill.gear-empty{display:none!important}
+.skill-mode-toggle{height:20px!important;font-size:9.5px!important;padding:0 9px!important;opacity:.85}
+/* PC(마우스·키보드): 가상 패드·공격 버튼 숨김, 물약·질주는 오른쪽 아래 한 줄 */
+@media (pointer:fine) and (min-width:761px){
+ .mobile-stick,.mobile-attack,.mobile-jump{display:none!important}
+ .potion-quick#potionQuick{right:var(--gr)!important;bottom:calc(16px + var(--sa-b,0px))!important}
+ .sprint-btn{right:calc(var(--gr) + 60px)!important;bottom:calc(18px + var(--sa-b,0px))!important;width:44px!important;height:44px!important}
+ .sprint-btn kbd{display:block!important}
+ .skill-row{bottom:calc(14px + var(--sa-b,0px))!important}
+ .skill-mode-toggle{bottom:calc(74px + var(--sa-b,0px))!important}
+}
+@media (pointer:fine) and (min-width:1400px) and (min-height:820px){
+ .resource{width:220px!important}
+ .game-frame>.map-panel{width:210px!important}
+ .next-guide{max-width:300px!important}
+ .skill-row .skill{width:62px!important;height:62px!important}
+}
+/* 가상 패드는 손대기 전엔 옅게 */
+.mobile-stick{opacity:.6;transition:opacity .2s}.mobile-stick:active,.mobile-stick.on,.mobile-stick.active{opacity:1}

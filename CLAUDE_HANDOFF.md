@@ -189,3 +189,10 @@ git pull --ff-only origin main
 - QA `?debug` → `__game.v135`. SW 캐시 ashen-relic-v135
 
 - v136: 용병 4종 외형 교체(플레이어 직업과 겹치지 않게). 수녀가 강령술사와 같은 검은 두건이었던 문제 등 해결. 창병=청동 군단 투구·붉은 깃·청동 창, 수녀=붉은 로브·흰 두건·금 십자가, 궁수=붉은 깃털 모자·망토·리커브 활, 서리 마법사=흰 수염·청록 왕관·하늘색 옷. LPC 레이어를 `demo/tools/lpc_mercs/merc.py`(`specs.json`)로 다시 합성하고, 초상화 `assets/portraits/merc_*.jpg`는 `portrait.py`로 정면 스프라이트를 확대한 도트 초상화로 바꿈. 코드 변경 없음, 캐시 `ashen-relic-v136`
+
+## v137 HUD 다이어트 (PC 전체 화면)
+- style.css의 `@media(max-width:760px),(max-height:560px) and (pointer:coarse)` 21개 블록에서 HUD 규칙만 `/*fs*/@media all{…}`로 분리(같은 자리, 순서 유지) → PC도 모바일 가로처럼 전체 화면 캔버스 + 겹친 HUD. 가방·야영지 등 창 규칙은 원래 미디어쿼리에 남아 PC 창 모양은 그대로. 분리 기준은 선택자 이름(HUD 화이트리스트 / 창 블랙리스트)
+- style.css 끝 `v137 HUD 다이어트` 블록이 최종 오버라이드: 상단바·위치줄·hud-btns 숨김, `--hudT` 기준 왼쪽 위(초상화·바·용병·길잡이), 오른쪽 위 `#hudDock`(가방 + ☰ `#hudMenuBtn`/`#hudMenu`), 미니맵 캡션 `.map-cap`. PC(`pointer:fine`, 761px 이상)는 가상 패드·공격 버튼 숨김
+- app.js 끝 IIFE가 `#hudDock`을 만들고 `#treeOpen #campOpen #soundBtn #pauseBtn #settingsBtn #installBtn`을 메뉴로 옮김(이벤트는 id에 붙어 있어 그대로 동작). 0.5초마다 특성 포인트 → ☰ 빨간 숫자, `.floor-label` 앞 두 토막 → 미니맵 캡션
+- 측정: PC 1280 69.7→8.0%, 1920 48.2→4.5%, 세로 28.0→21.7%, 가로 33.9→24.2% (조사·전후 그림은 project-files/v137)
+- SW 캐시 ashen-relic-v137
