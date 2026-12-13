@@ -198,3 +198,11 @@ git pull --ff-only origin main
 - app.js 끝 IIFE가 `#hudDock`을 만들고 `#treeOpen #campOpen #soundBtn #pauseBtn #settingsBtn #installBtn`을 메뉴로 옮김(이벤트는 id에 붙어 있어 그대로 동작). 0.5초마다 특성 포인트 → ☰ 빨간 숫자, `.floor-label` 앞 두 토막 → 미니맵 캡션
 - 측정: PC 1280 69.7→8.0%, 1920 48.2→4.5%, 세로 28.0→21.7%, 가로 33.9→24.2% (조사·전후 그림은 project-files/v137)
 - SW 캐시 ashen-relic-v137
+
+## v138 UI 개선 (가방·미니맵·직업 선택·보스층)
+- 모두 app.js 메인 IIFE 끝 `v138 UI` 블록에서 기존 함수를 감싸는 방식(`renderInventory`/`renderMinimap`/`floorBanner`/`SFX.play` 래핑, `openClassSelect` 교체). CSS는 style.css 끝 `v138` 블록
+- 가방: `#bagFloat`(.inv-col 안 sticky bottom)에 `#equipBestBtn`(일괄 장착)·`#sellWorseBtn`(일괄 분해 = 장착보다 나쁜 장비 금화 처리, 두 번 눌러 확정)을 옮김
+- 미니맵: 계단 뱃지(열림 파랑 ▼ 맥동 / 잠김 🔒), 보스·수호자 뱃지(빨강 ☠ 맥동). 캡션 `.map-cap` 대신 `.map-info`(난이도 칩 · 일반 던전 n/4 / 보스 던전 / 특수 던전 · 위치 · 퀘스트 진행)
+- 직업 선택: 왼쪽 초상 명단 + 오른쪽 상세(큰 초상·태그·설명·생명/공격/방어 막대·시작 스킬) → '…(으)로 시작'. `CLASSES`에서 자동 생성되므로 새 직업도 그대로 나옴
+- 보스층 진입: `#bossFloorAlert` 딤드 + 경고 테이프 + "⚠ 보스 던전 ⚠" 3.2초(누르면 닫힘, `bannerHold`로 정지) + Web Audio 사이렌 `siren()`(음악 잠시 낮춤). 보스 출현('boss' 효과음) 때 짧은 사이렌 한 번 더
+- QA `?debug` → `__game.v138`. SW 캐시 ashen-relic-v138
