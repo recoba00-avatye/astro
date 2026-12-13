@@ -1190,3 +1190,28 @@ button[data-lack]{opacity:.5;cursor:not-allowed}
 }
 /* 가상 패드는 손대기 전엔 옅게 */
 .mobile-stick{opacity:.6;transition:opacity .2s}.mobile-stick:active,.mobile-stick.on,.mobile-stick.active{opacity:1}
+
+/* v138 chapter intro backgrounds */
+.cine.has-bg{background:#050302}
+.cine.has-bg::before{inset:-3%;background:radial-gradient(ellipse 70% 62% at 50% 50%,#050302c8 0,#05030290 48%,#05030240 100%),linear-gradient(#050302aa,#05030200 22%,#05030200 70%,#050302ee),var(--cine-bg) var(--cine-bx,50%) 42%/cover no-repeat;opacity:1;filter:saturate(.9);animation:cineBgIn 1.6s ease-out both,cineKb 26s ease-in-out infinite alternate}
+@keyframes cineBgIn{from{opacity:0}to{opacity:1}}
+@keyframes cineKb{from{transform:scale(1)}to{transform:scale(1.06)}}
+.cine.has-bg .cine-lines p,.cine.has-bg .cine-goal,.cine.has-bg .cine-eyebrow{text-shadow:0 1px 3px #000,0 0 10px #000}
+.cine.has-bg .cine-hint{color:#a08a68;text-shadow:0 1px 3px #000}
+@media(orientation:portrait){.cine.has-bg::before{background:radial-gradient(ellipse 90% 55% at 50% 50%,#050302c8 0,#05030298 55%,#05030240 100%),linear-gradient(#05030299,#05030200 18%,#05030200 72%,#050302f0),var(--cine-bg) var(--cine-bx,50%) 40%/cover no-repeat}}
+@media(prefers-reduced-motion:reduce){.cine.has-bg::before{animation:cineBgIn .4s both}}
+
+/* v138 인트로 단계 분리: 서술(한 줄씩) → 대화 → 목표 */
+.cine-stage{display:grid;place-items:center;width:100%;min-height:150px}
+.cine-stage>*{grid-area:1/1}
+.cine-lines{display:grid;place-items:center;width:100%;max-width:560px;transition:opacity .45s}
+.cine-lines p{grid-area:1/1;margin:0;padding:0 8px;font-size:15px;line-height:1.75;letter-spacing:.02em;text-align:center;word-break:keep-all;color:#e4d3b0;opacity:0;transform:translateY(8px);transition:opacity .8s ease,transform .8s ease;pointer-events:none}
+.cine-lines p.on{opacity:1;transform:none}
+.cine:not(.lore) .cine-lines{opacity:0;pointer-events:none}
+.cine .cine-talk,.cine .cine-end{opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.cine.talking .cine-talk,.cine.done .cine-end{opacity:1;visibility:visible;transition:opacity .5s}
+.cine.talking .cine-end,.cine.done .cine-talk{display:flex}
+.cine-skip{position:absolute;right:calc(var(--sa-r,0px) + 14px);top:calc(var(--sa-t,0px) + 12px);z-index:2}
+.cine.lore .cine-skip,.cine.talking .cine-skip{display:block}
+.cine.done .cine-skip,.cine.done .cine-hint{display:none}
+@media(max-height:500px),(max-width:520px){.cine-lines p{font-size:13px;line-height:1.65}.cine-stage{min-height:110px}}
