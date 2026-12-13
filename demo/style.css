@@ -1190,3 +1190,12 @@ button[data-lack]{opacity:.5;cursor:not-allowed}
 }
 /* 가상 패드는 손대기 전엔 옅게 */
 .mobile-stick{opacity:.6;transition:opacity .2s}.mobile-stick:active,.mobile-stick.on,.mobile-stick.active{opacity:1}
+
+/* v138 거너: 궁수와 같은 빈 칸 아이콘 */
+body[data-cls=gunner] .equipment-slot:not(.filled)[data-equipped=weapon]::before{background-position:-44px -198px}
+body[data-cls=gunner] .equipment-slot:not(.filled)[data-equipped=offhand]::before{background-position:-308px -198px}
+body[data-cls=gunner] .equipment-slot:not(.filled)[data-equipped=helm]::before{background-position:-88px -220px}
+body[data-cls=gunner] .equipment-slot:not(.filled)[data-equipped=armor]::before{background-position:-132px -220px}
+body[data-cls=gunner] .equipment-slot:not(.filled)[data-equipped=gloves]::before{background-position:-198px -220px}
+body[data-cls=gunner] .equipment-slot:not(.filled)[data-equipped=boots]::before{background-position:-242px -220px}
+body[data-cls=gunner] .mobile-attack::after{background-position:-152px -304px}

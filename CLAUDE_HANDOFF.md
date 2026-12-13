@@ -66,6 +66,8 @@
 
 - v98: 길잡이 칩 `#nextGuide`(`guideNow`/`guideTick`, 0.5초마다 갱신): 사망 후 장비 교체·강화 권유 → 상향 장비 → 남은 포인트 → 현상금 수령 → (마을) 던전 이어하기 / (던전) 보스·계단·정화+퀘스트 진행. 성장 반응: `spendAttr`/`invest`/`openTree`/`closeTree`를 같은 블록에서 감싸 변화량 떠오르는 글자(`growFloat`)·하단 배너·능력치 ▲ 표시, 창 닫을 때 `say` 요약. QA `__game.grow`(pts/lv/death/guide)
 
+- v138 거너(`gunner`, 은빛 총잡이): `CLASSES.gunner.gun`이면 평타가 `gunBasic`(히트스캔). 총은 스프라이트에 없고 `drawHeroGun`이 손 위치표 `GUN_HAND`(LPC 석궁 레이어 중심, `tools/lpc_mercs/gunner.py`로 재생성)에 `GUN_ART` 도트 권총을 그림. 반동 `gun.kick`·`withGunRecoil`, 탄피 `gunShells`(바닥 튕김·'shell' 효과음), 예광탄 `gunTr`, 연기 `gunSmoke`, 수류탄 `gunNades`. 스킬 kind `shot/nade/tumble/burst`는 `gunKinds`, 룬은 `GUN_RUNE`. 초상화는 사용자가 준 그림(`assets/portraits/gunner.jpg`)
+
 ## 현재 제약/미완료
 
 - 가방, 장비, 물약, 습득 스킬·슬롯, 레벨/XP/기본 공격력/최대 HP는 `localStorage` 키 `ashen-relic-save-v1`에 저장됩니다(변경 시·5초마다·페이지 숨김 시). “다시 시작”은 저장도 초기화합니다. 스킬 자동/수동 설정은 아직 저장하지 않습니다.
