@@ -467,3 +467,7 @@ Dungeon Crawl Stone Soup(https://github.com/crawl/crawl) `crawl-ref/source/rltil
 
 
 > v70: craftpix·pixel_monsters 등 옛 에셋은 게임에서 더 이상 쓰지 않아 삭제했습니다.
+
+## 거너 (v138)
+
+`assets/gunner/` — Universal LPC Spritesheet Character Generator 합성(여성 바디·human female 머리·xlong 머리·longsleeves·corset·cape solid·pants·basic boots·double belt·buckles, 손 위치는 crossbow 레이어). 각 레이어 저작자·라이선스(CC-BY-SA 3.0 / GPL 3.0 / OGA-BY 등)는 LPC 저장소 `CREDITS.csv` 참고. 총·탄피·예광탄은 코드로 그린 자체 도트. 초상화 `assets/portraits/gunner.jpg`는 프로젝트 소유자가 제공한 그림.
