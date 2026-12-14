@@ -57,7 +57,23 @@ MOTIF = {
     "snipe":"piercing_arrow", "meteor":"meteor", "blizzard":"blizzard", "thunder":"thunderstorm", "plague":"plague_cloud",
     "tele":"rift_portal", "leap":"leap_boot", "whirlwind":"spin_blade", "shout":"horn_wave", "zeal":"winged_blade",
     "corpse":"summon_skull", "bonearmor":"bone_shield",
+    "n_bone":"bone_spirit", "n_marrow":"bone_spear", "n_hex":"venom_skull", "n_decay":"plague_cloud",
+    "n_legion":"summon_skull", "n_will":"soul_siphon", "n_unholy":"bone_vortex", "n_army":"bone_cage",
+    "r_aim":"piercing_arrow", "r_eagle":"phoenix_arrow", "r_volley":"arrow_rain", "r_focus":"scales_eye",
+    "r_hide":"iron_shield", "r_swift":"dash_arrow", "r_evade":"leap_boot",
+    "s_cold":"ice_spear", "s_shatter":"frost_burst", "s_static":"charged_orb", "s_storm":"thunderstorm",
+    "s_warm":"meditation", "s_ember":"ember", "s_inferno":"inferno_sword",
+    "b_axe":"bleed_axe", "b_crit":"crossed_daggers", "b_rage":"rage_flame", "b_roar":"storm_horn",
+    "b_iron":"iron_shield", "b_vigor":"heart", "b_unyield":"tower_shield",
+    "g_trigger":"shotgun", "g_head":"scales_eye", "g_powder":"napalm_bomb", "g_reload":"reload",
+    "g_coat":"heart_shield", "g_quick":"dash_arrow", "g_dodge":"leap_boot",
+    "curse":"curse_hex", "trap":"bear_trap", "huntmark":"target", "icebolt":"ice_spear", "execute":"execution_axe",
+    "berserk":"rage_flame", "tremor":"earth_fissure", "grenade":"bomb", "cluster":"cluster_bombs", "scatter":"scatter_shot",
+    "rail":"railgun", "gatling":"gatling", "tumble":"roll_shot",
 }
+THEME_FOR = {"curse": "necro", "trap": "ranger", "huntmark": "ranger", "icebolt": "ice", "execute": "blood", "berserk": "blood",
+             "tremor": "earth", "grenade": "fire", "cluster": "fire", "scatter": "gunner", "rail": "lightning",
+             "gatling": "gunner", "tumble": "gunner"}
 
 INK = (20, 15, 22, 255)
 PALETTES = {
@@ -74,6 +90,10 @@ PALETTES = {
     "poison": ((236, 255, 172, 255), (136, 208, 71, 255), (57, 112, 66, 255), (255, 255, 210, 255)),
     "blood": ((255, 207, 178, 255), (219, 70, 79, 255), (115, 31, 52, 255), (255, 241, 203, 255)),
     "arcane": ((243, 222, 255, 255), (177, 119, 224, 255), (85, 57, 133, 255), (255, 247, 255, 255)),
+    "earth": ((240, 220, 168, 255), (182, 132, 76, 255), (101, 69, 44, 255), (255, 243, 205, 255)),
+    "bone": ((252, 248, 230, 255), (214, 204, 176, 255), (118, 106, 90, 255), (255, 255, 255, 255)),
+    "dead": ((214, 255, 240, 255), (116, 198, 186, 255), (50, 88, 108, 255), (240, 255, 250, 255)),
+    "storm": ((232, 240, 255, 255), (148, 168, 232, 255), (70, 78, 150, 255), (255, 255, 196, 255)),
 }
 
 
@@ -92,6 +112,9 @@ def read_skill_ids(app: str) -> list[str]:
     t = app.index("const TREE=")
     e = app.find(";const ", t)
     ids.update(re.findall(r"id:'([^']+)'", app[t:e]))
+    ids.update(re.findall(r"P\('([^']+)'", app))
+    ids.update(re.findall(r"\b([a-z][A-Za-z0-9_]*):G\(\{name:", app))
+    ids.update(nt_ids(app))
     ids.update(ALIASES)
 
     class_groups = [
@@ -101,15 +124,46 @@ def read_skill_ids(app: str) -> list[str]:
         [k for k in ids if k.startswith("n_")], [k for k in ids if k.startswith("r_")],
         [k for k in ids if k.startswith("gu_")],
     ]
-    ordered: list[str] = []
+    # Keep the order already in app.js (stable atlas, no reshuffle between runs),
+    # then append new ids in a fixed order.
+    ordered: list[str] = [n for n in old if n in ids]
     for group in class_groups:
-        for name in group:
+        for name in sorted(group) if group is not class_groups[0] and group is not class_groups[1] else group:
             if name in ids and name not in ordered:
                 ordered.append(name)
-    for name in old + ALIASES + sorted(ids):
+    for name in ALIASES + sorted(ids):
         if name in ids and name not in ordered:
             ordered.append(name)
     return ordered
+
+
+# v138 tree (const NT in app.js): elements per class tab, plus the runtime-generated
+# mastery (m_<cls>_<t>) and Lv30/Lv38 branch nodes (y_<cls>_<t>_a|b|k).
+ELEMENT = {"신성": "holy", "화염": "fire", "번개": "lightning", "대지": "earth", "뼈": "bone", "독": "poison",
+           "망자": "dead", "냉기": "ice", "피": "blood", "폭풍": "storm"}
+BRANCH = [("destroy", "precision", "apex"), ("chain", "thirst", "focus"), ("bulwark", "gale", "undying")]
+
+
+def nt_tabs(app: str) -> dict[tuple[str, int], str]:
+    """(class, tab) -> element key, read from M('cls',t,'원소',...) calls in the NT table."""
+    out = {}
+    for cls, t, el in re.findall(r"\bM\('(\w+)',(\d),'([^']+)'", app):
+        out[(cls, int(t))] = ELEMENT.get(el, "arcane")
+    return out
+
+
+def nt_ids(app: str) -> set[str]:
+    i = app.find("const NT={")
+    ids: set[str] = set()
+    if i < 0:
+        return ids
+    j = app.find("const BR=", i)
+    block = app[i:j if j > 0 else i + 20000]
+    ids.update(re.findall(r"\b[AO]\('([^']+)'", block))
+    for (cls, t) in nt_tabs(app):
+        ids.add(f"m_{cls}_{t}")
+        ids.update(f"y_{cls}_{t}_{k}" for k in "abk")
+    return ids
 
 
 def colors(name: str):
@@ -147,7 +201,43 @@ def stroke(d, points, color, width=2):
 
 
 def draw_art(d, motif, hi, mid, low, shine):
-    if motif == "bolt_rain":
+    if motif == "shotgun":
+        d.polygon([(4,14),(10,13),(14,16),(12,21),(7,21),(4,19)],fill=low,outline=INK)
+        d.rectangle((11,13,19,20),fill=INK);d.rectangle((12,14,18,19),fill=mid)
+        d.rectangle((17,12,29,14),fill=INK);d.rectangle((18,12,28,13),fill=hi)
+        d.rectangle((17,17,29,19),fill=INK);d.rectangle((18,17,28,18),fill=mid)
+        d.line([(14,19),(13,24),(17,24),(18,19)],fill=INK,width=2);d.point((14,15),fill=shine)
+    elif motif == "reload":
+        d.arc((5,5,27,27),195,345,fill=INK,width=5);d.arc((6,6,26,26),195,345,fill=hi,width=3)
+        d.polygon([(24,19),(29,20),(26,25)],fill=shine,outline=INK)
+        d.rectangle((12,11,20,20),fill=low,outline=INK);d.rectangle((14,13,18,17),fill=mid)
+    elif motif == "soul_siphon":
+        d.arc((5,5,27,27),205,155,fill=hi,width=3);d.arc((9,9,23,23),25,335,fill=mid,width=2)
+        d.polygon([(22,7),(27,9),(23,12)],fill=shine,outline=INK);d.ellipse((13,12,19,18),fill=low,outline=hi)
+    elif motif == "bone_vortex":
+        d.arc((5,5,27,27),205,20,fill=hi,width=3);d.arc((9,9,23,23),20,205,fill=mid,width=3)
+        d.ellipse((13,13,19,19),fill=low,outline=shine);d.line([(6,20),(10,23),(13,21)],fill=shine,width=2)
+    elif motif == "meditation":
+        d.ellipse((12,5,20,13),fill=hi,outline=INK);d.polygon([(8,27),(10,18),(14,15),(18,15),(22,18),(24,27)],fill=mid,outline=INK)
+        d.arc((4,5,28,29),205,335,fill=shine,width=2);d.line([(6,23),(26,23)],fill=low,width=2)
+    elif motif == "target":
+        d.ellipse((7,7,25,25),outline=INK,width=4);d.ellipse((9,9,23,23),outline=hi,width=2)
+        d.ellipse((14,14,18,18),fill=mid,outline=shine);d.line([(17,15),(27,5)],fill=shine,width=2)
+    elif motif == "powder":
+        d.polygon([(8,14),(22,14),(24,25),(6,25)],fill=low,outline=INK);d.rectangle((10,11,20,15),fill=mid,outline=INK)
+        d.line([(16,10),(18,6),(20,8)],fill=shine,width=2);d.point((13,19),fill=hi);d.point((19,22),fill=shine)
+    elif motif == "coat":
+        d.polygon([(11,7),(14,5),(18,5),(21,7),(26,12),(22,17),(21,27),(11,27),(10,17),(6,12)],fill=mid,outline=INK)
+        d.line([(16,8),(16,25)],fill=shine,width=2);d.rectangle((14,14,18,17),fill=hi)
+    elif motif == "quickdraw":
+        d.polygon([(4,16),(14,12),(14,15),(25,7),(22,17),(16,18),(26,20),(14,20),(14,23)],fill=mid,outline=INK)
+        d.line([(6,26),(13,24),(18,26)],fill=shine,width=2)
+    elif motif == "dodge":
+        d.polygon([(16,5),(25,11),(23,21),(16,27),(9,21),(7,11)],fill=low,outline=hi)
+        d.line([(10,21),(21,10)],fill=shine,width=2);d.polygon([(19,9),(25,8),(23,14)],fill=hi,outline=INK)
+    elif draw_extra(d, motif, hi, mid, low, shine):
+        pass
+    elif motif == "bolt_rain":
         for x,y in ((7,8),(15,5),(23,8)):
             pts=[(x+2,y),(x-1,y+7),(x+2,y+7),(x,y+15),(x+6,y+6),(x+3,y+6)]
             d.polygon(pts,fill=mid,outline=INK);d.line([(x+2,y+1),(x+1,y+5)],fill=shine,width=1)
@@ -334,6 +424,162 @@ def draw_art(d, motif, hi, mid, low, shine):
         d.line([(8,24),(24,8)],fill=shine,width=1)
 
 
+def draw_extra(d, motif, hi, mid, low, shine) -> bool:
+    """Motifs added for skills that had no art. Returns True when drawn."""
+    if motif == "curse_hex":
+        d.ellipse((8,5,24,21),fill=INK);d.ellipse((9,6,23,20),fill=mid,outline=hi)
+        d.rectangle((11,11,14,14),fill=INK);d.rectangle((18,11,21,14),fill=INK)
+        d.point((12,12),fill=(160,255,140,255));d.point((19,12),fill=(160,255,140,255))
+        d.rectangle((12,19,20,23),fill=low,outline=INK)
+        stroke(d,[(6,25),(16,29),(26,25)],shine,1);d.polygon([(14,26),(18,26),(16,29)],fill=shine)
+        return True
+    if motif == "bear_trap":
+        d.arc((4,8,28,30),180,360,fill=INK,width=5);d.arc((5,9,27,29),180,360,fill=mid,width=3)
+        for x in (7,11,15,19,23):
+            d.polygon([(x,19),(x+2,12),(x+4,19)],fill=hi,outline=INK)
+        d.rectangle((4,20,28,24),fill=INK);d.rectangle((5,21,27,23),fill=low);d.ellipse((13,19,19,25),fill=shine,outline=INK)
+        return True
+    if motif == "cluster_bombs":
+        for x,y,r in ((6,13,6),(17,8,6),(16,19,7)):
+            d.ellipse((x,y,x+2*r,y+2*r),fill=INK);d.ellipse((x+1,y+1,x+2*r-1,y+2*r-1),fill=mid,outline=hi)
+            d.point((x+3,y+3),fill=shine)
+        d.line([(23,8),(26,4)],fill=INK,width=3);d.line([(23,8),(26,4)],fill=hi,width=1);d.point((27,3),fill=shine)
+        return True
+    if motif == "scatter_shot":
+        d.polygon([(3,17),(8,15),(11,18),(10,22),(5,22)],fill=low,outline=INK)
+        d.rectangle((9,15,16,21),fill=INK);d.rectangle((10,16,15,20),fill=mid)
+        d.rectangle((15,15,21,18),fill=INK);d.rectangle((16,16,20,17),fill=hi)
+        for x,y in ((24,9),(27,13),(25,17),(28,20),(24,23)):
+            d.rectangle((x,y,x+1,y+1),fill=shine)
+        stroke(d,[(21,16),(24,10)],hi,1);stroke(d,[(21,17),(27,21)],hi,1)
+        return True
+    if motif == "roll_shot":
+        d.arc((5,5,27,27),40,320,fill=INK,width=5);d.arc((6,6,26,26),40,320,fill=mid,width=3)
+        d.polygon([(23,6),(29,11),(22,13)],fill=hi,outline=INK)
+        d.ellipse((12,11,20,19),fill=low,outline=INK);d.point((14,13),fill=shine)
+        d.line([(19,22),(28,24)],fill=INK,width=3);d.line([(19,22),(28,24)],fill=shine,width=1)
+        for y in (24,27): d.line([(3,y),(9,y)],fill=hi)
+        return True
+    if motif == "gatling":
+        d.rectangle((4,11,13,23),fill=INK);d.rectangle((5,12,12,22),fill=low)
+        for y in (11,15,19):
+            d.rectangle((12,y,27,y+3),fill=INK);d.rectangle((13,y+1,26,y+2),fill=mid if y!=15 else hi)
+        d.rectangle((26,10,28,23),fill=INK);d.point((29,13),fill=shine);d.point((29,17),fill=shine);d.point((29,21),fill=shine)
+        d.line([(8,23),(7,28)],fill=INK,width=3)
+        return True
+    return False
+
+
+# ---- Passive tree nodes (v138): element emblem + node kind ----
+PASSIVE_RE = re.compile(r"^(m|y)_([a-z]+)_(\d)(?:_([abk]))?$")
+_TABS: dict[tuple[str, int], str] = {}
+
+
+def emblem(el: str, hi, mid, low, shine) -> Image.Image:
+    """12x12 element emblem (pixel art), scaled up for masteries and used as a badge on branches."""
+    e = Image.new("RGBA", (12, 12), (0, 0, 0, 0)); d = ImageDraw.Draw(e)
+    if el == "holy":
+        d.polygon([(6,0),(7,4),(11,6),(7,7),(6,11),(5,7),(1,6),(5,4)],fill=mid,outline=INK);d.point((6,5),fill=shine);d.point((6,6),fill=shine)
+    elif el == "fire":
+        d.polygon([(6,0),(9,4),(8,6),(10,5),(10,9),(8,11),(4,11),(2,9),(2,6),(4,7),(4,3)],fill=mid,outline=INK)
+        d.polygon([(6,5),(8,8),(7,10),(5,10),(4,8)],fill=shine)
+    elif el in ("lightning", "storm"):
+        if el == "storm":
+            d.ellipse((1,0,7,5),fill=hi,outline=INK);d.ellipse((4,0,11,5),fill=hi,outline=INK);d.rectangle((2,3,10,5),fill=hi)
+            d.polygon([(7,5),(4,9),(6,9),(5,11),(9,7),(7,7),(8,5)],fill=shine,outline=INK)
+        else:
+            d.polygon([(8,0),(3,6),(6,6),(4,11),(10,4),(7,4),(9,0)],fill=mid,outline=INK);d.point((7,2),fill=shine)
+    elif el == "earth":
+        d.polygon([(0,11),(4,3),(6,6),(8,2),(11,11)],fill=mid,outline=INK);d.line([(4,11),(6,8),(5,6)],fill=INK);d.point((8,4),fill=shine)
+    elif el == "bone":
+        d.line([(1,8),(10,11)],fill=INK,width=2);d.line([(1,11),(10,8)],fill=INK,width=2)
+        d.ellipse((2,0,9,7),fill=hi,outline=INK);d.rectangle((4,6,7,9),fill=hi,outline=INK)
+        d.rectangle((3,3,4,4),fill=INK);d.rectangle((7,3,8,4),fill=INK);d.point((5,8),fill=INK);d.point((6,8),fill=INK)
+    elif el == "poison":
+        d.polygon([(6,0),(10,6),(9,10),(6,11),(3,10),(2,6)],fill=mid,outline=INK);d.point((5,5),fill=shine);d.rectangle((6,7,7,8),fill=hi)
+    elif el == "dead":
+        d.polygon([(2,11),(2,4),(4,1),(8,1),(10,4),(10,11),(8,9),(6,11),(4,9)],fill=hi,outline=INK)
+        d.rectangle((4,4,5,6),fill=INK);d.rectangle((7,4,8,6),fill=INK)
+    elif el == "ice":
+        for a,b in (((6,0),(6,11)),((1,3),(11,8)),((1,8),(11,3))): d.line([a,b],fill=INK,width=3)
+        for a,b in (((6,1),(6,10)),((2,3),(10,8)),((2,8),(10,3))): d.line([a,b],fill=hi,width=1)
+        d.point((6,5),fill=shine);d.point((6,6),fill=shine)
+    elif el == "blood":
+        d.polygon([(6,0),(10,6),(10,9),(8,11),(4,11),(2,9),(2,6)],fill=mid,outline=INK);d.point((4,7),fill=shine)
+    else:
+        d.ellipse((1,1,10,10),fill=mid,outline=INK);d.point((5,4),fill=shine)
+    return e
+
+
+def draw_kind(d, kind, hi, mid, low, shine):
+    if kind == "destroy":
+        d.polygon([(15,3),(18,10),(26,7),(21,14),(28,18),(20,19),(21,27),(15,21),(9,27),(10,19),(3,17),(10,13),(6,6),(13,10)],fill=INK)
+        d.polygon([(15,6),(17,11),(23,9),(19,14),(25,17),(19,17),(19,23),(15,19),(11,23),(12,17),(6,16),(11,13),(8,8),(13,11)],fill=mid)
+        d.polygon([(15,11),(17,14),(15,17),(13,14)],fill=shine)
+    elif kind == "precision":
+        d.ellipse((5,4,25,24),outline=INK,width=4);d.ellipse((6,5,24,23),outline=mid,width=2)
+        for a,b in (((15,1),(15,9)),((15,19),(15,27)),((2,14),(10,14)),((20,14),(28,14))): d.line([a,b],fill=INK,width=3)
+        for a,b in (((15,2),(15,8)),((15,20),(15,26)),((3,14),(9,14)),((21,14),(27,14))): d.line([a,b],fill=hi,width=1)
+        d.rectangle((14,13,16,15),fill=shine)
+    elif kind == "apex":
+        d.polygon([(4,22),(4,9),(10,15),(15,5),(20,15),(26,9),(26,22)],fill=INK)
+        d.polygon([(6,20),(6,12),(10,17),(15,8),(20,17),(24,12),(24,20)],fill=mid)
+        d.rectangle((5,21,25,25),fill=INK);d.rectangle((6,22,24,24),fill=low)
+        for x in (9,15,21): d.rectangle((x,22,x+1,23),fill=shine)
+        d.point((15,11),fill=shine)
+    elif kind == "chain":
+        draw_art(d,"chain",hi,mid,low,shine)
+    elif kind == "thirst":
+        # Vampiric drop: blood drop bitten by two fangs, element-colored rim.
+        R = ((255, 196, 196, 255), (214, 52, 66, 255), (120, 22, 40, 255))
+        d.polygon([(14,4),(22,15),(23,21),(19,26),(9,26),(5,21),(6,15)],fill=INK)
+        d.polygon([(14,7),(20,15),(21,20),(18,24),(10,24),(7,20),(8,15)],fill=R[1])
+        d.polygon([(10,17),(12,15),(12,21)],fill=R[0]);d.polygon([(16,24),(20,19),(21,21),(18,24)],fill=R[2])
+        d.arc((4,2,24,28),200,340,fill=mid,width=1)
+        for x in (9,17):
+            d.polygon([(x,9),(x+4,9),(x+2,16)],fill=INK);d.polygon([(x+1,10),(x+3,10),(x+2,14)],fill=(255,255,255,255))
+    elif kind == "focus":
+        d.rectangle((7,3,23,6),fill=INK);d.rectangle((7,24,23,27),fill=INK)
+        d.polygon([(9,6),(21,6),(16,15),(21,24),(9,24),(14,15)],fill=INK)
+        d.polygon([(10,7),(20,7),(15,14)],fill=hi);d.polygon([(15,17),(19,23),(11,23)],fill=mid)
+        d.line([(15,14),(15,19)],fill=shine);d.rectangle((8,4,22,5),fill=low);d.rectangle((8,25,22,26),fill=low)
+    elif kind == "bulwark":
+        draw_art(d,"iron_shield",hi,mid,low,shine)
+    elif kind == "gale":
+        # Winged boot with speed lines.
+        d.polygon([(10,5),(17,5),(17,17),(24,19),(25,24),(8,24),(8,20)],fill=INK)
+        d.polygon([(11,6),(16,6),(16,18),(23,20),(23,23),(9,23),(9,20)],fill=mid)
+        d.rectangle((9,21,23,23),fill=low);d.line([(12,7),(12,17)],fill=hi)
+        d.polygon([(17,8),(26,4),(23,8),(28,8),(24,11),(27,13),(18,13)],fill=hi,outline=INK)
+        for y in (10,15,20): d.line([(2,y),(6,y)],fill=shine)
+    elif kind == "undying":
+        draw_art(d,"heart",hi,mid,low,shine)
+        d.ellipse((9,1,23,6),outline=INK,width=3);d.ellipse((10,2,22,5),outline=shine,width=1)
+
+
+def draw_passive(name: str, index: int) -> Image.Image:
+    kind_m = PASSIVE_RE.match(name)
+    typ, cls, t, br = kind_m.group(1), kind_m.group(2), int(kind_m.group(3)), kind_m.group(4)
+    el = _TABS.get((cls, t), "arcane")
+    hi, mid, low, shine = PALETTES.get(el, PALETTES["arcane"])
+    im = Image.new("RGBA", (32, 32), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rectangle((0,0,31,31),fill=INK)
+    d.rectangle((1,1,30,30),fill=(30,23,31,255),outline=low)
+    d.line([(3,3),(11,3)],fill=hi,width=1);d.line([(20,28),(28,28)],fill=low,width=1)
+    d.point((2,2),fill=shine);d.point((29,29),fill=mid)
+    if typ == "m":
+        # Mastery: big element emblem inside a ring.
+        d.ellipse((3,3,28,28),outline=INK,width=3);d.ellipse((4,4,27,27),outline=low,width=1)
+        big = emblem(el, hi, mid, low, shine).resize((24, 24), Image.Resampling.NEAREST)
+        im.alpha_composite(big, (4, 4))
+    else:
+        draw_kind(d, BRANCH[t % 3]["abk".index(br)], hi, mid, low, shine)
+        # Element badge, bottom-right.
+        d.rectangle((18,18,31,31),fill=INK);d.rectangle((19,19,30,30),fill=(30,23,31,255),outline=low)
+        im.alpha_composite(emblem(el, hi, mid, low, shine), (19, 19))
+    return im.resize((CELL, CELL), Image.Resampling.NEAREST)
+
+
 def theme(name: str):
     if name.startswith("s_") and any(x in name for x in ("glacial","orb","frost")): return "ice"
     if name.startswith("s_") and any(x in name for x in ("fire","flare","armageddon")): return "fire"
@@ -349,7 +595,9 @@ def theme(name: str):
 
 
 def draw_icon(name: str, index: int) -> Image.Image:
-    c = PALETTES[theme(name)]
+    if PASSIVE_RE.match(name):
+        return draw_passive(name, index)
+    c = PALETTES[THEME_FOR.get(name) or theme(name)]
     hi, mid, low, shine = c
     im=Image.new("RGBA",(32,32),(0,0,0,0));d=ImageDraw.Draw(im)
     # Full-bleed beveled square, not a tiny emblem floating inside a button.
@@ -365,6 +613,7 @@ def draw_icon(name: str, index: int) -> Image.Image:
 
 def main():
     app=APP.read_text(encoding="utf-8")
+    _TABS.update(nt_tabs(app))
     names=read_skill_ids(app)
     cols=COLS;rows=math.ceil(len(names)/cols)
     sheet=Image.new("RGBA",(cols*CELL,rows*CELL),(0,0,0,0))

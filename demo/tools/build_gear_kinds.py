@@ -1,7 +1,7 @@
 """장비 기본 유형(GEAR_KIND)별 아이콘 시트 assets/ui/gear.png 생성 (v128).
 
 사용: python tools/build_gear_kinds.py <crawl-ref/source/rltiles 경로>
-유형마다 3칸(일반/상급/정예 이름 단계). 9열 × 15행, 칸당 64px. 순서는 app.js의 GEAR_ICO와 같아야 한다.
+유형마다 3칸(일반/상급/정예 이름 단계). 9열 × 16행, 칸당 64px. 순서는 app.js의 GEAR_ICO와 같아야 한다.
 그림: Dungeon Crawl Stone Soup 타일(CC0). 서클릿·티아라·띠·허리띠는 DCSS에 없어 같은 양식으로 코드에서 그린다(CC0).
 '파일|hue' 는 색조를 돌린 변형.
 """
@@ -80,6 +80,20 @@ DLE = ((110, 96, 90, 255), (70, 60, 58, 255), (40, 34, 34, 255))
 IRON = ((200, 204, 210, 255), (130, 136, 146, 255), (70, 74, 84, 255))
 DARK = ((150, 150, 160, 255), (90, 92, 104, 255), (44, 46, 56, 255))
 
+def shotgun(wood, dark, metal, gem):
+    im = Image.new('RGBA', (32, 32)); d = ImageDraw.Draw(im)
+    # Side view: stock, receiver, twin barrels, trigger guard and tier jewel.
+    d.polygon([(3, 17), (8, 15), (13, 17), (12, 21), (7, 22), (3, 20)], fill=K)
+    d.polygon([(4, 17), (8, 16), (12, 18), (11, 20), (7, 21), (4, 20)], fill=wood)
+    d.rectangle([11, 14, 19, 21], fill=K); d.rectangle([12, 15, 18, 20], fill=dark)
+    d.rectangle([13, 13, 18, 15], fill=metal); d.line([13, 14, 17, 14], fill=(255,255,255,255))
+    d.rectangle([17, 14, 29, 16], fill=K); d.rectangle([18, 14, 28, 15], fill=metal)
+    d.rectangle([18, 18, 29, 20], fill=K); d.rectangle([19, 18, 28, 19], fill=metal)
+    d.point((28, 14), fill=(255,255,255,255)); d.point((28, 18), fill=(255,255,255,255))
+    d.line([15, 20, 14, 24, 17, 24, 18, 20], fill=K, width=2)
+    d.rectangle([12, 17, 13, 18], fill=gem); d.point((12, 17), fill=(255,255,255,255))
+    return im
+
 DRAW = {
     '@circlet0': lambda: band(SILV, SAPH), '@circlet1': lambda: band(SILV, DIAM, wide=True), '@circlet2': lambda: band(STAR, DIAM, wide=True),
     '@tiara0': lambda: band(GOLD, RUBY, 3), '@tiara1': lambda: band(GOLD, EMER, 5, True), '@tiara2': lambda: band(STAR, RUBY, 5, True),
@@ -88,6 +102,9 @@ DRAW = {
     '@sash2': lambda: sash(((255, 250, 235, 255), (220, 60, 60, 255), (120, 20, 30, 255))),
     '@lbelt0': lambda: belt(LEA, IRON), '@lbelt1': lambda: belt(LEA, GOLD, studs=(240, 230, 200, 255)), '@lbelt2': lambda: belt(DLE, GOLD, studs=(120, 220, 255, 255)),
     '@pbelt0': lambda: belt(IRON, IRON, plate=True), '@pbelt1': lambda: belt(DARK, GOLD, plate=True), '@pbelt2': lambda: belt(GOLD, SILV, studs=(255, 80, 80, 255), plate=True),
+    '@shotgun0': lambda: shotgun((150, 105, 65, 255), (95, 65, 42, 255), (185, 190, 190, 255), (190, 70, 42, 255)),
+    '@shotgun1': lambda: shotgun((100, 130, 155, 255), (55, 72, 92, 255), (205, 215, 225, 255), (65, 150, 205, 255)),
+    '@shotgun2': lambda: shotgun((195, 145, 62, 255), (100, 65, 30, 255), (255, 224, 125, 255), (220, 55, 55, 255)),
 }
 
 KINDS = [  # (kind, [tier0, tier1, tier2])
@@ -136,6 +153,7 @@ KINDS = [  # (kind, [tier0, tier1, tier2])
     ('knife', [W + 'dagger2', W + 'quickblade1', W + 'quickblade3']),
     ('throwax', [W + 'hand_axe1', W + 'hand_axe2', W + 'hand_axe3']),
     ('club', [W + 'club', W + 'club2', W + 'giant_spiked_club']),
+    ('shotgun', ['@shotgun0', '@shotgun1', '@shotgun2']),
 ]
 
 def hue(im, deg):
@@ -166,7 +184,7 @@ def cell(src):
     c = Image.new('RGBA', (64, 64)); c.alpha_composite(t, ((64 - t.width) // 2, (64 - t.height) // 2)); return c
 
 COLS = 9
-sheet = Image.new('RGBA', (COLS * 64, 15 * 64))
+sheet = Image.new('RGBA', (COLS * 64, 16 * 64))
 for ki, (kind, tiers) in enumerate(KINDS):
     for t, src in enumerate(tiers):
         i = ki * 3 + t; sheet.alpha_composite(cell(src), ((i % COLS) * 64, (i // COLS) * 64))
