@@ -1326,3 +1326,6 @@ body[data-cls=gunner] .mobile-attack::after{background-position:-152px -304px}
 @media (max-width:760px){.mi-chip{font-size:8px;padding:0 3px}.map-info .mi-row{gap:2px}.map-info .mi-loc,.map-info .mi-quest{font-size:8px}.bag-float>button{padding:0 8px!important;gap:6px}}
 .bag-float>button{min-width:0}
 .bag-float>#sellWorseBtn[data-armed]{white-space:normal;font-size:11.5px!important;line-height:1.25!important;text-align:center}
+
+.gi.sk{background-image:url('assets/ui/skill_icons.png')!important;background-size:calc(var(--gs) * 8) calc(var(--gs) * 9)!important;image-rendering:pixelated}
+.gi.sk{filter:none!important;border-radius:0!important;box-shadow:none!important;background-color:transparent!important}
