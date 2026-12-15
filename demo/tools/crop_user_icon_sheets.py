@@ -72,6 +72,7 @@ for sheet, (cls, active, passive) in SHEETS.items():
         if key in names:
             crops[key] = crop_center(src, mxs[i], my, 142)
 
+# (v158: 아래 9칸은 apply_icon_sheet_v158.py 로 받은 새 그림이 들어가 있음)
 # These cards are not where the fixed grid expects them in the supplied sheets
 # (the crop came out blank or half a card). They keep the framed pixel icon
 # that is already in the atlas until the sheet positions are measured again.
