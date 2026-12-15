@@ -1335,3 +1335,12 @@ body[data-cls=gunner] .mobile-attack::after{background-position:-152px -304px}
 .tnode .ti{width:72%;height:72%;display:grid;place-items:center}
 .tnode .ti .gi.sk{width:100%!important;height:100%!important;border-radius:2px!important}
 .skill-icon .gi.sk.full{width:auto!important;height:100%!important;max-width:100%!important;max-height:100%!important;aspect-ratio:1/1!important;margin:auto}
+/* v148 가방·캐릭터 창 상단의 공격력·방어력 나열 삭제 (캐릭터 탭에 같은 정보가 있음) */
+#inventoryStats{display:none!important}
+/* v148 설정 · 최신으로 업데이트 */
+.settings-card .set-update{display:block;width:100%;margin:6px 0 12px;padding:10px 12px;font:inherit;font-size:14px;color:#1a120a;background:linear-gradient(#e8c26a,#c99a3e);border:1px solid #f3dc9a;border-radius:4px;cursor:pointer}
+.settings-card .set-update:active{filter:brightness(.92)}
+.settings-card .set-ver{color:#bfa77a;font-weight:normal}
+.title-foot .title-ver{opacity:.6}
+/* v148 옵션이 많은 장비: 팝업 본문(세로 flex)이 줄어들 때 공·방 줄(overflow:hidden)이 0높이로 눌려 사라지던 문제 — 줄은 줄이지 않고 본문을 스크롤 */
+.pop-body>*{flex-shrink:0}
