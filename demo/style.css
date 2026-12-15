@@ -1346,3 +1346,9 @@ body[data-cls=gunner] .mobile-attack::after{background-position:-152px -304px}
 .pop-body>*{flex-shrink:0}
 /* v149 룬워드가 안 된 이유 */
 .rw-why{font-size:11px;line-height:1.35;color:#ffb36a;background:#2a1a0c;border:1px solid #7a4a22;border-radius:3px;padding:4px 6px}
+/* v150 창 사이 이동: 캐릭터·가방·스킬·특성·능력치·용병·제작·설정 어디서든 바로 이동 */
+.win-nav{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px}
+.win-nav button{flex:1 1 auto;min-width:0;padding:5px 6px;font:inherit;font-size:12px;color:#cdb98c;background:#1d1610;border:1px solid #4a3a26;border-radius:3px;cursor:pointer;white-space:nowrap}
+.win-nav button.on{color:#1a120a;background:linear-gradient(#e8c26a,#c99a3e);border-color:#f3dc9a}
+.settings-card .win-nav{margin-top:2px;padding-right:30px}
+@media (max-height:500px){.win-nav{gap:3px;margin-bottom:4px}.win-nav button{padding:3px 4px;font-size:10.5px}}
