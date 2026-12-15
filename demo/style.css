@@ -1363,3 +1363,15 @@ body[data-cls=gunner] .mobile-attack::after{background-position:-152px -304px}
 body[data-cls="healer"]{--basic-col:0}body[data-cls="knight"]{--basic-col:16.6667%}body[data-cls="necro"]{--basic-col:33.3333%}body[data-cls="ranger"]{--basic-col:50%}body[data-cls="sorc"]{--basic-col:66.6667%}body[data-cls="barb"]{--basic-col:83.3333%}body[data-cls="gunner"]{--basic-col:100%}
 .mobile-attack{font-size:0!important}.mobile-attack::before{content:"";position:absolute;inset:9px;border-radius:50%;background-image:url('assets/ui/basic_icons.png');background-size:700% 100%;background-position:var(--basic-col,0%) center;background-repeat:no-repeat;image-rendering:pixelated;filter:drop-shadow(0 2px 2px #000)}
 .potion-quick span{display:block;width:36px;height:36px;background-image:url('assets/ui/potion_icons.png');background-size:200% 100%;background-position:left center;background-repeat:no-repeat;image-rendering:pixelated;text-shadow:none;font-size:0}.mana-quick{border-color:#4d79a9!important;background:radial-gradient(circle at 35% 30%,#6599cd,#263d68 62%,#141b29)!important}.mana-quick span{background-position:right center}.mana-quick b{border-color:#4d79a9;color:#d5e8ff}
+/* Skill art is the tile itself: no circular/rounded icon mask or inset frame. */
+.tnode,.tnode.act,.tnode.pas{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible}
+.tnode .ti{position:absolute;inset:0;display:block;width:100%;height:100%;font-size:0!important;line-height:0}
+.tnode .ti .gi{--gs:100%;width:100%;height:100%;border-radius:0!important;box-shadow:none!important;image-rendering:auto}
+.tnode.owned{outline:1px solid #c79a4b;outline-offset:1px}.tnode.max{outline:2px solid #ffd36a;outline-offset:1px;box-shadow:0 0 12px #ffcc6655!important}
+.skill-icon{inset:0!important;overflow:hidden}.skill-icon .gi{--gs:100%;width:auto;height:100%;max-width:100%;aspect-ratio:1;border-radius:0!important;box-shadow:none!important;image-rendering:auto}
+/* v156 물약 버튼: 예전 아이콘 시트 위치(인라인)·크기 규칙이 새 물약 그림을 흐리게 만들던 문제 — 새 그림을 원형으로 꽉 채움, 분노·집중 물약은 색만 바꿈 */
+.potion-quick>span,.potion-quick.mana-quick>span{width:34px!important;height:34px!important;border-radius:50%;background:url('assets/ui/potion_icons.png') no-repeat!important;background-size:200% 100%!important;background-position:0% 50%!important;image-rendering:auto!important}
+.potion-quick.mana-quick>span{width:30px!important;height:30px!important;background-position:100% 50%!important}
+.potion-quick.mana-quick.res-rage>span{filter:hue-rotate(165deg) saturate(1.3)}
+.potion-quick.mana-quick.res-focus>span{filter:hue-rotate(205deg) saturate(.85) brightness(1.1)}
+.mobile-attack::before{image-rendering:auto!important}

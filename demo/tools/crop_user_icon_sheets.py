@@ -72,10 +72,18 @@ for sheet, (cls, active, passive) in SHEETS.items():
         if key in names:
             crops[key] = crop_center(src, mxs[i], my, 142)
 
+# These cards are not where the fixed grid expects them in the supplied sheets
+# (the crop came out blank or half a card). They keep the framed pixel icon
+# that is already in the atlas until the sheet positions are measured again.
+BAD_CROPS = {"b_stormcry", "n_drain", "n_legion", "n_will", "n_army", "gu_cryo", "n_deathwave", "n_bone", "n_decay"}
+for key in BAD_CROPS:
+    crops.pop(key, None)
+
 for key, tile in crops.items():
     i = names.index(key)
     atlas.paste(tile, ((i % 10) * CELL, (i // 10) * CELL))
-atlas.save(UI / "skill_icons.png", optimize=True)
+# 256-colour palette keeps the painted tiles visually identical at 64 px and cuts the file ~1.7 MB -> ~0.4 MB.
+atlas.quantize(colors=256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.FLOYDSTEINBERG).save(UI / "skill_icons.png", optimize=True)
 
 # Attack control strip follows the class order used by the character picker.
 basic_src = Image.open(DESKTOP / "평타.png").convert("RGBA")
