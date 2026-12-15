@@ -1344,3 +1344,5 @@ body[data-cls=gunner] .mobile-attack::after{background-position:-152px -304px}
 .title-foot .title-ver{opacity:.6}
 /* v148 옵션이 많은 장비: 팝업 본문(세로 flex)이 줄어들 때 공·방 줄(overflow:hidden)이 0높이로 눌려 사라지던 문제 — 줄은 줄이지 않고 본문을 스크롤 */
 .pop-body>*{flex-shrink:0}
+/* v149 룬워드가 안 된 이유 */
+.rw-why{font-size:11px;line-height:1.35;color:#ffb36a;background:#2a1a0c;border:1px solid #7a4a22;border-radius:3px;padding:4px 6px}
