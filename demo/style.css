@@ -1375,3 +1375,31 @@ body[data-cls="healer"]{--basic-col:0}body[data-cls="knight"]{--basic-col:16.666
 .potion-quick.mana-quick.res-rage>span{filter:hue-rotate(165deg) saturate(1.3)}
 .potion-quick.mana-quick.res-focus>span{filter:hue-rotate(205deg) saturate(.85) brightness(1.1)}
 .mobile-attack::before{image-rendering:auto!important}
+/* v157 오른쪽 행동 묶음 + 모든 버튼 아이콘은 그림 그대로(원형·둥근 틀·안쪽 여백 없음) */
+#actDock{position:absolute;z-index:7;right:calc(var(--gr,16px) + 10px);bottom:calc(14px + var(--sa-b,0px));display:grid;grid-template-columns:repeat(2,46px) auto;grid-template-rows:46px 46px;grid-template-areas:"spr por atk" "hp mp atk";gap:6px;align-items:stretch;pointer-events:none}
+#actDock#actDock>*{pointer-events:auto;position:relative!important;inset:auto!important;transform:none;right:auto!important;bottom:auto!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;outline:0;overflow:visible;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#actDock>[data-area=spr]{grid-area:spr}#actDock>[data-area=por]{grid-area:por}#actDock>[data-area=mp]{grid-area:mp}#actDock>[data-area=hp]{grid-area:hp}
+#actDock#actDock>[data-area=atk]{grid-area:atk;width:98px!important;height:98px!important;font-size:0!important}
+#actDock>[data-area=atk]::before{inset:0!important;border-radius:0!important;filter:drop-shadow(0 2px 3px #000)!important}
+#actDock>[data-area=atk]::after{display:none!important}
+#actDock>[data-area=atk].held{filter:brightness(1.25)}
+/* 물약: 그림을 칸 전체에, 개수는 오른쪽 아래 */
+#actDock .potion-quick>span{position:absolute;inset:0;width:100%!important;height:100%!important;border-radius:0!important;filter:drop-shadow(0 2px 2px #000)}
+#actDock .potion-quick.mana-quick.res-rage>span{filter:hue-rotate(165deg) saturate(1.3) drop-shadow(0 2px 2px #000)}
+#actDock .potion-quick.mana-quick.res-focus>span{filter:hue-rotate(205deg) saturate(.85) brightness(1.1) drop-shadow(0 2px 2px #000)}
+#actDock .potion-quick>b{position:absolute;right:-3px;bottom:-3px;min-width:17px;height:17px;padding:0 3px;font-size:11px;line-height:17px;text-align:center;color:#fff;background:#120d0a;border:1px solid #6a5232;border-radius:9px;z-index:2}
+#actDock .potion-quick::before,#actDock .potion-quick::after{display:none!important}
+/* 질주·포털: 아이콘을 칸 전체에 */
+#actDock #sprintBtn,#actDock #portalBtn{display:block}
+#actDock #sprintBtn .gi,#actDock #portalBtn .gi{position:absolute;inset:0;width:100%!important;height:100%!important;--gs:46px;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 2px 2px #000)}
+#actDock #sprintBtn>b{display:none}
+#actDock #sprintBtn kbd,#actDock #portalBtn kbd{position:absolute;right:-2px;top:-4px;font-size:9px;padding:0 3px;color:#e9d9b0;background:#120d0a;border:1px solid #6a5232;border-radius:3px;z-index:2}
+#actDock #sprintBtn .cd{position:absolute;inset:0;background:conic-gradient(#000a calc((1 - var(--p,1))*360deg),transparent 0);z-index:1}
+#actDock #sprintBtn.on .gi{filter:drop-shadow(0 0 6px #8fd0ff)}
+@media (pointer:fine){#actDock{gap:6px 6px}#actDock .mobile-attack{display:grid!important}}
+/* 스킬 칸: 그림이 곧 버튼 (테두리·배경·여백 없음) */
+.skill-row .skill{width:54px!important;height:54px!important;aspect-ratio:1/1;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;overflow:visible}
+@media (max-width:430px){.skill-row .skill{width:48px!important;height:48px!important}}
+.skill-row .skill .skill-icon{inset:0!important;border-radius:0!important}
+.skill-row .skill .skill-icon .gi{width:100%!important;height:100%!important;aspect-ratio:auto!important;max-width:none!important;border-radius:0!important}
+@media (orientation:portrait){#actDock{bottom:calc(116px + var(--sa-b,0px))}}
