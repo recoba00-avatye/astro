@@ -1417,3 +1417,14 @@ body[data-cls="healer"]{--basic-col:0}body[data-cls="knight"]{--basic-col:16.666
 /* 세로 화면: 스킬 줄 바로 위 오른쪽에 한 줄, 조이스틱은 그만큼 위로 */
 @media (orientation:portrait){#actDock#actDock{gap:4px;right:calc(var(--gr,8px) + 4px)!important;bottom:calc(var(--dock-b,10px) + var(--sk) + 10px)!important}.mobile-stick{bottom:calc(var(--dock-b,10px) + var(--sk) + 22px + var(--sk))!important}}
 #actDock #sprintBtn .gi,#actDock #portalBtn .gi{transform:none!important;margin:0!important}
+/* v159: 전투 아이콘 20% 축소 · 순서 포털→질주→HP→MP→평타 · 상단 금화/가방/메뉴 새 그림 */
+:root{--sk:43px}
+@media (max-width:430px){:root{--sk:38px}}
+#actDock#actDock{gap:5px}
+#actDock>[data-area=por]{order:1}#actDock>[data-area=spr]{order:2}#actDock>[data-area=hp]{order:3}#actDock>[data-area=mp]{order:4}#actDock>[data-area=atk]{order:5}
+#actDock .potion-quick>b{min-width:14px;height:14px;line-height:14px;font-size:9px;right:-3px;bottom:-3px}
+#actDock #sprintBtn kbd,#actDock #portalBtn kbd{font-size:8px;top:-5px}
+.skill-row .skill>b,.skill-row .skill kbd{font-size:8px}
+.bag-open.has-gi::before{display:none!important}
+#hudDock .gi.hg,#hudMenuBtn .gi.hg{width:24px!important;height:24px!important;--gs:24px;display:inline-block;border-radius:0!important;flex:none}
+#hudMenuBtn span{display:flex;align-items:center}

@@ -1,7 +1,7 @@
 {
   "cell": 64,
   "columns": 10,
-  "rows": 26,
+  "rows": 28,
   "icons": [
     "bolt",
     "nova",
@@ -262,6 +262,17 @@
     "y_sorc_2_b",
     "y_sorc_2_k",
     "ui_runner",
-    "ui_portal"
+    "ui_portal",
+    "gold",
+    "ui_bag",
+    "ui_menu",
+    "ui_gem",
+    "ui_rune",
+    "tab_신성",
+    "tab_화염",
+    "tab_번개",
+    "tab_폭풍",
+    "tab_냉기",
+    "tab_망자"
   ]
 }
