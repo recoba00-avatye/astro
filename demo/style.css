@@ -1428,3 +1428,7 @@ body[data-cls="healer"]{--basic-col:0}body[data-cls="knight"]{--basic-col:16.666
 .bag-open.has-gi::before{display:none!important}
 #hudDock .gi.hg,#hudMenuBtn .gi.hg{width:24px!important;height:24px!important;--gs:24px;display:inline-block;border-radius:0!important;flex:none}
 #hudMenuBtn span{display:flex;align-items:center}
+/* v161: 질주를 평타 바로 왼쪽으로 · 포털→HP→MP 순서는 그대로 · 전투 아이콘 10% 확대 */
+:root{--sk:47px}
+@media (max-width:430px){:root{--sk:42px}}
+#actDock>[data-area=por]{order:1}#actDock>[data-area=hp]{order:2}#actDock>[data-area=mp]{order:3}#actDock>[data-area=spr]{order:4}#actDock>[data-area=atk]{order:5}
