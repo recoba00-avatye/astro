@@ -10,7 +10,7 @@ Python 3가 설치되어 있다면 저장소 루트에서:
 python -m http.server 8765 --directory demo
 ```
 
-브라우저에서 `http://localhost:8765`를 여세요. 이동은 WASD 또는 방향키, 공격은 Space, 회피는 Shift, 스킬은 Q/E/R/F입니다. PWA 설치와 오프라인 캐시는 localhost 또는 HTTPS 환경에서 사용할 수 있습니다.
+브라우저에서 `http://localhost:8765`를 여세요. 이동은 WASD·방향키 또는 땅 클릭, 공격은 몬스터 좌클릭, 회피는 Space, 질주는 Shift, 스킬은 Q/F/E/R, 물약은 1/2입니다. 키는 게임 안 설정(Esc)에서 바꿀 수 있습니다. PWA 설치와 오프라인 캐시는 localhost 또는 HTTPS 환경에서 사용할 수 있습니다.
 
 ## 주요 폴더
 
