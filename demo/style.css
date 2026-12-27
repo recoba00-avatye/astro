@@ -1448,3 +1448,89 @@ body[data-cls="healer"]{--basic-col:0}body[data-cls="knight"]{--basic-col:16.666
 kbd[hidden]{display:none!important}
 @media (pointer:fine){.potion-quick kbd.pk{display:block}}
 @media(max-width:760px),(max-height:560px) and (pointer:coarse){.potion-quick kbd.pk{display:none!important}}
+
+
+/* ============================================================
+   v163 세로(portrait) 화면 보정 — 가로·데스크톱 레이아웃은 건드리지 않음
+   아이폰 세로 고정에서 스킬트리·능력치·캐릭터 창·야영지·전투 HUD가
+   잘리거나 겹치던 문제를 세로 전용 규칙으로만 해결한다.
+   ============================================================ */
+@media (orientation:portrait) and (max-width:760px){
+
+  /* ---- 창 이동 네비: 두 줄 → 한 줄 가로 스크롤(높이 절약) ---- */
+  .win-nav{flex-wrap:nowrap!important;overflow-x:auto;gap:4px!important;margin:0 0 5px!important;padding-bottom:1px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .win-nav::-webkit-scrollbar{display:none}
+  .win-nav button{flex:1 0 auto!important;padding:6px 8px!important;font-size:11.5px!important;min-height:32px}
+
+  /* ---- 스킬 트리 / 능력치 창: 화면을 꽉 채우는 세로 3단(탭 → 보드 → 설명) ---- */
+  .tree-modal>.modal-card.tree-card{width:calc(100vw - var(--sa-l,0px) - var(--sa-r,0px) - 16px)!important;height:calc(100dvh - var(--sa-t,0px) - var(--sa-b,0px) - 16px)!important;max-height:none!important;padding:7px 8px!important;gap:5px!important}
+  .tree-head{flex-wrap:wrap!important;gap:4px 6px!important;align-items:center}
+  .tree-head>b{font-size:14px!important;white-space:nowrap}
+  .tree-head .spec-title{flex:none}
+  .tree-head .tp,.tree-head .tlv{white-space:nowrap}
+  .tree-head .tlv{flex:1 1 60px;min-width:0;white-space:normal;line-height:1.25;font-size:10px!important}
+  .tree-reset{margin-left:auto!important;min-height:34px;white-space:nowrap}
+  .tree-x{width:34px!important;height:34px!important;flex:none}
+  .tree-body{display:flex!important;flex-direction:column!important;gap:5px!important;min-height:0!important;overflow:hidden!important}
+  /* 탭: 가로 한 줄 */
+  .tree-tabs{flex:none!important;flex-direction:row!important;overflow:visible!important;gap:4px!important}
+  .tree-tabs button{flex:1 1 0;min-width:0;flex-direction:row!important;justify-content:center;gap:3px;padding:5px 2px!important;min-height:38px}
+  .tree-tabs button>span{font-size:14px!important;line-height:1}
+  .tree-tabs button>span .gi{--gs:15px}
+  .tree-tabs button b{font-size:11px!important;white-space:nowrap}
+  .tree-tabs button small{font-size:10px!important}
+  /* 트리 보드: 가로 꽉 채우고, 남는 높이만큼 보여 주고 모자라면 보드 안에서 세로 스크롤 */
+  .tree-board{flex:1 1 0!important;min-height:170px!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .tree-grid,.tree-tiers{min-height:544px!important}
+  .tree-tiers span{font-size:9.5px!important}
+  .tnode{width:42px!important;height:42px!important}
+  .tnode em{right:-6px;top:-5px;font-size:9px!important;padding:0 2px}
+  .tnode small{font-size:10px!important;margin-top:2px;max-width:98px;overflow:hidden;text-overflow:ellipsis;text-align:center}
+  /* 노드 설명: 보드 아래 고정, 길면 설명 안에서 스크롤 */
+  .tree-detail{flex:0 1 auto!important;max-height:46%!important;min-height:0;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;gap:5px!important;padding:7px!important}
+  .tree-body>.attr-sum{flex:1 1 auto!important;max-height:none!important}
+  .td-head .ti{width:30px!important;height:30px!important}
+  .td-desc{font-size:11px!important;line-height:1.4!important}
+  .td-syn{font-size:10.5px!important;line-height:1.35!important}
+  .td-eff{font-size:11px!important}
+  .td-invest{min-height:38px;font-size:12.5px!important}
+  .td-slots button{min-height:38px}
+  /* 능력치 탭: 행을 390px 폭에 맞춤 */
+  .tree-body>.attr-board{flex:none!important;overflow:visible!important;gap:5px!important;padding:5px!important}
+  .attr-row{grid-template-columns:40px 28px minmax(0,1fr) auto auto!important;gap:4px!important;padding:5px 6px!important}
+  .attr-row .an{font-size:12.5px!important;white-space:nowrap}
+  .attr-row .av{font-size:15px!important}
+  .attr-row small{font-size:10px!important;line-height:1.3}
+  .attr-row button{min-width:34px;min-height:34px;padding:5px 7px!important;font-size:12px!important}
+
+  /* ---- 캐릭터 창: 두 열을 세로로 쌓아 오른쪽 열 잘림 제거 ---- */
+  .inv-char{display:block!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .inv-char>.inv-col{overflow:visible!important;height:auto!important;padding-right:0!important}
+  .inv-char>.char-left{margin-bottom:8px}
+  .inventory-card>.inv-tabs button{min-height:32px;padding:5px 10px!important}
+  .inventory-card>header>button,#inventoryClose{width:32px!important;height:32px!important;font-size:18px!important}
+
+  /* ---- 설정 창: 한 줄 네비가 닫기(×) 밑으로 들어가지 않게 ---- */
+  .settings-card .win-nav{margin-right:32px!important;padding-right:0!important}
+  .settings-card .pop-x{width:32px;height:32px;right:4px;top:4px;font-size:22px}
+
+  /* ---- 야영지: 좌측 탭 기둥 → 상단 가로 탭 줄, 본문은 전체 폭 ---- */
+  .camp-card{width:calc(100vw - var(--sa-l,0px) - var(--sa-r,0px) - 16px)!important;height:calc(100dvh - var(--sa-t,0px) - var(--sa-b,0px) - 16px)!important;grid-template-columns:minmax(0,1fr) auto auto!important;grid-template-rows:auto auto auto minmax(0,1fr)!important;grid-template-areas:"title sound leave" "status status status" "tabs tabs tabs" "body body body"!important;column-gap:6px!important;row-gap:4px!important;padding:7px 8px!important}
+  .camp-card>.camp-status{text-align:left!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:10.5px!important;line-height:1.3}
+  .camp-card>.camp-tabs{display:flex!important;flex-direction:row!important;align-items:stretch;overflow-x:auto!important;overflow-y:hidden!important;gap:4px!important;min-height:0;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .camp-card>.camp-tabs::-webkit-scrollbar{display:none}
+  .camp-card>.camp-tabs button{flex:0 0 auto!important;padding:6px 9px!important;font-size:11.5px!important;min-height:34px;text-align:center!important}
+  .camp-card>.camp-body{grid-area:body!important;min-height:0;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-right:1px!important}
+  .camp-card>.camp-sound,.camp-card>.camp-leave{min-height:32px!important;padding:4px 10px!important}
+
+  /* ---- 장비 비교 팝업: 좁은 두 칸에서 배지 글자가 세로로 찌어지지 않게 ---- */
+  .pop-pair{max-width:calc(100vw - var(--sa-l,0px) - var(--sa-r,0px) - 20px)!important}
+  .pop-pair .pop-body *{overflow-wrap:break-word!important}
+  .pop-pair .slot-badge,.pop-pair .ic-rar,.pop-pair .eq-tag,.pop-pair .item-level{white-space:nowrap}
+  .pop-pair .pop-body{padding:7px!important;font-size:11px!important}
+  .pop-pair .ic-head{gap:3px!important}
+  .pop-pair .ic-score{font-size:10px!important}
+
+  /* ---- 전투 HUD: '스킬 자동' 알약이 행동 독과 겹치던 문제 → 독 바로 위 중앙 ---- */
+  .skill-mode-toggle{bottom:calc(var(--dock-b,10px) + var(--sk)*2 + 17px + var(--sa-b,0px))!important}
+}
