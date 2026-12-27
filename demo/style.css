@@ -1530,6 +1530,8 @@ kbd[hidden]{display:none!important}
   .pop-pair .pop-body{padding:7px!important;font-size:11px!important}
   .pop-pair .ic-head{gap:3px!important}
   .pop-pair .ic-score{font-size:10px!important}
+  /* 기본 능력치 줄(공·방과 장착 대비 차이)이 좁은 칸에서 …로 잘리지 않게 줄바꿈 허용 */
+  .pop-pair .ic-main{white-space:normal!important;overflow:visible!important}
 
   /* ---- 전투 HUD: '스킬 자동' 알약이 행동 독과 겹치던 문제 → 독 바로 위 중앙 ---- */
   .skill-mode-toggle{bottom:calc(var(--dock-b,10px) + var(--sk)*2 + 17px + var(--sa-b,0px))!important}
